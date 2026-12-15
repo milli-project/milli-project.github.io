@@ -1,0 +1,689 @@
+﻿key,station,task,arm,start,seed,split,layout,variant,paired,primary,seconds,dt_us,instruction
+01-ac-n00,1,industrial.rj45.port5/v1,ac,feed,6452900,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n01,1,industrial.rj45.port5/v1,ac,feed,6452901,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n02,1,industrial.rj45.port5/v1,ac,feed,6452902,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n03,1,industrial.rj45.port5/v1,ac,feed,6452903,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n04,1,industrial.rj45.port5/v1,ac,feed,6452904,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n05,1,industrial.rj45.port5/v1,ac,feed,6452905,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n06,1,industrial.rj45.port5/v1,ac,feed,6452906,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n07,1,industrial.rj45.port5/v1,ac,feed,6452907,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n08,1,industrial.rj45.port5/v1,ac,feed,6452908,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n09,1,industrial.rj45.port5/v1,ac,feed,6452909,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n10,1,industrial.rj45.port5/v1,ac,feed,6452910,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n11,1,industrial.rj45.port5/v1,ac,feed,6452911,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n12,1,industrial.rj45.port5/v1,ac,feed,6452912,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n13,1,industrial.rj45.port5/v1,ac,feed,6452913,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n14,1,industrial.rj45.port5/v1,ac,feed,6452914,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n15,1,industrial.rj45.port5/v1,ac,feed,6452915,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n16,1,industrial.rj45.port5/v1,ac,feed,6452916,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n17,1,industrial.rj45.port5/v1,ac,feed,6452917,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n18,1,industrial.rj45.port5/v1,ac,feed,6452918,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-ac-n19,1,industrial.rj45.port5/v1,ac,feed,6452919,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n00,1,industrial.rj45.port5/v1,piper,feed,6452900,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n01,1,industrial.rj45.port5/v1,piper,feed,6452901,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n02,1,industrial.rj45.port5/v1,piper,feed,6452902,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n03,1,industrial.rj45.port5/v1,piper,feed,6452903,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n04,1,industrial.rj45.port5/v1,piper,feed,6452904,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n05,1,industrial.rj45.port5/v1,piper,feed,6452905,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n06,1,industrial.rj45.port5/v1,piper,feed,6452906,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n07,1,industrial.rj45.port5/v1,piper,feed,6452907,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n08,1,industrial.rj45.port5/v1,piper,feed,6452908,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n09,1,industrial.rj45.port5/v1,piper,feed,6452909,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n10,1,industrial.rj45.port5/v1,piper,feed,6452910,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n11,1,industrial.rj45.port5/v1,piper,feed,6452911,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n12,1,industrial.rj45.port5/v1,piper,feed,6452912,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n13,1,industrial.rj45.port5/v1,piper,feed,6452913,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n14,1,industrial.rj45.port5/v1,piper,feed,6452914,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n15,1,industrial.rj45.port5/v1,piper,feed,6452915,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n16,1,industrial.rj45.port5/v1,piper,feed,6452916,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n17,1,industrial.rj45.port5/v1,piper,feed,6452917,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n18,1,industrial.rj45.port5/v1,piper,feed,6452918,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-piper-n19,1,industrial.rj45.port5/v1,piper,feed,6452919,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n00,1,industrial.rj45.port5/v1,l5,feed,6452900,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n01,1,industrial.rj45.port5/v1,l5,feed,6452901,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n02,1,industrial.rj45.port5/v1,l5,feed,6452902,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n03,1,industrial.rj45.port5/v1,l5,feed,6452903,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n04,1,industrial.rj45.port5/v1,l5,feed,6452904,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n05,1,industrial.rj45.port5/v1,l5,feed,6452905,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n06,1,industrial.rj45.port5/v1,l5,feed,6452906,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n07,1,industrial.rj45.port5/v1,l5,feed,6452907,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n08,1,industrial.rj45.port5/v1,l5,feed,6452908,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n09,1,industrial.rj45.port5/v1,l5,feed,6452909,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n10,1,industrial.rj45.port5/v1,l5,feed,6452910,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n11,1,industrial.rj45.port5/v1,l5,feed,6452911,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n12,1,industrial.rj45.port5/v1,l5,feed,6452912,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n13,1,industrial.rj45.port5/v1,l5,feed,6452913,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n14,1,industrial.rj45.port5/v1,l5,feed,6452914,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n15,1,industrial.rj45.port5/v1,l5,feed,6452915,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n16,1,industrial.rj45.port5/v1,l5,feed,6452916,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n17,1,industrial.rj45.port5/v1,l5,feed,6452917,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n18,1,industrial.rj45.port5/v1,l5,feed,6452918,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-l5-n19,1,industrial.rj45.port5/v1,l5,feed,6452919,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n00,1,industrial.rj45.port5/v1,panda,feed,6452900,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n01,1,industrial.rj45.port5/v1,panda,feed,6452901,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n02,1,industrial.rj45.port5/v1,panda,feed,6452902,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n03,1,industrial.rj45.port5/v1,panda,feed,6452903,dev,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n04,1,industrial.rj45.port5/v1,panda,feed,6452904,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n05,1,industrial.rj45.port5/v1,panda,feed,6452905,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n06,1,industrial.rj45.port5/v1,panda,feed,6452906,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n07,1,industrial.rj45.port5/v1,panda,feed,6452907,val,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n08,1,industrial.rj45.port5/v1,panda,feed,6452908,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n09,1,industrial.rj45.port5/v1,panda,feed,6452909,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n10,1,industrial.rj45.port5/v1,panda,feed,6452910,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n11,1,industrial.rj45.port5/v1,panda,feed,6452911,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n12,1,industrial.rj45.port5/v1,panda,feed,6452912,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n13,1,industrial.rj45.port5/v1,panda,feed,6452913,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n14,1,industrial.rj45.port5/v1,panda,feed,6452914,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n15,1,industrial.rj45.port5/v1,panda,feed,6452915,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n16,1,industrial.rj45.port5/v1,panda,feed,6452916,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n17,1,industrial.rj45.port5/v1,panda,feed,6452917,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n18,1,industrial.rj45.port5/v1,panda,feed,6452918,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+01-panda-n19,1,industrial.rj45.port5/v1,panda,feed,6452919,test,jitter,nominal,,True,15,25.0,抓住蓝色网线的护套，将水晶头插入交换机最上方的 5 号端口。松开并撤离，不要碰动已有线缆。
+02-ac-n00,2,electronics.power.type_c/v2,ac,feed,6453000,dev,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n01,2,electronics.power.type_c/v2,ac,feed,6453001,dev,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n02,2,electronics.power.type_c/v2,ac,feed,6453002,dev,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n03,2,electronics.power.type_c/v2,ac,feed,6453003,dev,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n04,2,electronics.power.type_c/v2,ac,feed,6453004,val,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n05,2,electronics.power.type_c/v2,ac,feed,6453005,val,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n06,2,electronics.power.type_c/v2,ac,feed,6453006,val,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n07,2,electronics.power.type_c/v2,ac,feed,6453007,val,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n08,2,electronics.power.type_c/v2,ac,feed,6453008,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-s08,2,electronics.power.type_c/v2,ac,feed,6453008,stress,jitter,inverted,02-ac-n08,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n09,2,electronics.power.type_c/v2,ac,feed,6453009,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-s09,2,electronics.power.type_c/v2,ac,feed,6453009,stress,jitter,inverted,02-ac-n09,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n10,2,electronics.power.type_c/v2,ac,feed,6453010,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-s10,2,electronics.power.type_c/v2,ac,feed,6453010,stress,jitter,inverted,02-ac-n10,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n11,2,electronics.power.type_c/v2,ac,feed,6453011,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-s11,2,electronics.power.type_c/v2,ac,feed,6453011,stress,jitter,inverted,02-ac-n11,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n12,2,electronics.power.type_c/v2,ac,feed,6453012,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n13,2,electronics.power.type_c/v2,ac,feed,6453013,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n14,2,electronics.power.type_c/v2,ac,feed,6453014,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+02-ac-n15,2,electronics.power.type_c/v2,ac,feed,6453015,test,jitter,nominal,,True,15,12.5,先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。
+03-ac-n00,3,instrument.daq.type_a/v1,ac,feed,6453100,dev,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n01,3,instrument.daq.type_a/v1,ac,feed,6453101,dev,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n02,3,instrument.daq.type_a/v1,ac,feed,6453102,dev,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n03,3,instrument.daq.type_a/v1,ac,feed,6453103,dev,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n04,3,instrument.daq.type_a/v1,ac,feed,6453104,val,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n05,3,instrument.daq.type_a/v1,ac,feed,6453105,val,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n06,3,instrument.daq.type_a/v1,ac,feed,6453106,val,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n07,3,instrument.daq.type_a/v1,ac,feed,6453107,val,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n08,3,instrument.daq.type_a/v1,ac,feed,6453108,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n09,3,instrument.daq.type_a/v1,ac,feed,6453109,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n10,3,instrument.daq.type_a/v1,ac,feed,6453110,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n11,3,instrument.daq.type_a/v1,ac,feed,6453111,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n12,3,instrument.daq.type_a/v1,ac,feed,6453112,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n13,3,instrument.daq.type_a/v1,ac,feed,6453113,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n14,3,instrument.daq.type_a/v1,ac,feed,6453114,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n15,3,instrument.daq.type_a/v1,ac,feed,6453115,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n16,3,instrument.daq.type_a/v1,ac,feed,6453116,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n17,3,instrument.daq.type_a/v1,ac,feed,6453117,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n18,3,instrument.daq.type_a/v1,ac,feed,6453118,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+03-ac-n19,3,instrument.daq.type_a/v1,ac,feed,6453119,test,jitter,nominal,,True,15,25.0,先从料架取件。将 USB-A 插头接到采集仪的 USB HOST 接口。插到底，松爪并撤离，避免碰到旋钮和其他接口。
+04-ac-n00,4,mechanical.m3.half/v1,ac,feed,6453200,dev,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n01,4,mechanical.m3.half/v1,ac,feed,6453201,dev,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n02,4,mechanical.m3.half/v1,ac,feed,6453202,dev,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n03,4,mechanical.m3.half/v1,ac,feed,6453203,dev,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n04,4,mechanical.m3.half/v1,ac,feed,6453204,val,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n05,4,mechanical.m3.half/v1,ac,feed,6453205,val,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n06,4,mechanical.m3.half/v1,ac,feed,6453206,val,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n07,4,mechanical.m3.half/v1,ac,feed,6453207,val,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n08,4,mechanical.m3.half/v1,ac,feed,6453208,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-s08,4,mechanical.m3.half/v1,ac,feed,6453208,stress,jitter,bore_030,04-ac-n08,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n09,4,mechanical.m3.half/v1,ac,feed,6453209,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-s09,4,mechanical.m3.half/v1,ac,feed,6453209,stress,jitter,bore_045,04-ac-n09,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n10,4,mechanical.m3.half/v1,ac,feed,6453210,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-s10,4,mechanical.m3.half/v1,ac,feed,6453210,stress,jitter,bore_100,04-ac-n10,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n11,4,mechanical.m3.half/v1,ac,feed,6453211,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-s11,4,mechanical.m3.half/v1,ac,feed,6453211,stress,jitter,bore_150,04-ac-n11,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n12,4,mechanical.m3.half/v1,ac,feed,6453212,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n13,4,mechanical.m3.half/v1,ac,feed,6453213,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n14,4,mechanical.m3.half/v1,ac,feed,6453214,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+04-ac-n15,4,mechanical.m3.half/v1,ac,feed,6453215,test,jitter,nominal,,True,15,125.0,从供料座抓起螺钉。将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。
+05-ac-n00,4,mechanical.m3.drive/v1,ac,feed,6453200,dev,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n01,4,mechanical.m3.drive/v1,ac,feed,6453201,dev,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n02,4,mechanical.m3.drive/v1,ac,feed,6453202,dev,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n03,4,mechanical.m3.drive/v1,ac,feed,6453203,dev,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n04,4,mechanical.m3.drive/v1,ac,feed,6453204,val,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n05,4,mechanical.m3.drive/v1,ac,feed,6453205,val,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n06,4,mechanical.m3.drive/v1,ac,feed,6453206,val,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n07,4,mechanical.m3.drive/v1,ac,feed,6453207,val,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n08,4,mechanical.m3.drive/v1,ac,feed,6453208,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-s08,4,mechanical.m3.drive/v1,ac,feed,6453208,stress,jitter,bore_030,05-ac-n08,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n09,4,mechanical.m3.drive/v1,ac,feed,6453209,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-s09,4,mechanical.m3.drive/v1,ac,feed,6453209,stress,jitter,bore_045,05-ac-n09,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n10,4,mechanical.m3.drive/v1,ac,feed,6453210,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-s10,4,mechanical.m3.drive/v1,ac,feed,6453210,stress,jitter,bore_100,05-ac-n10,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n11,4,mechanical.m3.drive/v1,ac,feed,6453211,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-s11,4,mechanical.m3.drive/v1,ac,feed,6453211,stress,jitter,bore_150,05-ac-n11,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n12,4,mechanical.m3.drive/v1,ac,feed,6453212,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n13,4,mechanical.m3.drive/v1,ac,feed,6453213,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n14,4,mechanical.m3.drive/v1,ac,feed,6453214,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+05-ac-n15,4,mechanical.m3.drive/v1,ac,feed,6453215,test,jitter,nominal,,False,120,125.0,将螺钉插至约六毫米，松开并撤离。螺钉应自行支承。从供料座抓起螺钉。拿起内六角扳手，旋入螺钉至头部持续承载，拔出扳手。
+06-ac-c0,4,mechanical.m3.undo/v1,ac,handoff,0,dev,fixture,nominal,,False,120,125.0,用手中的扳手反拧，退至约六毫米深，拔出扳手。
+06-ac-c1,4,mechanical.m3.undo/v1,ac,handoff,1,val,fixture,nominal,,False,120,125.0,用手中的扳手反拧，退至约六毫米深，拔出扳手。
+06-ac-c2,4,mechanical.m3.undo/v1,ac,handoff,2,test,fixture,nominal,,False,120,125.0,用手中的扳手反拧，退至约六毫米深，拔出扳手。
+06-ac-c3,4,mechanical.m3.undo/v1,ac,handoff,3,test,fixture,nominal,,False,120,125.0,用手中的扳手反拧，退至约六毫米深，拔出扳手。
+07-ac-c0,4,mechanical.m3.store/v1,ac,handoff,0,dev,fixture,nominal,,False,15,125.0,放回扳手，取出螺钉并放回供料座，松开并撤离。
+07-ac-c1,4,mechanical.m3.store/v1,ac,handoff,1,val,fixture,nominal,,False,15,125.0,放回扳手，取出螺钉并放回供料座，松开并撤离。
+07-ac-c2,4,mechanical.m3.store/v1,ac,handoff,2,test,fixture,nominal,,False,15,125.0,放回扳手，取出螺钉并放回供料座，松开并撤离。
+07-ac-c3,4,mechanical.m3.store/v1,ac,handoff,3,test,fixture,nominal,,False,15,125.0,放回扳手，取出螺钉并放回供料座，松开并撤离。
+08-ac-n00,4,mechanical.m3.cycle/v1,ac,feed,6453200,dev,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n01,4,mechanical.m3.cycle/v1,ac,feed,6453201,dev,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n02,4,mechanical.m3.cycle/v1,ac,feed,6453202,dev,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n03,4,mechanical.m3.cycle/v1,ac,feed,6453203,dev,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n04,4,mechanical.m3.cycle/v1,ac,feed,6453204,val,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n05,4,mechanical.m3.cycle/v1,ac,feed,6453205,val,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n06,4,mechanical.m3.cycle/v1,ac,feed,6453206,val,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n07,4,mechanical.m3.cycle/v1,ac,feed,6453207,val,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n08,4,mechanical.m3.cycle/v1,ac,feed,6453208,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-s08,4,mechanical.m3.cycle/v1,ac,feed,6453208,stress,jitter,bore_030,08-ac-n08,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n09,4,mechanical.m3.cycle/v1,ac,feed,6453209,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-s09,4,mechanical.m3.cycle/v1,ac,feed,6453209,stress,jitter,bore_045,08-ac-n09,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n10,4,mechanical.m3.cycle/v1,ac,feed,6453210,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-s10,4,mechanical.m3.cycle/v1,ac,feed,6453210,stress,jitter,bore_100,08-ac-n10,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n11,4,mechanical.m3.cycle/v1,ac,feed,6453211,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-s11,4,mechanical.m3.cycle/v1,ac,feed,6453211,stress,jitter,bore_150,08-ac-n11,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n12,4,mechanical.m3.cycle/v1,ac,feed,6453212,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n13,4,mechanical.m3.cycle/v1,ac,feed,6453213,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n14,4,mechanical.m3.cycle/v1,ac,feed,6453214,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+08-ac-n15,4,mechanical.m3.cycle/v1,ac,feed,6453215,test,jitter,nominal,,False,225,125.0,从供料座抓起螺钉。先半插再松爪。用扳手拧到承载，拔出后再反拧至半深。放回扳手和螺钉。
+09-ac-n00,5,electronics.uno.icsp/v1,ac,feed,6453300,dev,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n01,5,electronics.uno.icsp/v1,ac,feed,6453301,dev,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n02,5,electronics.uno.icsp/v1,ac,feed,6453302,dev,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n03,5,electronics.uno.icsp/v1,ac,feed,6453303,dev,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n04,5,electronics.uno.icsp/v1,ac,feed,6453304,val,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n05,5,electronics.uno.icsp/v1,ac,feed,6453305,val,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n06,5,electronics.uno.icsp/v1,ac,feed,6453306,val,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n07,5,electronics.uno.icsp/v1,ac,feed,6453307,val,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n08,5,electronics.uno.icsp/v1,ac,feed,6453308,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-s08,5,electronics.uno.icsp/v1,ac,feed,6453308,stress,jitter,tight,09-ac-n08,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n09,5,electronics.uno.icsp/v1,ac,feed,6453309,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-s09,5,electronics.uno.icsp/v1,ac,feed,6453309,stress,jitter,roomy,09-ac-n09,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n10,5,electronics.uno.icsp/v1,ac,feed,6453310,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-s10,5,electronics.uno.icsp/v1,ac,feed,6453310,stress,jitter,tight,09-ac-n10,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n11,5,electronics.uno.icsp/v1,ac,feed,6453311,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-s11,5,electronics.uno.icsp/v1,ac,feed,6453311,stress,jitter,roomy,09-ac-n11,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n12,5,electronics.uno.icsp/v1,ac,feed,6453312,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n13,5,electronics.uno.icsp/v1,ac,feed,6453313,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n14,5,electronics.uno.icsp/v1,ac,feed,6453314,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+09-ac-n15,5,electronics.uno.icsp/v1,ac,feed,6453315,test,jitter,nominal,,True,15,25.0,先从料架取件。装好开发板的 2×3 排针。让六根针全部穿过孔位，塑料底座贴合，松爪并撤离。
+10-ac-n00,6,electronics.ffc.flip_lock/v2,ac,feed,6453400,dev,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n01,6,electronics.ffc.flip_lock/v2,ac,feed,6453401,dev,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n02,6,electronics.ffc.flip_lock/v2,ac,feed,6453402,dev,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n03,6,electronics.ffc.flip_lock/v2,ac,feed,6453403,dev,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n04,6,electronics.ffc.flip_lock/v2,ac,feed,6453404,val,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n05,6,electronics.ffc.flip_lock/v2,ac,feed,6453405,val,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n06,6,electronics.ffc.flip_lock/v2,ac,feed,6453406,val,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n07,6,electronics.ffc.flip_lock/v2,ac,feed,6453407,val,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n08,6,electronics.ffc.flip_lock/v2,ac,feed,6453408,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-s08,6,electronics.ffc.flip_lock/v2,ac,feed,6453408,stress,jitter,thin,10-ac-n08,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n09,6,electronics.ffc.flip_lock/v2,ac,feed,6453409,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-s09,6,electronics.ffc.flip_lock/v2,ac,feed,6453409,stress,jitter,thick,10-ac-n09,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n10,6,electronics.ffc.flip_lock/v2,ac,feed,6453410,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-s10,6,electronics.ffc.flip_lock/v2,ac,feed,6453410,stress,jitter,soft,10-ac-n10,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n11,6,electronics.ffc.flip_lock/v2,ac,feed,6453411,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-s11,6,electronics.ffc.flip_lock/v2,ac,feed,6453411,stress,jitter,stiff,10-ac-n11,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n12,6,electronics.ffc.flip_lock/v2,ac,feed,6453412,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n13,6,electronics.ffc.flip_lock/v2,ac,feed,6453413,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n14,6,electronics.ffc.flip_lock/v2,ac,feed,6453414,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+10-ac-n15,6,electronics.ffc.flip_lock/v2,ac,feed,6453415,test,jitter,nominal,,True,15,10.0,夹住排线的蓝色补强端，掀开电路板上的翻盖。让触点朝下，水平送到底，压下翻盖锁紧，轻拉复查后松手撤离。
+11-ac-n00,7,electronics.storage.m2_2280/v2,ac,feed,6453500,dev,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n01,7,electronics.storage.m2_2280/v2,ac,feed,6453501,dev,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n02,7,electronics.storage.m2_2280/v2,ac,feed,6453502,dev,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n03,7,electronics.storage.m2_2280/v2,ac,feed,6453503,dev,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n04,7,electronics.storage.m2_2280/v2,ac,feed,6453504,val,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n05,7,electronics.storage.m2_2280/v2,ac,feed,6453505,val,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n06,7,electronics.storage.m2_2280/v2,ac,feed,6453506,val,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n07,7,electronics.storage.m2_2280/v2,ac,feed,6453507,val,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n08,7,electronics.storage.m2_2280/v2,ac,feed,6453508,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-s08,7,electronics.storage.m2_2280/v2,ac,feed,6453508,stress,jitter,snug_key,11-ac-n08,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n09,7,electronics.storage.m2_2280/v2,ac,feed,6453509,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-s09,7,electronics.storage.m2_2280/v2,ac,feed,6453509,stress,jitter,relaxed_key,11-ac-n09,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n10,7,electronics.storage.m2_2280/v2,ac,feed,6453510,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-s10,7,electronics.storage.m2_2280/v2,ac,feed,6453510,stress,jitter,thin,11-ac-n10,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n11,7,electronics.storage.m2_2280/v2,ac,feed,6453511,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-s11,7,electronics.storage.m2_2280/v2,ac,feed,6453511,stress,jitter,boundary,11-ac-n11,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n12,7,electronics.storage.m2_2280/v2,ac,feed,6453512,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n13,7,electronics.storage.m2_2280/v2,ac,feed,6453513,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n14,7,electronics.storage.m2_2280/v2,ac,feed,6453514,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+11-ac-n15,7,electronics.storage.m2_2280/v2,ac,feed,6453515,test,jitter,nominal,,True,15,25.0,捏住 2280 模块两侧，从料架取出，沿 M 键斜插，压平至支柱，转动尾扣后松开并撤离双手。
+12-ac-n00,8,cabinet.relay.ns35/v3,ac,feed,6453600,dev,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n01,8,cabinet.relay.ns35/v3,ac,feed,6453601,dev,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n02,8,cabinet.relay.ns35/v3,ac,feed,6453602,dev,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n03,8,cabinet.relay.ns35/v3,ac,feed,6453603,dev,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n04,8,cabinet.relay.ns35/v3,ac,feed,6453604,val,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n05,8,cabinet.relay.ns35/v3,ac,feed,6453605,val,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n06,8,cabinet.relay.ns35/v3,ac,feed,6453606,val,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n07,8,cabinet.relay.ns35/v3,ac,feed,6453607,val,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n08,8,cabinet.relay.ns35/v3,ac,feed,6453608,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-s08,8,cabinet.relay.ns35/v3,ac,feed,6453608,stress,jitter,rail_348,12-ac-n08,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n09,8,cabinet.relay.ns35/v3,ac,feed,6453609,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-s09,8,cabinet.relay.ns35/v3,ac,feed,6453609,stress,jitter,rail_352,12-ac-n09,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n10,8,cabinet.relay.ns35/v3,ac,feed,6453610,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-s10,8,cabinet.relay.ns35/v3,ac,feed,6453610,stress,jitter,hard,12-ac-n10,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n11,8,cabinet.relay.ns35/v3,ac,feed,6453611,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-s11,8,cabinet.relay.ns35/v3,ac,feed,6453611,stress,jitter,soft,12-ac-n11,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n12,8,cabinet.relay.ns35/v3,ac,feed,6453612,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n13,8,cabinet.relay.ns35/v3,ac,feed,6453613,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n14,8,cabinet.relay.ns35/v3,ac,feed,6453614,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+12-ac-n15,8,cabinet.relay.ns35/v3,ac,feed,6453615,test,jitter,nominal,,True,15,25.0,抓住灰色继电器底座，从料座取出 K05。对准标记挂上固定钩，翻转压扣，向上拉验两侧锁止。松手并撤离。
+13-ac-n00,9,cabinet.terminal.wire/v2,ac,feed,6453700,dev,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-19。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n01,9,cabinet.terminal.wire/v2,ac,feed,6453701,dev,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n02,9,cabinet.terminal.wire/v2,ac,feed,6453702,dev,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-31。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n03,9,cabinet.terminal.wire/v2,ac,feed,6453703,dev,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-16。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n04,9,cabinet.terminal.wire/v2,ac,feed,6453704,val,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-15。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n05,9,cabinet.terminal.wire/v2,ac,feed,6453705,val,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n06,9,cabinet.terminal.wire/v2,ac,feed,6453706,val,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-23。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n07,9,cabinet.terminal.wire/v2,ac,feed,6453707,val,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-30。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n08,9,cabinet.terminal.wire/v2,ac,feed,6453708,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-22。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-s08,9,cabinet.terminal.wire/v2,ac,feed,6453708,stress,jitter,tight,13-ac-n08,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-22。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n09,9,cabinet.terminal.wire/v2,ac,feed,6453709,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-s09,9,cabinet.terminal.wire/v2,ac,feed,6453709,stress,jitter,wide,13-ac-n09,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n10,9,cabinet.terminal.wire/v2,ac,feed,6453710,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-31。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-s10,9,cabinet.terminal.wire/v2,ac,feed,6453710,stress,jitter,soft_leaf,13-ac-n10,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-31。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n11,9,cabinet.terminal.wire/v2,ac,feed,6453711,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-20。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-s11,9,cabinet.terminal.wire/v2,ac,feed,6453711,stress,jitter,hard_leaf,13-ac-n11,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-20。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n12,9,cabinet.terminal.wire/v2,ac,feed,6453712,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-27。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n13,9,cabinet.terminal.wire/v2,ac,feed,6453713,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-16。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n14,9,cabinet.terminal.wire/v2,ac,feed,6453714,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-19。不要触动相邻端子。向上拉验，松手并撤离。
+13-ac-n15,9,cabinet.terminal.wire/v2,ac,feed,6453715,test,jitter,nominal,,True,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-23。不要触动相邻端子。向上拉验，松手并撤离。
+14-ac-n00,9,cabinet.terminal.service/v2,ac,feed,6453700,dev,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-19。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n01,9,cabinet.terminal.service/v2,ac,feed,6453701,dev,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n02,9,cabinet.terminal.service/v2,ac,feed,6453702,dev,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-31。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n03,9,cabinet.terminal.service/v2,ac,feed,6453703,dev,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-16。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n04,9,cabinet.terminal.service/v2,ac,feed,6453704,val,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-15。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n05,9,cabinet.terminal.service/v2,ac,feed,6453705,val,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n06,9,cabinet.terminal.service/v2,ac,feed,6453706,val,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-23。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n07,9,cabinet.terminal.service/v2,ac,feed,6453707,val,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-30。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n08,9,cabinet.terminal.service/v2,ac,feed,6453708,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-22。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-s08,9,cabinet.terminal.service/v2,ac,feed,6453708,stress,jitter,tight,14-ac-n08,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-22。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n09,9,cabinet.terminal.service/v2,ac,feed,6453709,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-s09,9,cabinet.terminal.service/v2,ac,feed,6453709,stress,jitter,wide,14-ac-n09,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-33。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n10,9,cabinet.terminal.service/v2,ac,feed,6453710,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-31。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-s10,9,cabinet.terminal.service/v2,ac,feed,6453710,stress,jitter,soft_leaf,14-ac-n10,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-31。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n11,9,cabinet.terminal.service/v2,ac,feed,6453711,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-20。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-s11,9,cabinet.terminal.service/v2,ac,feed,6453711,stress,jitter,hard_leaf,14-ac-n11,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-20。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n12,9,cabinet.terminal.service/v2,ac,feed,6453712,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-27。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n13,9,cabinet.terminal.service/v2,ac,feed,6453713,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-16。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n14,9,cabinet.terminal.service/v2,ac,feed,6453714,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-19。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+14-ac-n15,9,cabinet.terminal.service/v2,ac,feed,6453715,test,jitter,nominal,,False,15,20.0,从 W7 料座夹取红色管形端头。接入 X2-23。不要触动相邻端子。向上拉验，松手并撤离。重新夹线，压住对应橙色按钮解锁，拔出后放回 W7 并撤爪。
+15-ac-n00,10,machine.spindle.prove/v2,ac,feed,6453800,dev,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n01,10,machine.spindle.prove/v2,ac,feed,6453801,dev,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n02,10,machine.spindle.prove/v2,ac,feed,6453802,dev,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n03,10,machine.spindle.prove/v2,ac,feed,6453803,dev,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n04,10,machine.spindle.prove/v2,ac,feed,6453804,val,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n05,10,machine.spindle.prove/v2,ac,feed,6453805,val,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n06,10,machine.spindle.prove/v2,ac,feed,6453806,val,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n07,10,machine.spindle.prove/v2,ac,feed,6453807,val,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n08,10,machine.spindle.prove/v2,ac,feed,6453808,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-s08,10,machine.spindle.prove/v2,ac,feed,6453808,stress,jitter,tight,15-ac-n08,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n09,10,machine.spindle.prove/v2,ac,feed,6453809,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-s09,10,machine.spindle.prove/v2,ac,feed,6453809,stress,jitter,easy,15-ac-n09,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n10,10,machine.spindle.prove/v2,ac,feed,6453810,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-s10,10,machine.spindle.prove/v2,ac,feed,6453810,stress,jitter,wide_channel,15-ac-n10,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n11,10,machine.spindle.prove/v2,ac,feed,6453811,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-s11,10,machine.spindle.prove/v2,ac,feed,6453811,stress,jitter,soft,15-ac-n11,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n12,10,machine.spindle.prove/v2,ac,feed,6453812,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n13,10,machine.spindle.prove/v2,ac,feed,6453813,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n14,10,machine.spindle.prove/v2,ac,feed,6453814,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+15-ac-n15,10,machine.spindle.prove/v2,ac,feed,6453815,test,jitter,nominal,,True,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。先让双手离开。再用左手夹住轴承外圈，向上拉验挡圈，放回轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n00,10,machine.spindle.seat/v2,ac,feed,6453800,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n01,10,machine.spindle.seat/v2,ac,feed,6453801,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n02,10,machine.spindle.seat/v2,ac,feed,6453802,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n03,10,machine.spindle.seat/v2,ac,feed,6453803,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n04,10,machine.spindle.seat/v2,ac,feed,6453804,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n05,10,machine.spindle.seat/v2,ac,feed,6453805,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n06,10,machine.spindle.seat/v2,ac,feed,6453806,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n07,10,machine.spindle.seat/v2,ac,feed,6453807,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n08,10,machine.spindle.seat/v2,ac,feed,6453808,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-s08,10,machine.spindle.seat/v2,ac,feed,6453808,stress,jitter,tight,16-ac-n08,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n09,10,machine.spindle.seat/v2,ac,feed,6453809,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-s09,10,machine.spindle.seat/v2,ac,feed,6453809,stress,jitter,easy,16-ac-n09,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n10,10,machine.spindle.seat/v2,ac,feed,6453810,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-s10,10,machine.spindle.seat/v2,ac,feed,6453810,stress,jitter,wide_channel,16-ac-n10,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n11,10,machine.spindle.seat/v2,ac,feed,6453811,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-s11,10,machine.spindle.seat/v2,ac,feed,6453811,stress,jitter,soft,16-ac-n11,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n12,10,machine.spindle.seat/v2,ac,feed,6453812,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n13,10,machine.spindle.seat/v2,ac,feed,6453813,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n14,10,machine.spindle.seat/v2,ac,feed,6453814,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+16-ac-n15,10,machine.spindle.seat/v2,ac,feed,6453815,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。双手撤离，确认组件稳定。
+17-ac-n00,10,machine.spindle.retain/v2,ac,feed,6453800,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n01,10,machine.spindle.retain/v2,ac,feed,6453801,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n02,10,machine.spindle.retain/v2,ac,feed,6453802,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n03,10,machine.spindle.retain/v2,ac,feed,6453803,dev,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n04,10,machine.spindle.retain/v2,ac,feed,6453804,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n05,10,machine.spindle.retain/v2,ac,feed,6453805,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n06,10,machine.spindle.retain/v2,ac,feed,6453806,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n07,10,machine.spindle.retain/v2,ac,feed,6453807,val,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n08,10,machine.spindle.retain/v2,ac,feed,6453808,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-s08,10,machine.spindle.retain/v2,ac,feed,6453808,stress,jitter,tight,17-ac-n08,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n09,10,machine.spindle.retain/v2,ac,feed,6453809,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-s09,10,machine.spindle.retain/v2,ac,feed,6453809,stress,jitter,easy,17-ac-n09,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n10,10,machine.spindle.retain/v2,ac,feed,6453810,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-s10,10,machine.spindle.retain/v2,ac,feed,6453810,stress,jitter,wide_channel,17-ac-n10,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n11,10,machine.spindle.retain/v2,ac,feed,6453811,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-s11,10,machine.spindle.retain/v2,ac,feed,6453811,stress,jitter,soft,17-ac-n11,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n12,10,machine.spindle.retain/v2,ac,feed,6453812,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n13,10,machine.spindle.retain/v2,ac,feed,6453813,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n14,10,machine.spindle.retain/v2,ac,feed,6453814,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+17-ac-n15,10,machine.spindle.retain/v2,ac,feed,6453815,test,jitter,nominal,,False,15,20.0,用左手从左座取出 6004 轴承，套上立轴，落在轴肩并松开。用右手将右座的轴用挡圈张开，越过轴端，在槽内释放，拔出两根钳针。双手撤离，确认组件稳定。
+18-ac-n00,11,hydraulics.seal.install/v2,ac,feed,6453900,dev,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n01,11,hydraulics.seal.install/v2,ac,feed,6453901,dev,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n02,11,hydraulics.seal.install/v2,ac,feed,6453902,dev,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n03,11,hydraulics.seal.install/v2,ac,feed,6453903,dev,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n04,11,hydraulics.seal.install/v2,ac,feed,6453904,val,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n05,11,hydraulics.seal.install/v2,ac,feed,6453905,val,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n06,11,hydraulics.seal.install/v2,ac,feed,6453906,val,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n07,11,hydraulics.seal.install/v2,ac,feed,6453907,val,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n08,11,hydraulics.seal.install/v2,ac,feed,6453908,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-s08,11,hydraulics.seal.install/v2,ac,feed,6453908,stress,jitter,dry,18-ac-n08,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n09,11,hydraulics.seal.install/v2,ac,feed,6453909,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-s09,11,hydraulics.seal.install/v2,ac,feed,6453909,stress,jitter,oiled,18-ac-n09,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n10,11,hydraulics.seal.install/v2,ac,feed,6453910,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-s10,11,hydraulics.seal.install/v2,ac,feed,6453910,stress,jitter,deep,18-ac-n10,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n11,11,hydraulics.seal.install/v2,ac,feed,6453911,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-s11,11,hydraulics.seal.install/v2,ac,feed,6453911,stress,jitter,narrow,18-ac-n11,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n12,11,hydraulics.seal.install/v2,ac,feed,6453912,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n13,11,hydraulics.seal.install/v2,ac,feed,6453913,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n14,11,hydraulics.seal.install/v2,ac,feed,6453914,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+18-ac-n15,11,hydraulics.seal.install/v2,ac,feed,6453915,test,jitter,nominal,,True,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+19-ac-n00,11,hydraulics.seal.transfer/v2,ac,feed,6453900,dev,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n01,11,hydraulics.seal.transfer/v2,ac,feed,6453901,dev,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n02,11,hydraulics.seal.transfer/v2,ac,feed,6453902,dev,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n03,11,hydraulics.seal.transfer/v2,ac,feed,6453903,dev,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n04,11,hydraulics.seal.transfer/v2,ac,feed,6453904,val,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n05,11,hydraulics.seal.transfer/v2,ac,feed,6453905,val,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n06,11,hydraulics.seal.transfer/v2,ac,feed,6453906,val,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n07,11,hydraulics.seal.transfer/v2,ac,feed,6453907,val,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n08,11,hydraulics.seal.transfer/v2,ac,feed,6453908,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-s08,11,hydraulics.seal.transfer/v2,ac,feed,6453908,stress,jitter,dry,19-ac-n08,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n09,11,hydraulics.seal.transfer/v2,ac,feed,6453909,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-s09,11,hydraulics.seal.transfer/v2,ac,feed,6453909,stress,jitter,oiled,19-ac-n09,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n10,11,hydraulics.seal.transfer/v2,ac,feed,6453910,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-s10,11,hydraulics.seal.transfer/v2,ac,feed,6453910,stress,jitter,deep,19-ac-n10,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n11,11,hydraulics.seal.transfer/v2,ac,feed,6453911,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-s11,11,hydraulics.seal.transfer/v2,ac,feed,6453911,stress,jitter,narrow,19-ac-n11,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n12,11,hydraulics.seal.transfer/v2,ac,feed,6453912,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n13,11,hydraulics.seal.transfer/v2,ac,feed,6453913,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n14,11,hydraulics.seal.transfer/v2,ac,feed,6453914,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+19-ac-n15,11,hydraulics.seal.transfer/v2,ac,feed,6453915,test,jitter,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。留在导锥上，不要下压。双手撤开，保持工件稳定。
+20-ac-n00,11,hydraulics.seal.offset/v1,ac,feed,6453900,dev,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n01,11,hydraulics.seal.offset/v1,ac,feed,6453901,dev,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n02,11,hydraulics.seal.offset/v1,ac,feed,6453902,dev,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n03,11,hydraulics.seal.offset/v1,ac,feed,6453903,dev,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n04,11,hydraulics.seal.offset/v1,ac,feed,6453904,val,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n05,11,hydraulics.seal.offset/v1,ac,feed,6453905,val,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n06,11,hydraulics.seal.offset/v1,ac,feed,6453906,val,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n07,11,hydraulics.seal.offset/v1,ac,feed,6453907,val,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n08,11,hydraulics.seal.offset/v1,ac,feed,6453908,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-s08,11,hydraulics.seal.offset/v1,ac,feed,6453908,stress,r120,nominal,20-ac-n08,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n09,11,hydraulics.seal.offset/v1,ac,feed,6453909,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-s09,11,hydraulics.seal.offset/v1,ac,feed,6453909,stress,r200,nominal,20-ac-n09,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n10,11,hydraulics.seal.offset/v1,ac,feed,6453910,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-s10,11,hydraulics.seal.offset/v1,ac,feed,6453910,stress,r120,nominal,20-ac-n10,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n11,11,hydraulics.seal.offset/v1,ac,feed,6453911,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-s11,11,hydraulics.seal.offset/v1,ac,feed,6453911,stress,r200,nominal,20-ac-n11,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n12,11,hydraulics.seal.offset/v1,ac,feed,6453912,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n13,11,hydraulics.seal.offset/v1,ac,feed,6453913,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n14,11,hydraulics.seal.offset/v1,ac,feed,6453914,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+20-ac-n15,11,hydraulics.seal.offset/v1,ac,feed,6453915,test,r070,nominal,,False,15,10.0,用左手从料座取出黑色胶圈，套到黄铜导锥上，松手。对准右手压套，把整圈推过轴肩，压入环槽。双手撤开，保持工件稳定。
+21-ac-n00,12,optics.lens.retain/v1,ac,feed,6454000,dev,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n01,12,optics.lens.retain/v1,ac,feed,6454001,dev,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n02,12,optics.lens.retain/v1,ac,feed,6454002,dev,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n03,12,optics.lens.retain/v1,ac,feed,6454003,dev,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n04,12,optics.lens.retain/v1,ac,feed,6454004,val,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n05,12,optics.lens.retain/v1,ac,feed,6454005,val,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n06,12,optics.lens.retain/v1,ac,feed,6454006,val,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n07,12,optics.lens.retain/v1,ac,feed,6454007,val,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n08,12,optics.lens.retain/v1,ac,feed,6454008,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-s08,12,optics.lens.retain/v1,ac,feed,6454008,stress,jitter,soft,21-ac-n08,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n09,12,optics.lens.retain/v1,ac,feed,6454009,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-s09,12,optics.lens.retain/v1,ac,feed,6454009,stress,jitter,hard,21-ac-n09,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n10,12,optics.lens.retain/v1,ac,feed,6454010,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-s10,12,optics.lens.retain/v1,ac,feed,6454010,stress,jitter,thin,21-ac-n10,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n11,12,optics.lens.retain/v1,ac,feed,6454011,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-s11,12,optics.lens.retain/v1,ac,feed,6454011,stress,jitter,thick,21-ac-n11,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n12,12,optics.lens.retain/v1,ac,feed,6454012,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n13,12,optics.lens.retain/v1,ac,feed,6454013,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n14,12,optics.lens.retain/v1,ac,feed,6454014,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+21-ac-n15,12,optics.lens.retain/v1,ac,feed,6454015,test,jitter,nominal,,True,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。右手取出右侧压圈，旋入镜筒，使六个弹性触点压稳镜片，避开光学通光区，释放并撤开双手。
+22-ac-n00,12,optics.lens.seat/v1,ac,feed,6454000,dev,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n01,12,optics.lens.seat/v1,ac,feed,6454001,dev,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n02,12,optics.lens.seat/v1,ac,feed,6454002,dev,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n03,12,optics.lens.seat/v1,ac,feed,6454003,dev,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n04,12,optics.lens.seat/v1,ac,feed,6454004,val,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n05,12,optics.lens.seat/v1,ac,feed,6454005,val,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n06,12,optics.lens.seat/v1,ac,feed,6454006,val,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n07,12,optics.lens.seat/v1,ac,feed,6454007,val,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n08,12,optics.lens.seat/v1,ac,feed,6454008,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-s08,12,optics.lens.seat/v1,ac,feed,6454008,stress,jitter,soft,22-ac-n08,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n09,12,optics.lens.seat/v1,ac,feed,6454009,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-s09,12,optics.lens.seat/v1,ac,feed,6454009,stress,jitter,hard,22-ac-n09,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n10,12,optics.lens.seat/v1,ac,feed,6454010,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-s10,12,optics.lens.seat/v1,ac,feed,6454010,stress,jitter,thin,22-ac-n10,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n11,12,optics.lens.seat/v1,ac,feed,6454011,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-s11,12,optics.lens.seat/v1,ac,feed,6454011,stress,jitter,thick,22-ac-n11,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n12,12,optics.lens.seat/v1,ac,feed,6454012,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n13,12,optics.lens.seat/v1,ac,feed,6454013,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n14,12,optics.lens.seat/v1,ac,feed,6454014,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+22-ac-n15,12,optics.lens.seat/v1,ac,feed,6454015,test,jitter,nominal,,False,15,25.0,用左手夹取透镜边缘，将平面朝下的透镜落到三点支座。不要安装压圈。避开光学通光区，释放并撤开双手。
+23-ac-n00,13,panel.branch.pull/v1,ac,feed,6454100,dev,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n01,13,panel.branch.pull/v1,ac,feed,6454101,dev,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n02,13,panel.branch.pull/v1,ac,feed,6454102,dev,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n03,13,panel.branch.pull/v1,ac,feed,6454103,dev,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n04,13,panel.branch.pull/v1,ac,feed,6454104,val,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n05,13,panel.branch.pull/v1,ac,feed,6454105,val,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n06,13,panel.branch.pull/v1,ac,feed,6454106,val,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n07,13,panel.branch.pull/v1,ac,feed,6454107,val,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n08,13,panel.branch.pull/v1,ac,feed,6454108,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-s08,13,panel.branch.pull/v1,ac,feed,6454108,stress,jitter,weak,23-ac-n08,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n09,13,panel.branch.pull/v1,ac,feed,6454109,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-s09,13,panel.branch.pull/v1,ac,feed,6454109,stress,jitter,firm,23-ac-n09,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n10,13,panel.branch.pull/v1,ac,feed,6454110,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-s10,13,panel.branch.pull/v1,ac,feed,6454110,stress,jitter,loose,23-ac-n10,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n11,13,panel.branch.pull/v1,ac,feed,6454111,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-s11,13,panel.branch.pull/v1,ac,feed,6454111,stress,jitter,narrow,23-ac-n11,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n12,13,panel.branch.pull/v1,ac,feed,6454112,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n13,13,panel.branch.pull/v1,ac,feed,6454113,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n14,13,panel.branch.pull/v1,ac,feed,6454114,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+23-ac-n15,13,panel.branch.pull/v1,ac,feed,6454115,test,jitter,nominal,,True,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端先放到停放位，再向上拉验 K3，放回停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n00,13,panel.branch.retain/v1,ac,feed,6454100,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n01,13,panel.branch.retain/v1,ac,feed,6454101,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n02,13,panel.branch.retain/v1,ac,feed,6454102,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n03,13,panel.branch.retain/v1,ac,feed,6454103,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n04,13,panel.branch.retain/v1,ac,feed,6454104,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n05,13,panel.branch.retain/v1,ac,feed,6454105,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n06,13,panel.branch.retain/v1,ac,feed,6454106,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n07,13,panel.branch.retain/v1,ac,feed,6454107,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n08,13,panel.branch.retain/v1,ac,feed,6454108,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-s08,13,panel.branch.retain/v1,ac,feed,6454108,stress,jitter,weak,24-ac-n08,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n09,13,panel.branch.retain/v1,ac,feed,6454109,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-s09,13,panel.branch.retain/v1,ac,feed,6454109,stress,jitter,firm,24-ac-n09,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n10,13,panel.branch.retain/v1,ac,feed,6454110,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-s10,13,panel.branch.retain/v1,ac,feed,6454110,stress,jitter,loose,24-ac-n10,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n11,13,panel.branch.retain/v1,ac,feed,6454111,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-s11,13,panel.branch.retain/v1,ac,feed,6454111,stress,jitter,narrow,24-ac-n11,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n12,13,panel.branch.retain/v1,ac,feed,6454112,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n13,13,panel.branch.retain/v1,ac,feed,6454113,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n14,13,panel.branch.retain/v1,ac,feed,6454114,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+24-ac-n15,13,panel.branch.retain/v1,ac,feed,6454115,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，固定在三只卡口内。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n00,13,panel.branch.ordered/v1,ac,feed,6454100,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n01,13,panel.branch.ordered/v1,ac,feed,6454101,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n02,13,panel.branch.ordered/v1,ac,feed,6454102,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n03,13,panel.branch.ordered/v1,ac,feed,6454103,dev,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n04,13,panel.branch.ordered/v1,ac,feed,6454104,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n05,13,panel.branch.ordered/v1,ac,feed,6454105,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n06,13,panel.branch.ordered/v1,ac,feed,6454106,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n07,13,panel.branch.ordered/v1,ac,feed,6454107,val,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n08,13,panel.branch.ordered/v1,ac,feed,6454108,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-s08,13,panel.branch.ordered/v1,ac,feed,6454108,stress,jitter,weak,25-ac-n08,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n09,13,panel.branch.ordered/v1,ac,feed,6454109,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-s09,13,panel.branch.ordered/v1,ac,feed,6454109,stress,jitter,firm,25-ac-n09,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n10,13,panel.branch.ordered/v1,ac,feed,6454110,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-s10,13,panel.branch.ordered/v1,ac,feed,6454110,stress,jitter,loose,25-ac-n10,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n11,13,panel.branch.ordered/v1,ac,feed,6454111,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-s11,13,panel.branch.ordered/v1,ac,feed,6454111,stress,jitter,narrow,25-ac-n11,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n12,13,panel.branch.ordered/v1,ac,feed,6454112,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n13,13,panel.branch.ordered/v1,ac,feed,6454113,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n14,13,panel.branch.ordered/v1,ac,feed,6454114,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+25-ac-n15,13,panel.branch.ordered/v1,ac,feed,6454115,test,jitter,nominal,,False,15,25.0,从料架取起标有 B03 的线缆，绕过导向柱，按 K1、K2、K3 的顺序扣牢。将包胶端放到停放位。不要碰电气模块。松开并撤回两只手。
+26-ac-n00,14,metrology.slide.cycle/v2,ac,feed,6454200,dev,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n01,14,metrology.slide.cycle/v2,ac,feed,6454201,dev,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n02,14,metrology.slide.cycle/v2,ac,feed,6454202,dev,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n03,14,metrology.slide.cycle/v2,ac,feed,6454203,dev,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n04,14,metrology.slide.cycle/v2,ac,feed,6454204,val,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n05,14,metrology.slide.cycle/v2,ac,feed,6454205,val,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n06,14,metrology.slide.cycle/v2,ac,feed,6454206,val,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n07,14,metrology.slide.cycle/v2,ac,feed,6454207,val,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n08,14,metrology.slide.cycle/v2,ac,feed,6454208,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-s08,14,metrology.slide.cycle/v2,ac,feed,6454208,stress,jitter,slim,26-ac-n08,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n09,14,metrology.slide.cycle/v2,ac,feed,6454209,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-s09,14,metrology.slide.cycle/v2,ac,feed,6454209,stress,jitter,thick,26-ac-n09,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n10,14,metrology.slide.cycle/v2,ac,feed,6454210,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-s10,14,metrology.slide.cycle/v2,ac,feed,6454210,stress,jitter,deep,26-ac-n10,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n11,14,metrology.slide.cycle/v2,ac,feed,6454211,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-s11,14,metrology.slide.cycle/v2,ac,feed,6454211,stress,jitter,hard,26-ac-n11,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n12,14,metrology.slide.cycle/v2,ac,feed,6454212,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n13,14,metrology.slide.cycle/v2,ac,feed,6454213,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n14,14,metrology.slide.cycle/v2,ac,feed,6454214,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+26-ac-n15,14,metrology.slide.cycle/v2,ac,feed,6454215,test,jitter,nominal,,True,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。待夹稳后再次开夹，取回同一片，水平送回原槽并撤手。避开刻度面和其它玻片。
+27-ac-n00,14,metrology.slide.extract/v2,ac,feed,6454200,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n01,14,metrology.slide.extract/v2,ac,feed,6454201,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n02,14,metrology.slide.extract/v2,ac,feed,6454202,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n03,14,metrology.slide.extract/v2,ac,feed,6454203,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n04,14,metrology.slide.extract/v2,ac,feed,6454204,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n05,14,metrology.slide.extract/v2,ac,feed,6454205,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n06,14,metrology.slide.extract/v2,ac,feed,6454206,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n07,14,metrology.slide.extract/v2,ac,feed,6454207,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n08,14,metrology.slide.extract/v2,ac,feed,6454208,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-s08,14,metrology.slide.extract/v2,ac,feed,6454208,stress,jitter,slim,27-ac-n08,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n09,14,metrology.slide.extract/v2,ac,feed,6454209,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-s09,14,metrology.slide.extract/v2,ac,feed,6454209,stress,jitter,thick,27-ac-n09,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n10,14,metrology.slide.extract/v2,ac,feed,6454210,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-s10,14,metrology.slide.extract/v2,ac,feed,6454210,stress,jitter,deep,27-ac-n10,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n11,14,metrology.slide.extract/v2,ac,feed,6454211,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-s11,14,metrology.slide.extract/v2,ac,feed,6454211,stress,jitter,hard,27-ac-n11,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n12,14,metrology.slide.extract/v2,ac,feed,6454212,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n13,14,metrology.slide.extract/v2,ac,feed,6454213,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n14,14,metrology.slide.extract/v2,ac,feed,6454214,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+27-ac-n15,14,metrology.slide.extract/v2,ac,feed,6454215,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。在原槽上方保持夹稳。不要触碰相邻玻片。
+28-ac-n00,14,metrology.slide.seat/v2,ac,feed,6454200,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n01,14,metrology.slide.seat/v2,ac,feed,6454201,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n02,14,metrology.slide.seat/v2,ac,feed,6454202,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n03,14,metrology.slide.seat/v2,ac,feed,6454203,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n04,14,metrology.slide.seat/v2,ac,feed,6454204,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n05,14,metrology.slide.seat/v2,ac,feed,6454205,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n06,14,metrology.slide.seat/v2,ac,feed,6454206,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n07,14,metrology.slide.seat/v2,ac,feed,6454207,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n08,14,metrology.slide.seat/v2,ac,feed,6454208,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-s08,14,metrology.slide.seat/v2,ac,feed,6454208,stress,jitter,slim,28-ac-n08,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n09,14,metrology.slide.seat/v2,ac,feed,6454209,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-s09,14,metrology.slide.seat/v2,ac,feed,6454209,stress,jitter,thick,28-ac-n09,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n10,14,metrology.slide.seat/v2,ac,feed,6454210,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-s10,14,metrology.slide.seat/v2,ac,feed,6454210,stress,jitter,deep,28-ac-n10,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n11,14,metrology.slide.seat/v2,ac,feed,6454211,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-s11,14,metrology.slide.seat/v2,ac,feed,6454211,stress,jitter,hard,28-ac-n11,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n12,14,metrology.slide.seat/v2,ac,feed,6454212,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n13,14,metrology.slide.seat/v2,ac,feed,6454213,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n14,14,metrology.slide.seat/v2,ac,feed,6454214,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+28-ac-n15,14,metrology.slide.seat/v2,ac,feed,6454215,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。将玻片靠齐载台基准，松手撤离。避开刻度面和其它玻片。
+29-ac-n00,14,metrology.slide.guided/v2,ac,feed,6454200,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n01,14,metrology.slide.guided/v2,ac,feed,6454201,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n02,14,metrology.slide.guided/v2,ac,feed,6454202,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n03,14,metrology.slide.guided/v2,ac,feed,6454203,dev,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n04,14,metrology.slide.guided/v2,ac,feed,6454204,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n05,14,metrology.slide.guided/v2,ac,feed,6454205,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n06,14,metrology.slide.guided/v2,ac,feed,6454206,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n07,14,metrology.slide.guided/v2,ac,feed,6454207,val,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n08,14,metrology.slide.guided/v2,ac,feed,6454208,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-s08,14,metrology.slide.guided/v2,ac,feed,6454208,stress,jitter,slim,29-ac-n08,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-04 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n09,14,metrology.slide.guided/v2,ac,feed,6454209,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-s09,14,metrology.slide.guided/v2,ac,feed,6454209,stress,jitter,thick,29-ac-n09,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n10,14,metrology.slide.guided/v2,ac,feed,6454210,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-s10,14,metrology.slide.guided/v2,ac,feed,6454210,stress,jitter,deep,29-ac-n10,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n11,14,metrology.slide.guided/v2,ac,feed,6454211,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-s11,14,metrology.slide.guided/v2,ac,feed,6454211,stress,jitter,hard,29-ac-n11,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n12,14,metrology.slide.guided/v2,ac,feed,6454212,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n13,14,metrology.slide.guided/v2,ac,feed,6454213,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-06 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n14,14,metrology.slide.guided/v2,ac,feed,6454214,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+29-ac-n15,14,metrology.slide.guided/v2,ac,feed,6454215,test,jitter,nominal,,False,15,50.0,只夹磨砂端边缘，从料匣平抽 MC-05 并抬起。保持弹簧夹打开，从侧面引入，靠齐载台基准。松手、合夹并撤离。避开刻度面和其它玻片。
+30-ac-n00,15,metrology.bridge.inspect/v1,ac,feed,6454300,dev,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n01,15,metrology.bridge.inspect/v1,ac,feed,6454301,dev,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n02,15,metrology.bridge.inspect/v1,ac,feed,6454302,dev,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n03,15,metrology.bridge.inspect/v1,ac,feed,6454303,dev,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n04,15,metrology.bridge.inspect/v1,ac,feed,6454304,val,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n05,15,metrology.bridge.inspect/v1,ac,feed,6454305,val,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n06,15,metrology.bridge.inspect/v1,ac,feed,6454306,val,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n07,15,metrology.bridge.inspect/v1,ac,feed,6454307,val,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n08,15,metrology.bridge.inspect/v1,ac,feed,6454308,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-s08,15,metrology.bridge.inspect/v1,ac,feed,6454308,stress,jitter,d-19,30-ac-n08,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n09,15,metrology.bridge.inspect/v1,ac,feed,6454309,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-s09,15,metrology.bridge.inspect/v1,ac,feed,6454309,stress,jitter,d+19,30-ac-n09,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n10,15,metrology.bridge.inspect/v1,ac,feed,6454310,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-s10,15,metrology.bridge.inspect/v1,ac,feed,6454310,stress,jitter,tight,30-ac-n10,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n11,15,metrology.bridge.inspect/v1,ac,feed,6454311,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-s11,15,metrology.bridge.inspect/v1,ac,feed,6454311,stress,jitter,limit,30-ac-n11,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n12,15,metrology.bridge.inspect/v1,ac,feed,6454312,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n13,15,metrology.bridge.inspect/v1,ac,feed,6454313,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n14,15,metrology.bridge.inspect/v1,ac,feed,6454314,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+30-ac-n15,15,metrology.bridge.inspect/v1,ac,feed,6454315,test,jitter,nominal,,True,15,50.0,从料座开始。桥板先套长销再套短销，稳定支承后撤爪。按顺序触测长销侧两处和短销侧一处，再撤回测头。
+31-ac-n00,15,metrology.bridge.lift/v1,ac,feed,6454300,dev,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n01,15,metrology.bridge.lift/v1,ac,feed,6454301,dev,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n02,15,metrology.bridge.lift/v1,ac,feed,6454302,dev,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n03,15,metrology.bridge.lift/v1,ac,feed,6454303,dev,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n04,15,metrology.bridge.lift/v1,ac,feed,6454304,val,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n05,15,metrology.bridge.lift/v1,ac,feed,6454305,val,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n06,15,metrology.bridge.lift/v1,ac,feed,6454306,val,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n07,15,metrology.bridge.lift/v1,ac,feed,6454307,val,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n08,15,metrology.bridge.lift/v1,ac,feed,6454308,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-s08,15,metrology.bridge.lift/v1,ac,feed,6454308,stress,jitter,d-19,31-ac-n08,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n09,15,metrology.bridge.lift/v1,ac,feed,6454309,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-s09,15,metrology.bridge.lift/v1,ac,feed,6454309,stress,jitter,d+19,31-ac-n09,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n10,15,metrology.bridge.lift/v1,ac,feed,6454310,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-s10,15,metrology.bridge.lift/v1,ac,feed,6454310,stress,jitter,tight,31-ac-n10,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n11,15,metrology.bridge.lift/v1,ac,feed,6454311,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-s11,15,metrology.bridge.lift/v1,ac,feed,6454311,stress,jitter,limit,31-ac-n11,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n12,15,metrology.bridge.lift/v1,ac,feed,6454312,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n13,15,metrology.bridge.lift/v1,ac,feed,6454313,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n14,15,metrology.bridge.lift/v1,ac,feed,6454314,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+31-ac-n15,15,metrology.bridge.lift/v1,ac,feed,6454315,test,jitter,nominal,,False,15,50.0,从料座开始。夹持桥板腰部，提离料座并稳定保持。
+32-ac-n00,15,metrology.bridge.first/v1,ac,feed,6454300,dev,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n01,15,metrology.bridge.first/v1,ac,feed,6454301,dev,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n02,15,metrology.bridge.first/v1,ac,feed,6454302,dev,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n03,15,metrology.bridge.first/v1,ac,feed,6454303,dev,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n04,15,metrology.bridge.first/v1,ac,feed,6454304,val,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n05,15,metrology.bridge.first/v1,ac,feed,6454305,val,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n06,15,metrology.bridge.first/v1,ac,feed,6454306,val,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n07,15,metrology.bridge.first/v1,ac,feed,6454307,val,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n08,15,metrology.bridge.first/v1,ac,feed,6454308,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-s08,15,metrology.bridge.first/v1,ac,feed,6454308,stress,jitter,d-19,32-ac-n08,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n09,15,metrology.bridge.first/v1,ac,feed,6454309,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-s09,15,metrology.bridge.first/v1,ac,feed,6454309,stress,jitter,d+19,32-ac-n09,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n10,15,metrology.bridge.first/v1,ac,feed,6454310,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-s10,15,metrology.bridge.first/v1,ac,feed,6454310,stress,jitter,tight,32-ac-n10,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n11,15,metrology.bridge.first/v1,ac,feed,6454311,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-s11,15,metrology.bridge.first/v1,ac,feed,6454311,stress,jitter,limit,32-ac-n11,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n12,15,metrology.bridge.first/v1,ac,feed,6454312,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n13,15,metrology.bridge.first/v1,ac,feed,6454313,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n14,15,metrology.bridge.first/v1,ac,feed,6454314,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+32-ac-n15,15,metrology.bridge.first/v1,ac,feed,6454315,test,jitter,nominal,,False,15,50.0,从料座开始。先将第一孔套在长圆销上，保持第二孔离开短销。
+33-ac-n00,15,metrology.bridge.seat/v1,ac,feed,6454300,dev,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n01,15,metrology.bridge.seat/v1,ac,feed,6454301,dev,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n02,15,metrology.bridge.seat/v1,ac,feed,6454302,dev,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n03,15,metrology.bridge.seat/v1,ac,feed,6454303,dev,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n04,15,metrology.bridge.seat/v1,ac,feed,6454304,val,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n05,15,metrology.bridge.seat/v1,ac,feed,6454305,val,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n06,15,metrology.bridge.seat/v1,ac,feed,6454306,val,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n07,15,metrology.bridge.seat/v1,ac,feed,6454307,val,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n08,15,metrology.bridge.seat/v1,ac,feed,6454308,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-s08,15,metrology.bridge.seat/v1,ac,feed,6454308,stress,jitter,d-19,33-ac-n08,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n09,15,metrology.bridge.seat/v1,ac,feed,6454309,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-s09,15,metrology.bridge.seat/v1,ac,feed,6454309,stress,jitter,d+19,33-ac-n09,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n10,15,metrology.bridge.seat/v1,ac,feed,6454310,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-s10,15,metrology.bridge.seat/v1,ac,feed,6454310,stress,jitter,tight,33-ac-n10,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n11,15,metrology.bridge.seat/v1,ac,feed,6454311,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-s11,15,metrology.bridge.seat/v1,ac,feed,6454311,stress,jitter,limit,33-ac-n11,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n12,15,metrology.bridge.seat/v1,ac,feed,6454312,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n13,15,metrology.bridge.seat/v1,ac,feed,6454313,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n14,15,metrology.bridge.seat/v1,ac,feed,6454314,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
+33-ac-n15,15,metrology.bridge.seat/v1,ac,feed,6454315,test,jitter,nominal,,False,15,50.0,从料座开始。桥板先套长销再套短销，确认三处支承接住桥板后松开并撤离。
