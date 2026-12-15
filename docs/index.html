@@ -18,15 +18,15 @@
 <title>MILLI · A Benchmark for Fine-Grained Robotic Manipulation</title>
 <link rel="icon" href="./mark.svg?v=b3-1" type="image/svg+xml">
 <link rel="preload" href="./vendor/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=public-1">
+<link rel="stylesheet" href="./site.css?v=source-1">
 <script defer src="./data/records.js"></script>
 <script defer src="./assets/model/anchors.js"></script>
 <script defer src="./catalog.js?v=metrics-1"></script>
 <script defer src="./data/roster.js"></script>
 <script defer src="./data/release.js?v=public-1"></script>
 <script defer src="./data/measures.js"></script>
-<script defer src="./research.js"></script>
-<script defer src="./site.js?v=public-1"></script>
+<script defer src="./research.js?v=source-1"></script>
+<script defer src="./site.js?v=source-1"></script>
 
 </head>
 <body id="top">
@@ -66,7 +66,7 @@
   </nav>
   <div class="nav-edge">
    <button class="language" id="language" type="button" lang="zh-CN">中文</button>
-   <a class="git" href="https://github.com/milli-project/milli-project.github.io" target="_blank" rel="noreferrer" title="GitHub · Project website"><svg class="ico"><use href="#github"/></svg><span>GitHub</span></a>
+   <a class="git" href="https://github.com/milli-project/MILLI" target="_blank" rel="noreferrer" title="GitHub · MILLI"><svg class="ico"><use href="#github"/></svg><span>GitHub</span></a>
    <button id="hamburger" class="icon-btn hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="ico"><use href="#menu"/></svg></button>
   </div>
  </div>
@@ -177,8 +177,12 @@
  <section class="wrap block materials" id="resources" aria-labelledby="resources-h">
   <div class="section-start">
     <h2 id="resources-h" data-zh="研究资料">Resources</h2>
-    <p data-zh="下载指标手册、任务矩阵、物理指标与用例清单。当前公开材料包括网站源码和评测数据说明。完整仿真器与机器人模型暂未发布。">Download the metric guide, task matrix, physical measurements and evaluation cases. Website source and data definitions are public. The complete simulator and robot models have not yet been released.</p>
+    <p data-zh="在 x86-64 Linux 上用 CPU 运行 MILLI。准备好 uv、GCC 和 G++ 后，复制下面的命令，重放双销检具的提起动作。">Run MILLI on CPU under x86-64 Linux. With uv, GCC and G++ installed, use these commands to replay the bridge lift from the two-pin gauge workcell.</p>
   </div>
+  <div class="command install"><code id="install-command">git clone --depth 1 https://github.com/milli-project/MILLI.git
+cd MILLI
+bash install.sh
+bash milli demo runs/first</code><button type="button" class="copy-btn" data-copy="install-command"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
   <div id="downloads"></div>
   <details id="cite"><summary><span data-zh="引用这个研究版本">Cite this research snapshot</span><span>BibTeX</span></summary>
     <div class="cite-box"><pre id="bib">@misc{milli2026,

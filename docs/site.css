@@ -939,3 +939,25 @@ dialog[data-mode="measures"]::backdrop{background:rgb(15 35 71 / .36);backdrop-f
  .case-line{grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) minmax(0,.95fr)}
  .cases .command code span{max-width:100%}
 }
+
+.materials .install{margin:0 0 26px;align-items:flex-start;padding:19px 22px}
+.materials .install code{white-space:pre-wrap;min-width:0;line-height:1.72}
+.materials .install .copy-btn{align-self:flex-start}
+@media(max-width:560px){
+ .materials .install{flex-direction:column-reverse;padding:14px}
+ .materials .install .copy-btn{align-self:flex-end}
+ .materials .install code{font-size:.78rem;max-width:100%}
+}
+.actions:has(.optional) .solid{color:var(--link);background:#edf2fc}
+.actions:has(.optional) .solid:hover{background:#dee9fc;color:#193576}
+.actions .optional:first-child{color:#fff;background:var(--accent)}
+.actions .optional:first-child:hover{background:#244387}
+@media(max-width:740px){
+ .actions:has(.optional){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:375px;gap:7px}
+ .actions:has(.optional) .action{display:flex;justify-content:center;gap:5px;min-height:37px;padding-inline:5px}
+ .actions:has(.optional) .action .ico{display:block}
+}
+@media(max-width:370px){
+ .actions:has(.optional) .action{font-size:.745rem;gap:3px;padding-inline:3px}
+ .actions:has(.optional) .action .ico{width:1em;height:1em}
+}

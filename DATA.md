@@ -4,6 +4,8 @@
 
 MILLI v1.0 extends base snapshot `pb-15-20261215.1`. It covers 33 tasks in 15 simulated workcells. MILLI specifies the task, the information available to the robot and the checks for a pass. A researcher chooses how to produce the actions.
 
+[Run the public simulator](https://github.com/milli-project/MILLI) · [Control, replay and recording](https://github.com/milli-project/MILLI/blob/main/docs/guide.md)
+
 ## Read the registry
 
 Use [registry.csv](docs/data/registry.csv) for all 948 records. Filter to `usable=1` for the 934 runnable cases across 45 task–robot combinations and 27 workcell–robot combinations. A runnable case can initialize under its registered conditions. This attribute says nothing about whether a method completes it.

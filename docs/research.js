@@ -4,7 +4,7 @@ window.MILLI_RESEARCH = {
   authors: [],
   affiliations: [],
   paper: null,
-  simulator: null,
+  simulator: 'https://github.com/milli-project/MILLI',
   comparisons: [],
   matchedMedia: []
 };

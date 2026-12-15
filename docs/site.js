@@ -107,11 +107,11 @@ function optionalResearch(){
       return label+(entry.indices?.length?'<sup>'+escape(entry.indices.join(','))+'</sup>':'');
     }).join(j?'　·　':'　')+'</p>').join('');
   $$('.optional').forEach(n=>n.remove());
-  for(const [link,caption,symbol] of [[meta.paper,t('Paper','论文'),'book'],[meta.simulator,t('Benchmark code','仿真代码'),'github']]){
+  for(const [link,caption,symbol] of [[meta.paper,t('Paper','论文'),'book'],[meta.simulator,t('Code','源码'),'github']]){
     if(!link||!publicURL(link))continue;
     const a=document.createElement('a');
     a.className='action optional';a.href=publicURL(link);a.rel='noopener';a.target='_blank';
-    a.innerHTML=icon(symbol)+'<span>'+caption+'</span>';$('.actions').append(a);
+    a.innerHTML=icon(symbol)+'<span>'+caption+'</span>';if(symbol==='github')$('.actions').prepend(a);else $('.actions').append(a);
   }
   const panel=$('#comparisons');
   panel.hidden=!meta.comparisons.length;
@@ -650,6 +650,8 @@ function protocol(){
   ];
   $('#notes').innerHTML=faq.map(r=>'<details><summary>'+t(r[0],r[1])+'<i class="plus"></i></summary><p>'+t(r[2],r[3])+'</p></details>').join('');
   const rows=[
+   ['github','MILLI source and setup guide','仿真源码与运行指南','GitHub',meta.simulator+(zh()?'/blob/main/README.zh-CN.md':'')],
+   ['db','Source, robot models and reference actions','源码、机器人模型与参考动作','ZIP · v1.0',meta.simulator+'/archive/refs/heads/main.zip'],
    ['file','Capability and metric guide','能力与指标手册','PDF · EN / 中文','data/MILLI-report.pdf?v=public-1'],
    ['dots','Task–capability matrix','任务与能力矩阵','CSV · 33 × 5','data/dimensions.csv'],
    ['crop','Task metrics and criteria','任务指标与判据',t('CSV · 127 entries','CSV · 127 条'),'data/metrics.csv'],

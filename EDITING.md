@@ -11,7 +11,7 @@ Edit [docs/research.js](docs/research.js) to populate these sections. Empty arra
 | `authors` | Ordered list. Each entry has a `name`, optional public `url` and optional `indices` containing affiliation numbers. |
 | `affiliations` | List of `name` entries with optional `url` and `indices`. |
 | `paper` | Published paper or preprint URL. The capability and metric guide has its own permanent link. |
-| `simulator` | Public simulator repository URL. The existing GitHub icon points to the website source. |
+| `simulator` | Public simulator repository URL. The header, resources and install command point to the public benchmark. Keep them consistent with this URL. |
 | `comparisons` | Rows with `method` including version, `task`, `robot`, `profile`, `split`, `seeds`, integer `passed`, positive integer `trials` and a public `source` URL. The page derives the strict success percentage. |
 | `matchedMedia` | Each pair has a `title` and video URLs in `simulation` and `robot`. Supply only matched views approved for public release. |
 

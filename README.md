@@ -2,7 +2,7 @@
 
 **A Benchmark for Fine-Grained Robotic Manipulation**
 
-[Project website](https://milli-project.github.io/) · [中文主页](https://milli-project.github.io/?lang=zh) · [Capability and metric guide](docs/data/MILLI-report.pdf) · [Data dictionary](DATA.md)
+[**Run the benchmark**](https://github.com/milli-project/MILLI) · [Download source and assets](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [Project website](https://milli-project.github.io/) · [中文主页](https://milli-project.github.io/?lang=zh) · [Capability and metric guide](docs/data/MILLI-report.pdf) · [Data dictionary](DATA.md)
 
 [![Five MILLI capabilities shown through the robot’s onboard cameras](docs/assets/share.png)](https://milli-project.github.io/)
 
@@ -44,7 +44,7 @@ The base snapshot `pb-15-20261215.1` remains available. The v1.0 extensions add 
 
 A [fixed-command RJ45 example](docs/data/rj45-example.json) shows why insertion depth alone is insufficient. The plug held under a pull. One finger lost contact during insertion and the episode failed one of seven checks. The [USB-C wrist comparison](https://milli-project.github.io/#workcells/2/0/ac/left_wrist) uses one recorded pose and two finger finishes. Neither example estimates policy performance.
 
-The complete simulator, licensed robot assets, raw sensor datasets and command archives remain outside this public distribution.
+The [MILLI repository](https://github.com/milli-project/MILLI) contains the CPU simulator, model files, reference commands, camera recorder and scoring tools. See the [installation guide](https://github.com/milli-project/MILLI/blob/main/docs/guide.md) for the first example.
 
 ## Run locally
 
@@ -71,7 +71,7 @@ GitHub Pages serves `main/docs` without a build step or analytics. Three.js, Ins
 
 [v1.0 登记表](docs/data/registry.csv)覆盖 15 个工位、33 项任务和 45 个任务与本体组合。948 条配置中有 934 条可运行，9 条因视野不足、5 条因未找到可用逆解而排除。688 条基础配置对应 388 组初态。246 条扩展配置单独统计。AC-One 覆盖全部任务，网线、USB-C、USB-A 和 ICSP 排针还支持 PiPER、L5、Panda。
 
-在[工位页面](https://milli-project.github.io/?lang=zh#workcells/2/0/ac/head)切换本体，可以查看共享摆位的机载图像。公开资料包含配置、指标、视图与正反例摘要。完整仿真器、机器人模型和原始动作数据未随网站分发。
+在[工位页面](https://milli-project.github.io/?lang=zh#workcells/2/0/ac/head)可以切换机器人视角。[仿真仓库和中文指南](https://github.com/milli-project/MILLI/blob/main/README.zh-CN.md)提供源码、机器人模型、相机采集、计分工具与参考动作。
 
 MILLI 将机器人精细操作分为[安装](https://milli-project.github.io/?lang=zh#capabilities/mounting)、[插接](https://milli-project.github.io/?lang=zh#capabilities/insertion)、[锁紧](https://milli-project.github.io/?lang=zh#capabilities/locking)、[松脱](https://milli-project.github.io/?lang=zh#capabilities/loosening)与[检验](https://milli-project.github.io/?lang=zh#capabilities/inspection)五种能力。基准规定仿真环境、任务目标、可用接口与判据，研究者自行设计求解方法。
 
