@@ -1,8 +1,28 @@
-# MILLI data guide
+# MILLI v1.0 data guide
 
-[Task matrix](docs/data/dimensions.csv) · [Task metrics](docs/data/metrics.csv) · [Case manifest](docs/data/cases.csv) · [Bilingual guide](docs/data/MILLI-report.pdf)
+[Task matrix](docs/data/dimensions.csv) · [Task metrics](docs/data/metrics.csv) · [Registry](docs/data/registry.csv) · [Base manifest](docs/data/cases.csv) · [Bilingual guide](docs/data/MILLI-report.pdf)
 
-Snapshot `pb-15-20261215.1` contains 33 tasks in 15 simulated workcells. MILLI specifies the task, the information available to the robot and the checks for a pass. A researcher chooses how to produce the actions.
+MILLI v1.0 extends base snapshot `pb-15-20261215.1`. It covers 33 tasks in 15 simulated workcells. MILLI specifies the task, the information available to the robot and the checks for a pass. A researcher chooses how to produce the actions.
+
+## Read the registry
+
+Use [registry.csv](docs/data/registry.csv) for all 948 records. Filter to `usable=1` for the 934 runnable cases across 45 task–robot combinations and 27 workcell–robot combinations. A runnable case can initialize under its registered conditions. This attribute says nothing about whether a method completes it.
+
+| Scope | Rows | Meaning |
+| --- | ---: | --- |
+| Base | 688 | 388 initial-state groups, including the paired stress groups |
+| Matched | 196 | 49 layouts × four robots across USB-C, USB-A and ICSP |
+| Specific | 30 | ICSP cases available on a subset of robots |
+| Tolerance | 12 | ICSP limit, tight and roomy variants on four robots |
+| Fault | 8 | ICSP missing-pin and bent-pin cases on four robots |
+| Unavailable | 14 | Nine view exclusions and five inverse kinematics exclusions |
+
+Do not combine the base and extension splits into one rate. The 388 groups apply only to the base set. The 49 matched layouts each share a fixture placement across embodiments. Treat tolerance and faulty-part cases as related to the corresponding nominal reference. The registry lists eligibility without publishing simulator internals.
+
+- `key` is unique across all tracks. The `base/` prefix precedes the old case ID. Join `base_case` to `cases.csv:key` and group its initial state by `base_start`. The last two fields are blank on extensions.
+- `track` is `base`, `usb` or `icsp`. The `station`, `task`, `arm`, `start`, `seed` and `variant` fields identify the assembly condition. `profile` identifies the placement preset and equals `layout` on base cases. For matched layouts use `(track, station, profile, seed)` within `split=matched`.
+- `split` retains the original development, validation, test and stress splits on base cases. Extension values are `matched`, `specific`, `tolerance`, `fault` and `unavailable`. A nonempty `paired` points to a registry key. Base stress cases reference a test case. ICSP variants reference a shared nominal case.
+- `exclusion` is blank for eligible rows. `view` denotes insufficient visibility, and `ik` denotes no feasible inverse kinematics solution found. Excluded rows have empty `sensors`. Other rows list mounted RGB camera identifiers separated by ` + `. Some cases use a different wrist than the workcell’s preview.
 
 ## Match a capability to a task
 
@@ -45,7 +65,7 @@ For the 116 paired perturbations, keep the case pairs intact. Report both the nu
 
 ## Look up a case
 
-Run this command from the repository root with Python 3.8 or newer. It only reads the local CSV.
+Run this command from the repository root with Python 3.8 or newer. It reads the public CSV files without a simulator or an internet connection.
 
 ```sh
 python inspect_case.py 05-ac-s10
@@ -53,9 +73,20 @@ python inspect_case.py 05-ac-s10
 
 This returns the selected M3 drive case and its matched test case `05-ac-n10`. Both use the same seed and robot. The stress case changes the bore condition. An empty comparisons list means no partner was specified in this release.
 
-## Cases
+Additional examples work with both the full registry and unprefixed base IDs.
 
-The manifest lists 688 configurations for 36 task and robot combinations. It uses 388 distinct physical starts. Treat matched tests and repeated starts as related observations.
+```sh
+python inspect_case.py base/05-ac-s10 --original
+python inspect_case.py usb_c/common/00/l5
+python inspect_case.py icsp/centre/01/panda
+python inspect_case.py icsp/transfer/00/ac
+```
+
+`registry` always contains the full row. `case` and `comparisons` retain the base schema for unprefixed IDs. `same_layout` lists the other three matched embodiments. An `excluded` message explains an unavailable layout. For M3 drive, [m3-instructions.csv](docs/data/m3-instructions.csv) gives the corrected sequence for 20 base cases in two languages. The lookup applies this revision by default. Use `--original` to recover the previous order from the base manifest. The physical checks are unchanged.
+
+## Base cases
+
+The base manifest lists 688 configurations for 36 task and robot combinations. It uses 388 distinct physical starts. Treat matched tests and repeated starts as related observations.
 
 | Field | Meaning |
 | --- | --- |
@@ -76,9 +107,19 @@ The manifest lists 688 configurations for 36 task and robot combinations. It use
 
 Some tasks share a reset. All case labels are visible. The website uses shorter bilingual summaries.
 
+## Example records
+
+[examples.csv](docs/data/examples.csv) describes one task at a time. A value of `1` in `ac_strict_example` means the archive has at least one AC-One reference that passed all mandatory checks for that task. This holds for 32 of 33 tasks. The `negative_robot` can differ from AC-One. The `negative_end` values distinguish 29 completed records (`end`), two early stops (`abort`) and two prefixes evaluated separately (`prefix`). The `negative_check` field lists the relevant check names separated by vertical bars. Several tasks can reference the same actions. Treat these as examples, never as independent policy trials.
+
+For a separate [RJ45 diagnostic](docs/data/rj45-example.json), the AC-One executes fixed pose commands from a feeder. At insertion depths from 0 mm inclusive to 11.65 mm exclusive, each finger must maintain a normal force strictly above 0.01 N. One finger lost contact for nine of 31,824 steps, totaling 0.225 ms. The latch and pull checks passed, but the full verdict was false even with a terminal reward of 1. Loss intervals use zero-based physics indices and exclude the end. This example is outside the registered splits.
+
+The [example image index](docs/data/example-views.json) identifies the USB-C left-wrist comparison and the RJ45 wrist illustration. Both USB-C frames show the same stored pose at 2.475 s. The optional `ac-usb-left-A252b-1` profile uses calibrated surface masks on the moving left fingers. The original remains available. Keep visual profiles separate in comparisons. The RJ45 frame illustrates the approach near the loss of contact. The simulator log supplies the force measurement.
+
 ## Images and videos
 
-The 46 camera images in `docs/assets/cameras/` show resets of the 18 available robot–workcell combinations. Multiple camera views for one combination share the reset. An onboard view can use an original or a simulated robot-mounted camera, as described in the protocol.
+The 46 base images in `docs/assets/cameras/` show resets for 18 robot–workcell combinations. Multiple camera views for one combination share the reset. An onboard view can use an original or a simulated robot-mounted camera, as described in the protocol.
+
+The 24 additional `*-shared.webp` files show a head and a wrist view for each of 12 robot–workcell pairs. These cover four robots at USB-C, USB-A and ICSP. [shared-views.csv](docs/data/shared-views.csv) identifies the selected case, camera, resolution, distributed WebP digest and original PNG digest. Original PNGs are outside this distribution. AC-One also retains its six older images for these workcells. Use the layout toggle or add `/base` to the AC-One camera route to display them. The 70 reset images include both sets.
 
 The 60 images in `docs/assets/observations/NN-KK.webp` are separate AC-One workcell observations. NN is the two-digit workcell number. KK is a display position from 01 through 04. Select a thumbnail to read its source frame ID. The four views can span multiple runs, tasks or camera poses. Their display order does not establish a timeline. The six separate `stage-0.webp` through `stage-5.webp` stills show a calibration slide sequence, played as discrete keyframes.
 
@@ -92,6 +133,10 @@ The five original demonstration videos are in `docs/assets/films/`. The small pr
 
 每项任务需通过其版本规定的全部判据。表中列出的指标便于查阅。部分判据需要联合多个信号，或对一整段时间进行检验。任务通过率按任务版本、机器人、起点类型和数据划分分组计算，只比较记录完整且通过复核的组。
 
-688 条配置对应 388 个物理初态。116 条扰动用例各有一个同种子的测试对照。用例编号的数字前缀对应任务号，工位号见 `station`。端子号、玻片编号等具体目标以对应行的 `instruction` 为准。
+v1.0 的 `registry.csv` 登记 948 条配置，覆盖 45 个任务与本体组合。仅 934 条可运行。视野不足的 9 条与未找到可用逆解的 5 条均不计分。扩展集由 49 个共享摆位在四种本体上构成的 196 条配置、30 条本体专项、12 条公差以及 8 条故障件配置组成。扩展集按条件分列。
+
+`examples.csv` 记录每项任务的示例覆盖。32 项有 AC-One 严格正例。网线固定指令示例完成插入与回拉保持，但一根夹指在推进中出现九次单步失力，严格判定失败。33 个反例包含 29 条完整记录、2 条中止和 2 条截段重判。此处只报告示例覆盖，无法据此估算策略成功率。
+
+688 条基础配置对应 388 组初态。116 条扰动用例各有一个同种子的测试对照。用例编号的数字前缀对应任务号，工位号见 `station`。端子号、玻片编号等具体目标以对应行的 `instruction` 为准。
 
 本仓库提供展示页面、指标索引、仿真素材及用例配置。完整仿真工程、机器人模型与控制指令档案未随本次公开资料分发。

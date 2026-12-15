@@ -1,0 +1,28 @@
+{
+  "usb_profile": "ac-usb-left-A252b-1",
+  "usb_pose_sha256": "7ddd87dda03f0e92df8a87e96ceec85d996dc41fc19ca3cd81ebcdd541a822a0",
+  "usb_time_s": 2.4749999999958994,
+  "frames": {
+    "usb-left": {
+      "file": "assets/observations/usb-left.webp",
+      "width": 1168,
+      "height": 876,
+      "webp_sha256": "26d69b9605a1e9ef6912f58d5f3b119f59d381d247a40c3f272c19cee2ce6318",
+      "source_png_sha256": "06a583b2bafb629494a345c119d1d93ffe4dca748f9084a23612ea56b30e5b74"
+    },
+    "usb-previous": {
+      "file": "assets/observations/usb-previous.webp",
+      "width": 1168,
+      "height": 876,
+      "webp_sha256": "14f2487ff2f75880e4153a636c2465f1a02db062eae5782d9664478f30649405",
+      "source_png_sha256": "1118d4c0177ad0317a65d19e1e91a7ee3e6c11801c32f0d4a458d752700e723a"
+    },
+    "rj45-feed": {
+      "file": "assets/observations/rj45-feed.webp",
+      "width": 1024,
+      "height": 768,
+      "webp_sha256": "88071524b3b3e37ad63467898b73c65e80bd7bf284dafe1f66c0da0164c31208",
+      "source_png_sha256": "6d2665c3cf6cf704a2f74a5e6e955d9eeb1066da74f1c739202f197287bf07aa"
+    }
+  }
+}

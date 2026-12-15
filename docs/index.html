@@ -10,7 +10,7 @@
 <meta property="og:title" content="MILLI · A Benchmark for Fine-Grained Robotic Manipulation">
 <meta property="og:description" content="Mounting, Insertion, Locking, Loosening and Inspection. Explore the task definitions and physical metrics behind 33 robot manipulation tasks.">
 <meta property="og:url" content="https://milli-project.github.io/">
-<meta property="og:image" content="https://milli-project.github.io/assets/share.png?v=b3-1">
+<meta property="og:image" content="https://milli-project.github.io/assets/share.png?v=public-1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,14 +18,15 @@
 <title>MILLI · A Benchmark for Fine-Grained Robotic Manipulation</title>
 <link rel="icon" href="./mark.svg?v=b3-1" type="image/svg+xml">
 <link rel="preload" href="./vendor/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=b3-1">
+<link rel="stylesheet" href="./site.css?v=public-1">
 <script defer src="./data/records.js"></script>
 <script defer src="./assets/model/anchors.js"></script>
 <script defer src="./catalog.js?v=metrics-1"></script>
 <script defer src="./data/roster.js"></script>
+<script defer src="./data/release.js?v=public-1"></script>
 <script defer src="./data/measures.js"></script>
 <script defer src="./research.js"></script>
-<script defer src="./site.js?v=metrics-1"></script>
+<script defer src="./site.js?v=public-1"></script>
 
 </head>
 <body id="top">
@@ -75,9 +76,9 @@
   <div class="intro">
    <h1 id="main-title"><img class="study" src="wordmark.svg?v=b3-1" alt="MILLI" width="204" height="96" fetchpriority="high"><span class="subject" data-zh="机器人精细操作评测基准">A Benchmark for Fine-&#8288;Grained Robotic Manipulation</span></h1>
    <div class="byline" id="byline" hidden></div>
-   <p class="scope-line" data-zh="通过 15 个仿真工位的 33 项任务，评测五种精细操作能力。">33 tasks across 15 simulated workcells, organized by five manipulation capabilities.</p>
+   <p class="scope-line" data-zh="MILLI v1.0 通过 15 个仿真工位的 33 项任务，评测五种精细操作能力。">MILLI v1.0 covers 33 tasks across 15 simulated workcells and five manipulation capabilities.</p>
    <div class="actions">
-    <a class="action solid" target="_blank" rel="noopener" href="data/MILLI-report.pdf?v=metrics-1"><svg class="ico"><use href="#file"/></svg><span class="brief-long" data-zh="指标手册">Metric guide</span><span class="brief-short" data-zh="手册">Guide</span></a>
+    <a class="action solid" target="_blank" rel="noopener" href="data/MILLI-report.pdf?v=public-1"><svg class="ico"><use href="#file"/></svg><span class="brief-long" data-zh="指标手册">Metric guide</span><span class="brief-short" data-zh="手册">Guide</span></a>
     <a class="action" href="#matrix"><svg class="ico"><use href="#dots"/></svg><span data-zh="任务矩阵">Task matrix</span></a>
     <button class="action watch" id="watch" data-film="0"><svg class="ico"><use href="#cinema"/></svg><span data-zh="仿真视频">Videos</span></button>
     <a class="action" href="#resources"><svg class="ico"><use href="#db"/></svg><span data-zh="公开数据">Data</span></a>
@@ -137,7 +138,7 @@
  <section class="wrap block environments" id="environments" aria-labelledby="env-heading">
   <div class="section-start">
    <h2 id="env-heading" data-zh="仿真环境与机器人">Environments and robots</h2>
-   <p data-zh="AC-One 覆盖全部 15 个工位。网线任务同时支持 PiPER、L5 和 Panda。下方展示仿真操作与机载视角，研究者可以自行选择控制方法。">AC-One covers all 15 workcells. The Ethernet task also supports PiPER, L5 and Panda. The recordings illustrate the simulated environments and onboard views. Researchers choose their own control methods.</p>
+   <p data-zh="AC-One 覆盖全部 15 个工位。网线、USB-C、USB-A 和 ICSP 排针还支持 PiPER、L5 和 Panda。可在工位中切换本体与机载视角。">AC-One covers all 15 workcells. RJ45, USB-C, USB-A and ICSP also support PiPER, L5 and Panda. Switch robots in these workcells to compare their onboard views.</p>
   </div>
   <figure class="examples" aria-label="Simulation examples">
    <div class="examples-grid" id="examples-grid"></div>
@@ -154,9 +155,16 @@
  <section class="wrap block protocol" id="protocol" aria-labelledby="protocol-h">
   <div class="section-start">
    <h2 id="protocol-h" data-zh="评测协议">Evaluation protocol</h2>
-   <p data-zh="33 项任务和 4 种机器人组成 36 种有效组合。部分子任务共用起点，688 条评测配置对应 388 个独立物理初态。">The 33 tasks and four robots form 36 supported task–robot combinations. Several subtasks share a starting state. These 688 evaluation cases use 388 distinct physical starts.</p>
+   <p data-zh="33 项任务与 4 种本体形成 45 个组合。登记的 948 条配置中，934 条可运行。其余 14 条因视野不足或逆解不可用而排除，不计入评分。">Across 33 tasks and four robots, MILLI supports 45 task–robot combinations. Of 948 registered configurations, 934 are runnable. Scoring excludes nine with insufficient visibility and five without a feasible inverse kinematics solution.</p>
   </div>
-  <div id="splits" class="splits"></div>
+  <div class="release-splits">
+   <h3 data-zh="基础集 · 688 条配置">Base set · 688 configurations</h3>
+   <p data-zh="共享起点的子任务归到同组，共有 388 组初态。116 条扰动配置分别与测试集配对。">Subtasks sharing a start are grouped together, giving 388 initial-state groups. Each of the 116 stress cases has a test counterpart.</p>
+   <div id="splits" class="splits"></div>
+   <h3 data-zh="扩展集 · 246 条可运行配置">Extensions · 246 runnable configurations</h3>
+   <p data-zh="USB-C、USB-A 与 ICSP 共有 49 个四本体共享摆位，形成 196 条配置。排针另有 30 条本体专项、12 条公差和 8 条故障件配置。各组分开报告。">Each of 49 shared layouts for USB-C, USB-A and ICSP is available on four robots, giving 196 configurations. ICSP adds 30 robot-specific, 12 tolerance and eight faulty-part cases. Report these groups separately.</p>
+   <a href="data/registry.csv" download class="text-link" data-zh="下载完整登记表（含排除原因）">Download the registry with exclusion reasons</a>
+  </div>
   <section id="evaluation" aria-labelledby="measure-title" class="score-notes">
    <h3 id="measure-title" data-zh="如何计分">Scoring</h3>
    <p data-zh="任务版本规定了成功条件。一个回合只有满足该任务的全部必选判据才算成功。按任务、机器人、起点类型和数据划分分别报告通过率。">The task version specifies which checks are required. A trial passes when every required check is satisfied. Report the pass rate separately for each task, robot, start type and split.</p>
@@ -178,7 +186,7 @@
            and Inspection in Robotic Assembly},
   year = {2026},
   howpublished = {Simulation benchmark, research snapshot},
-  note = {Research snapshot pb-15-20261215.1},
+  note = {MILLI v1.0 public registry, base pb-15-20261215.1},
   url = {https://milli-project.github.io/}
 }</pre><button type="button" class="copy-btn" data-copy="bib"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
   </details>
@@ -192,8 +200,8 @@
  <div id="modal-body"></div>
 </dialog>
 <noscript><section class="wrap nojs"><h2>Mounting, Insertion, Locking, Loosening and Inspection</h2>
-  <p>MILLI covers 33 tasks at 15 simulated workcells. The interactive views require JavaScript. You can also read the <a href="data/MILLI-report.pdf?v=metrics-1">bilingual metric guide</a> or download the <a href="data/dimensions.csv">task matrix</a>, <a href="data/metrics.csv">criteria</a> and <a href="data/cases.csv">688 evaluation cases</a>.</p>
-  <p lang="zh-CN">安装、插接、锁紧、松脱和检验五个能力维度覆盖 33 项任务。可直接查看<a href="data/MILLI-report.pdf?v=metrics-1#page=4">中文指标手册</a>，下载<a href="data/dimensions.csv">任务矩阵</a>、<a href="data/metrics.csv">判据</a>和<a href="data/cases.csv">用例</a>。</p>
+  <p>MILLI covers 33 tasks at 15 simulated workcells. The interactive views require JavaScript. You can also read the <a href="data/MILLI-report.pdf?v=public-1">bilingual metric guide</a> or download the <a href="data/dimensions.csv">task matrix</a>, <a href="data/metrics.csv">criteria</a> and <a href="data/cases.csv">688 base cases</a> and the <a href="data/registry.csv">full v1.0 registry</a>.</p>
+  <p lang="zh-CN">安装、插接、锁紧、松脱和检验五个能力维度覆盖 33 项任务。可直接查看<a href="data/MILLI-report.pdf?v=public-1#page=4">中文指标手册</a>，下载<a href="data/dimensions.csv">任务矩阵</a>、<a href="data/metrics.csv">判据</a>和<a href="data/cases.csv">基础用例</a>和<a href="data/registry.csv">v1.0 完整登记表</a>。</p>
  </section></noscript>
 </body>
 </html>
