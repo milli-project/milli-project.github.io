@@ -10,18 +10,23 @@ Edit [docs/research.js](docs/research.js) to populate these sections. Empty arra
 | --- | --- |
 | `authors` | Ordered list. Each entry has a `name`, optional public `url` and optional `indices` containing affiliation numbers. |
 | `affiliations` | List of `name` entries with optional `url` and `indices`. |
-| `paper` | Published paper or preprint URL. The research brief has its own permanent link. |
+| `paper` | Published paper or preprint URL. The capability and metric guide has its own permanent link. |
 | `simulator` | Public simulator repository URL. The existing GitHub icon points to the website source. |
 | `comparisons` | Rows with `method` including version, `task`, `robot`, `profile`, `split`, `seeds`, integer `passed`, positive integer `trials` and a public `source` URL. The page derives the strict success percentage. |
 | `matchedMedia` | Each pair has a `title` and video URLs in `simulation` and `robot`. Supply only matched views approved for public release. |
 
-For a policy comparison, check that the method uses the same task, robot, observation profile, split, action interface, control frequency and episode budget as its peers. Keep the full trial denominator, evidence and protocol in the source. The fixed-command examples and demonstration footage on this page are unsuitable for estimating learned policy success.
+## Capability and task data
+
+1. Keep `docs/data/dimensions.csv`, `docs/data/metrics.csv` and the browser copy in `docs/data/measures.js` in sync. Use the versioned task ID for joins. The five capability columns are in MILLI order. Mark preparation explicitly.
+2. Match each measure to the task evaluator and report field. Check the unit, strict or inclusive boundary and relevant time interval. Keep measured quantities without their own published threshold separate from required Boolean checks.
+3. Keep case identifiers, seeds and paired links consistent across `cases.csv`, the browser roster and the target lookup. Some terminal and slide numbers vary by case.
+4. When the snapshot changes, update the matrix, examples, guide, site descriptions, share card, citation and [data dictionary](DATA.md) together.
 
 ## Publication checks
 
-1. Run the preview command in [README.md](README.md). Test both language links on a narrow and a wide screen.
-2. Open the full recordings, the four-robot gallery, the task browser, a paired case, the interval view, the downloadable data and the citation.
-3. When releasing a paper, update the BibTeX entry, metadata and brief together. Keep existing snapshot identifiers and filenames stable, or link to archived versions.
-4. If the research snapshot changes, update both each CSV and its browser representation. Compare the displayed case IDs, split membership, sample counts, and paired links to their sources.
+- Use the preview command in [README.md](README.md). Test English and Chinese on both narrow and wide screens. Check the five tabs, arrow keys, matrix links, task filters and workcell search.
+- Select a case and its matched perturbation. Check the robot cameras, recordings, keyframes and interactive bearing assembly. Verify the CSV downloads, citation and English and Chinese guide links.
+- Compare the matrix to the unique task IDs in the manifest. Check that every highlighted task and capability pair has at least one corresponding entry in the metric index.
+- Only add results with a public protocol and supporting evidence for the complete comparison group. Illustrative recordings cannot establish a success rate.
 
-Newsreader and the local Noto Serif SC subset are served as self-hosted WOFF2 files. The CJK subset is renamed MILLI Han and covers the current headings. New characters fall back to the reader’s local serif font.
+Newsreader and the local Noto Serif SC subset are served as self-hosted WOFF2 files. The CJK subset is renamed MILLI Han. New characters fall back to the reader’s local serif font.

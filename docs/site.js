@@ -8,14 +8,8 @@ const repo='https://github.com/milli-project/milli-project.github.io';
 const robots={ac:'AC-One',l5:'L5',panda:'Panda',piper:'PiPER'};
 const starts={feed:['From feeder','从料架取件'],handoff:['In-hand start','已夹持起步']};
 const camerasText={head:['Head','头部'],left_wrist:['Left wrist','左腕'],right_wrist:['Right wrist','右腕'],wrist_cam:['Wrist','腕部'],robotwin_wrist:['Wrist','腕部']};
-const plates=[
- [8,0,'DIN-inspect01-r_verify','Mounting','安装'],
- [5,0,'ICSP-IB03-w_read','Insertion','插接'],
- [6,0,'FFC-detail-l_insert','Locking','锁紧'],
- [4,2,'M3-turn02-w_reindex_1','Loosening','松脱'],
- [15,0,'DP-p1-l_leader','Inspection','检验']
-];
-const state={cell:1,robot:'ac',task:0,camera:'head',search:''};
+const state={cell:1,robot:'ac',task:0,camera:'head',search:'',axis:''};
+
 const fmt=n=>('0'+n).slice(-2);
 let lang='en';
 const loc=new URL(location.href);
@@ -86,7 +80,7 @@ function film(i,element){
   $$('[data-reel]').forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===i)));
   const f='assets/films/demo'+i;
   v.poster=f+'.webp';v.src=f+'.mp4';v.setAttribute('aria-label',(i?'RJ45':'USB-C')+' · '+movies[i]);
-  $('.film-note').textContent=i?t('RJ45 · '+movies[i]+' with CEM-14 at handoff. These earlier simulation demos use a different controller from the fixed-command examples in the snapshot.','RJ45 · '+movies[i]+' 在交接后使用 CEM-14。该录像为早期仿真演示，控制方法与冻结版中的固定指令示例不同。'):t('USB-C · AC-One left arm. The inset shows the left wrist. The controller uses state feedback. Playback is slowed to 0.75×.','USB-C · AC-One 左臂。右上角为左腕相机。仿真使用状态反馈控制，画面以 0.75 倍速播放。');
+  $('.film-note').textContent=i?t('RJ45 · '+movies[i]+' · Earlier simulation recording with CEM-14 after handoff. Camera views are shown for reference.','RJ45 · '+movies[i]+' · 早期仿真录像，交接后由 CEM-14 控制，仅用于展示操作环境与视角。'):t('USB-C · AC-One left arm. The inset shows the wrist camera. This demonstration uses state feedback and plays at 0.75×.','USB-C · AC-One 左臂。右上角为腕部相机。仿真演示使用状态反馈，以 0.75 倍速播放。');
   v.play().catch(()=>{});
 }
 $('#watch').addEventListener('click',e=>film(0,e.currentTarget));
@@ -249,26 +243,153 @@ motion.addEventListener('change',()=>{paused=motion.matches;playPreviews()});
 $$('.switcher button').forEach(b=>b.addEventListener('click',()=>{
   if(group===b.dataset.set)return;
   group=b.dataset.set;showPreviews();
-  try{history.replaceState(null,'',group==='robots'?'#robots':'#overview')}catch(_){}
+  try{history.replaceState(null,'',group==='robots'?'#robots':'#environments')}catch(_){}
 }));
 if('IntersectionObserver' in window){
   new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;playPreviews()},{threshold:.02}).observe(previews);
 }else shown=true;
 document.addEventListener('visibilitychange',playPreviews);
 modal.addEventListener('close',playPreviews);
-window.addEventListener('hashchange',()=>{
-  if(location.hash!=='#robots')return;
-  group='robots';showPreviews();$('#overview').scrollIntoView({block:'start'});
+
+// A task may involve multiple physical capabilities. The task identifier remains unique.
+const {axes,tasks:inventory}=window.MILLI_MEASURES;
+const byId=new Map(inventory.map(row=>[row.id,row]));
+const axisByKey=key=>axes.find(a=>a.key===key);
+const covers=(item,key)=>!key||item.measures.some(m=>m.axis===key);
+const members=key=>inventory.filter(row=>covers(row,key));
+const stationHash=row=>'#workcells/'+row.n+'/'+row.j+'/ac/head';
+const colLabel=(a)=>t(...a.name);
+const taskName=row=>t(...row.name);
+const fieldUnit=m=>m.unit==='bool'?t('Required','须满足'):m.unit==='rev'?t('turns','圈'):m.unit;
+const valueCell=m=>m.limit?'<strong>'+escape(m.limit)+'</strong> '+escape(fieldUnit(m)):escape(fieldUnit(m));
+let currentAxis=axes[0].key;
+function renderAxes(){
+  const strip=$('#axis-tabs');
+  $('#capabilities').setAttribute('aria-label',t('Capabilities and metrics','能力与指标'));
+  strip.setAttribute('aria-label',t('Manipulation capabilities','操作能力维度'));
+  strip.innerHTML=axes.map(a=>{
+    const [name,cn]=a.name, count=members(a.key).length;
+    return '<button role="tab" type="button" class="axis" id="tab-'+a.key+'" data-axis="'+a.key+'" aria-controls="metric-panel" aria-selected="false">'+
+     '<span class="axis-shot"><img src="assets/observations/'+a.photo+'.webp" width="400" height="300" alt=""></span>'+
+     '<span class="axis-heading"><b lang="en">'+name[0]+'</b><span class="axis-word"><strong>'+escape(colLabel(a))+'</strong><small lang="en">'+(zh()?name:count+' tasks')+'</small></span></span>'+
+     '</button>';
+  }).join('');
+  $$('.axis').forEach((b,i)=>{
+    b.addEventListener('click',()=>showAxis(b.dataset.axis,true));
+    b.addEventListener('keydown',e=>{
+      const next={ArrowRight:(i+1)%5,ArrowLeft:(i+4)%5,Home:0,End:4}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();const dest=$$('.axis')[next];
+      dest.focus({preventScroll:true});showAxis(dest.dataset.axis,true);
+    });
+  });
+  $('#axis-filter').innerHTML=options([['',t('All capabilities','全部能力')],...axes.map(a=>[a.key,colLabel(a)])],state.axis);
+  showAxis(currentAxis,false);
+}
+function showAxis(key,update){
+  const axis=axisByKey(key);
+  if(!axis)return;
+  currentAxis=key;
+  $$('.axis').forEach(tab=>{
+    const active=tab.dataset.axis===key;
+    tab.setAttribute('aria-selected',String(active));
+    tab.tabIndex=active?0:-1;
+  });
+  const rows=members(key);
+  const task=inventory[axis.example-1],selected=task.measures.filter(m=>m.axis===key);
+  const panel=$('#metric-panel');
+  panel.dataset.axis=key;
+  panel.setAttribute('aria-labelledby','tab-'+key);
+  const counts=t('Explore '+rows.length+' related tasks','查看 '+rows.length+' 项关联任务');
+  panel.innerHTML='<div class="dimension-intro"><h2>'+escape(colLabel(axis))+(zh()?'<span lang="en">'+axis.name[0]+'</span>':'')+'</h2>'+
+   '<p>'+escape(t(...axis.description))+'</p>'+
+   '<a class="text-link" href="#tasks/'+key+'">'+counts+icon('next')+'</a></div>'+
+   '<div class="metric-example"><div class="metric-title"><span>'+t('Selected criteria','判据示例')+'</span><a href="'+stationHash(task)+'">'+escape(t(...axis.title))+icon('next')+'</a></div>'+
+   '<dl>'+selected.map(m=>'<div><dt>'+escape(t(...m.label))+'</dt><dd>'+valueCell(m)+'</dd></div>').join('')+'</dl>'+
+   '<p>'+escape(t(...axis.note))+'</p></div>';
+  if(update){
+    try{history.replaceState(null,'','#capabilities/'+key)}catch(_){}
+  }
+}
+function inspectCriterion(opener,row,key){
+  const a=axisByKey(key),checks=row.measures.filter(m=>m.axis===key);
+  if(!a||!checks.length)return;
+  const title=subtitle(row.n)+' · '+taskName(row);
+  const lines=checks.map(m=>{
+    const display=(m.unit==='bool'||m.limit)?valueCell(m):t('Recorded in ','记录量 · ')+escape(fieldUnit(m));
+    return '<div><dt>'+escape(t(...m.label))+'</dt><dd>'+display+'</dd></div>';
+  }).join('');
+  const fields=checks.map(m=>'<li><span>'+escape(t(...m.label))+'</span><code>'+escape(m.field).replaceAll('.','.<wbr>')+'</code><code>'+escape(m.check).replaceAll('.','.<wbr>')+'</code></li>').join('');
+  const detail=t('The fields below are relative to metrics.detail. A check can combine several signals over time.','字段相对于 metrics.detail。一个判据可能同时检查多个信号或一段连续时间。');
+  const note=row.preparation?t('This preparatory task contributes to mounting coverage.','这是安装前的准备步骤。'):
+      t('These measures apply to this capability. Passing the task requires every check for its version.','这里仅列出该维度的相关指标。任务通过须满足本版本的全部必选判据。');
+  show('measures',opener,'<section class="cases measure-card" data-axis="'+key+'">'+
+    '<div class="media-heading"><div><p class="dimension-name">'+escape(colLabel(a))+'<span>'+t('Task ','任务 ')+fmt(row.no)+'</span></p>'+
+    '<h3 id="dialog-title">'+escape(title)+'</h3></div>'+closeButton()+'</div>'+
+    '<p class="mono measure-id">'+escape(row.id)+'</p><dl>'+lines+'</dl><p class="note">'+note+'</p>'+
+    '<details><summary>'+t('Report fields','评测报告字段')+'<i class="plus"></i></summary><p class="note">'+detail+'</p>'+
+    '<ul><li class="field-label"><span>'+t('Measure','指标')+'</span><span>report_field</span><span>check</span></li>'+fields+'</ul></details>'+
+    '<a class="text-link" href="'+stationHash(row)+'">'+t('View workcell and task criteria','查看工位和任务判据')+icon('next')+'</a></section>');
+  body.querySelector('.measure-card a').addEventListener('click',e=>{
+    if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)hide();
+  });
+}
+function matrix(){
+  const note=t('Select a circle to see its measures or a task name to open the workcell. Column totals include direct assessments (filled) and preparation (open).','点圆点看指标，点任务名进入工位。列名旁为关联任务数，含直接考查（实心圆）与准备步骤（空心圆）。');
+  const head=axes.map(a=>{
+    const num=members(a.key).length;
+    return '<th scope="col" data-axis="'+a.key+'"><a href="#capabilities/'+a.key+'">'+escape(colLabel(a))+'</a><span class="col-size" title="'+t(num+' related tasks',num+' 项关联任务')+'">'+num+'</span></th>';
+  }).join('');
+  const body=inventory.map(row=>{
+    const cells=axes.map(a=>{
+      const checks=row.measures.filter(m=>m.axis===a.key);
+      const desc=checks.map(m=>t(...m.label)).join(zh()?'、':', ');
+      return '<td data-axis="'+a.key+'">'+(!checks.length?'':('<button type="button" data-task="'+row.no+'" aria-haspopup="dialog" class="spot'+(row.preparation?' prep':'')+'" title="'+escape(desc)+'" aria-label="'+escape(subtitle(row.n)+' · '+taskName(row)+' · '+colLabel(a)+(row.preparation?t(' · Preparation',' · 准备步骤'):'')+' · '+desc)+'"></button>'))+'</td>';
+    }).join('');
+    return '<tr><th scope="row"><a href="'+stationHash(row)+'"><span class="no">'+fmt(row.no)+'</span><span class="matrix-site">'+escape(subtitle(row.n))+'</span><span class="matrix-name">'+escape(taskName(row))+'</span></a></th>'+cells+'</tr>';
+  }).join('');
+  $('#matrix-content').innerHTML='<div class="matrix-head"><p>'+note+'</p><a class="text-link" href="data/dimensions.csv" download>'+icon('crop')+t('Download CSV','下载 CSV')+'</a></div>'+
+     '<div class="matrix-scroll" tabindex="0"><table><caption class="sr">'+t('Tasks by capability','任务与能力维度对应关系')+'</caption>'+
+     '<thead><tr><th scope="col">'+t('Workcell and task','工位与任务')+'</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+  $('.matrix-scroll').addEventListener('click',e=>{
+    const button=e.target.closest('button.spot');
+    if(button)inspectCriterion(button,inventory[+button.dataset.task-1],button.closest('td').dataset.axis);
+  });
+}
+const allTasksAt=(n,key=state.axis)=>inventory.filter(row=>row.n===n&&covers(row,key));
+function taskIndicators(task){
+  const tags=axes.filter(a=>covers(task,a.key));
+  const top=tags.map(a=>'<a data-axis="'+a.key+'" href="#capabilities/'+a.key+'">'+colLabel(a)+'</a>').join('');
+  const hint=task.preparation?'<span>'+t('Preparation step','准备步骤')+'</span>':'';
+  const table=task.measures.map(m=>{
+    const a=axisByKey(m.axis);
+    return '<tr data-axis="'+a.key+'"><td>'+colLabel(a)+'</td><th scope="row">'+escape(t(...m.label))+'</th><td>'+valueCell(m)+'</td></tr>';
+  }).join('');
+  return '<div class="task-axes">'+top+hint+'</div><div class="metric-list"><table><caption class="sr">'+t('Selected measures for ','任务指标 · ')+escape(taskName(task))+'</caption>'+
+   '<thead><tr><th scope="col">'+t('Capability','维度')+'</th><th scope="col">'+t('Measure','指标')+'</th><th scope="col">'+t('Limit or unit','阈值或单位')+'</th></tr></thead><tbody>'+table+'</tbody></table>'+
+   '<p>'+t('Selected checks for this task version. A unit alone indicates a reported quantity.','列出本任务版本的部分判据。只标单位的项目为记录量，未在此单列阈值。')+'</p></div>';
+}
+function applyAxis(key,jump){
+  if(key&&!axisByKey(key))return;
+  state.axis=key;resetSearch();$('#axis-filter').value=key;
+  const valid=allTasksAt(state.cell);
+  const row=valid.find(x=>x.j===state.task)||valid[0]||members(key)[0];
+  Object.assign(state,{cell:row.n,task:row.j,robot:'ac',camera:'head'});
+  list();viewer();
+  if(jump)requestAnimationFrame(()=>$('#workcells').scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'}));
+}
+$('#axis-filter').addEventListener('change',e=>{
+  applyAxis(e.target.value,false);
+  if(state.axis)showAxis(state.axis,false);
+  try{history.replaceState(null,'',state.axis?'#tasks/'+state.axis:'#workcells')}catch(_){}
+});
+$('a[href="#matrix"]').addEventListener('click',()=>{$('#matrix').open=true});
+$('#matrix').addEventListener('toggle',()=>{
+  if(!$('#matrix').open&&location.hash==='#matrix'){
+    try{history.replaceState(null,'','#capabilities/'+currentAxis)}catch(_){}
+  }
 });
 
-function plateRow(){
-  $('#strip').innerHTML=plates.map(([n,task,image,en,cn])=>'<a class="plate" href="#workcells/'+n+'/'+task+'/ac/head" title="'+t(en,cn)+' · '+subtitle(n)+'"><b>'+en[0]+'</b>'+t(en.slice(1),'<span>'+cn+'</span>')+'</a>').join('<span class="mid" aria-hidden="true">·</span>');
-  $$('.plate').forEach((a,k)=>a.addEventListener('click',e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
-    e.preventDefault();resetSearch();const [n,j]=plates[k];
-    select(n,j,'ac','head',true,true)
-  }));
-}
 const baseTask=n=>cat[n][4];
 function options(entries,selected){
   return entries.map(([key,name])=>'<option value="'+escape(key)+'"'+(String(selected)===String(key)?' selected':'')+'>'+escape(name)+'</option>').join('');
@@ -278,15 +399,20 @@ function filterMatches(){
   return cat.map((c,n)=>{
     if(!n)return null;
     const has=x=>x.toLowerCase().replace(/[\s._-]/g,'').includes(q);
-    if(!q||has([fmt(n),c[0],c[1],...Object.keys(cameras[n]).map(r=>robots[r])].join(' ')))return {n,j:0};
-    const j=c[4].findIndex(([id,en,cn])=>has([id,en,cn].join(' ')));
-    return j<0?null:{n,j};
+    const rows=allTasksAt(n);if(!rows.length)return null;
+    if(!q||has([fmt(n),c[0],c[1],...Object.keys(cameras[n]).map(r=>robots[r])].join(' ')))return {n,j:rows[0].j};
+    const hit=rows.find(row=>has([row.id,...row.name,...row.measures.flatMap(m=>[...m.label,m.field])].join(' ')));
+    return hit?{n,j:hit.j}:null;
+
   }).filter(Boolean);
 }
 function resetSearch(){state.search='';$('#find').value=''}
 function list(){
   const match=filterMatches();
-  $('#matches').textContent=match.length+' / 15';
+  const all=members(state.axis);
+  const count=all.length;
+  $('#coverage').textContent=t(count+' tasks in '+new Set(all.map(r=>r.n)).size+' workcells',count+' 项任务 · '+new Set(all.map(r=>r.n)).size+' 个工位');
+  $('#matches').textContent=match.length+' / '+new Set(all.map(r=>r.n)).size;
   $('#phone-stations').innerHTML=options(match.map(({n})=>[n,fmt(n)+'　'+subtitle(n)]),state.cell);
   $('.selector.phone').hidden=!match.length;
   $('#stations').innerHTML=match.map(({n,j})=>'<button data-cell="'+n+'" data-task="'+j+'" aria-pressed="'+(n===state.cell)+'"><span class="no">'+fmt(n)+'</span><span>'+subtitle(n)+'</span><span class="row-mark"></span></button>').join('')||'<p class="empty">'+t('No matching workcell.','没有匹配的工位。')+' <button class="link" id="clear-search">'+t('Show all','显示全部')+'</button></p>';
@@ -326,7 +452,7 @@ function caseSheet(element,task,arm){
    '<div class="media-heading"><div><p class="kicker"><span class="cross"></span>'+t('Case list','用例清单')+'　/　'+rows.length+'</p><h3 id="dialog-title">'+escape(heading)+'</h3></div>'+closeButton()+'</div>'+
    '<p class="mono">'+info+'</p><nav class="split-choice" aria-label="'+t('Split','分组')+'">'+filters+'</nav>'+
    '<div class="case-header case-line">'+table+'</div><div id="case-list"></div>'+
-   '<p id="pair-info"></p><div class="command"><code id="case-command" dir="ltr"></code><button class="copy-btn" data-copy="case-command">'+icon('copy')+'<span>'+t('Copy','复制')+'</span></button></div>'+
+   '<p id="case-target" hidden></p><p id="pair-info"></p><div class="command"><code id="case-command" dir="ltr"></code><button class="copy-btn" data-copy="case-command">'+icon('copy')+'<span>'+t('Copy','复制')+'</span></button></div>'+
    '<p class="note">'+t('Run this in the website repository to view the case and its paired comparison, if available.','在网站仓库根目录执行这条命令，可查看用例及已有的配对对照。')+' <a style="text-decoration:underline" href="'+repo+'/blob/main/DATA.md" target="_blank" rel="noreferrer">'+t('Instructions','使用说明')+'</a></p></section>');
   const button=$('[data-copy="case-command"]'),area=$('#case-list');
   button.addEventListener('click',()=>copy(button));
@@ -334,6 +460,10 @@ function caseSheet(element,task,arm){
     const [key,,,,,paired]=row;
     $$('.case-row').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===key)));
     const other=paired||rows.find(r=>r[5]===key)?.[0];
+    const targetName=window.MILLI_MEASURES.targets[key];
+    const caseTarget=$('#case-target');
+    caseTarget.hidden=!targetName;
+    caseTarget.textContent=targetName?t('Assigned target  ','指定目标　')+targetName:'';
     const hint=$('#pair-info');hint.replaceChildren();
     if(other){
       hint.append(paired?t('Matched test case ','对应测试用例 '):t('Matched stress case ','对应扰动用例 '));
@@ -372,12 +502,12 @@ function viewer(){
   if(fit.hidden)fit.open=false;
   if(!filterMatches().length){container.innerHTML='';container.hidden=true;return}
   container.hidden=false;
-  const descriptions=baseTask(n),eyes=cameras[n][a].views;
+  const descriptions=baseTask(n),eyes=cameras[n][a].views,available=allTasksAt(n);
   const row=descriptions[j],size=roster[row[0]+'|'+a].rows.length;
   const check=window.MILLI_CHECKS[row[0]]||[cat[n][2],cat[n][3]];
   const sel=(id,title,opts,cur)=>'<label class="selector"><select id="'+id+'" aria-label="'+title+'">'+options(opts,cur)+'</select></label>';
   const robotSelector=n===1?sel('robot',t('Robot','机器人'),Object.keys(cameras[n]).map(k=>[k,robots[k]]),a):'<span class="solo">AC-One</span>';
-  const taskSelector=descriptions.length<2?'<strong>'+descriptions[0][zh()?2:1]+'</strong>':sel('task',t('Task','任务'),descriptions.map((x,i)=>[i,x[zh()?2:1]]),j);
+  const taskSelector=available.length<2?'<strong>'+escape(taskName(available[0]))+'</strong>':sel('task',t('Task','任务'),available.map(r=>[r.j,taskName(r)]),j);
   const views=eyes.map(k=>'<button data-eye="'+k+'" aria-pressed="'+(k===v)+'">'+t(...camerasText[k])+'</button>').join('');
   const title=subtitle(n)+' · '+robots[a]+' · '+t(...camerasText[v]);
   const src=images(n,a,v),seed=cameras[n][a].seed;
@@ -386,8 +516,8 @@ function viewer(){
   container.innerHTML='<div class="controls">'+robotSelector+'<div class="eye-tabs">'+views+'</div>'+reel+'</div>'+
   '<button id="blowup" aria-label="'+t('Enlarge picture','放大图像')+'" class="sensor" style="aspect-ratio:'+width+'/'+height+'"><img draggable="false" alt="'+title+'" src="'+src+'" width="'+width+'" height="'+height+'"><span>'+icon('expand')+'</span></button>'+
   '<div class="image-meta"><span>'+t('Reset','重置')+'　/　'+seed+'</span><span>'+v+'　/　'+dims+'</span></div>'+
-  '<div class="task-select"><span class="kicker">'+t('Task','任务')+' '+(j+1)+' / '+descriptions.length+'</span>'+taskSelector+'</div>'+
-  pickTask(n,j)+'<p class="criterion"><b>'+t('Criteria','判据')+'</b> '+t(...check)+'</p>'+
+  '<div class="task-select"><span class="kicker">'+t('Task','任务')+' '+(available.findIndex(r=>r.j===j)+1)+' / '+available.length+'</span>'+taskSelector+'</div>'+
+  pickTask(n,j)+taskIndicators(byId.get(row[0]))+'<p class="criterion"><b>'+t('Criteria','判据')+'</b> '+t(...check)+'</p>'+
   '<button type="button" class="text-link open-cases" aria-haspopup="dialog">'+icon('crop')+t('Browse '+size+' cases','查看 '+size+' 个用例')+'</button>';
   $('.open-cases').addEventListener('click',e=>caseSheet(e.currentTarget,row,a));
   $('#robot')?.addEventListener('change',e=>{select(n,j,e.target.value,'head');$('#robot').focus({preventScroll:true})});
@@ -404,37 +534,51 @@ function select(n,j=0,a='ac',v='head',scroll=false,push=false){
   if(!cameras[n])return;
   if(!cameras[n][a]?.views?.includes(v)){a='ac';v='head'}
   if(!baseTask(n)[j])j=0;
+  if(!covers(byId.get(baseTask(n)[j][0]),state.axis)){state.axis='';$('#axis-filter').value='';}
   Object.assign(state,{cell:n,task:j,robot:a,camera:v});
   list();viewer();
-  try{history[push?'pushState':'replaceState'](null,'','#workcells/'+n+'/'+j+'/'+a+'/'+v)}catch(_){}
+  try{history[push?'pushState':'replaceState'](null,'','#workcells/'+n+'/'+j+'/'+a+'/'+v+(state.axis?'/'+state.axis:''))}catch(_){}
   if(scroll)goCell(false);
 }
 function goCell(init){
-  const target=matchMedia('(max-width:760px)').matches?$('.catalog-body'):$('#workcells');
+  const target=matchMedia('(max-width:760px)').matches?$('#filters'):$('#workcells');
   target.scrollIntoView({behavior:init||motion.matches?'instant':'smooth',block:'start'});
 }
 function fromUrl(init=false){
-  const u=location.hash.match(/^#workcells\/(\d+)\/(\d+)\/(\w+)\/(\w+)$/);
+  const hash=location.hash;
+  const match=hash.match(/^#(capabilities|tasks)\/([a-z]+)$/);
+  const jump=element=>requestAnimationFrame(()=>element.scrollIntoView({behavior:init||motion.matches?'instant':'smooth',block:'start'}));
+  if(match&&axisByKey(match[2])){
+    showAxis(match[2],false);
+    if(match[1]==='tasks'){applyAxis(match[2],false);jump($('#workcells'))}else jump($('#capabilities'));
+    return;
+  }
+  if(hash==='#matrix'){$('#matrix').open=true;jump($('#matrix'));return}
+  if(hash==='#robots'){group='robots';showPreviews();jump($('#environments'));return}
+  if(/^#evaluation\/\d+$/.test(hash)){jump($('#evaluation'));return}
+  if(hash==='#workcells'&&state.axis){applyAxis('',false);jump($('#workcells'));return}
+  const u=hash.match(/^#workcells\/(\d+)\/(\d+)\/(\w+)\/(\w+)(?:\/([a-z]+))?$/);
   if(u&&cameras[+u[1]]){
+    state.axis=axisByKey(u[5])?u[5]:'';
+    $('#axis-filter').value=state.axis;
+
     resetSearch();select(+u[1],+u[2],u[3],u[4]);
     requestAnimationFrame(()=>goCell(init));
   }
 }
 window.addEventListener('hashchange',()=>fromUrl());
+// Browsers do not dispatch hashchange for a repeated fragment link.
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||a.hash!==location.hash||!/^#(?:(?:workcells|capabilities|tasks)\/|robots$)/.test(a.hash))return;
+  e.preventDefault();fromUrl();
+});
 $('.model-link').addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();resetSearch();select(10,0,'ac','head',true,true);
 });
 
-function sequence(){
-  const frames=[
-    ['1.12','Pickup','取线'],
-    ['2.96','Alignment','对准'],
-    ['5.42','After release','松爪后']
-  ];
-  $('#sequence').innerHTML=frames.map(([s,en,cn],k)=>'<button class="step"><img loading="lazy" width="880" height="660" src="assets/field/rj-'+k+'.webp" alt="'+t(en,cn)+'"><span><b>'+t(en,cn)+'</b><small>'+s+' s</small></span></button>').join('');
-  $$('.step').forEach((button,i)=>button.addEventListener('click',()=>photo(button,button.querySelector('img').src,t(frames[i][1],frames[i][2]),'AC-One　/　'+t('Head','头部')+'　/　'+frames[i][0]+' s')));
-}
 function protocol(){
   const splits=[
    [138,'Development','开发'],[138,'Validation','验证'],[296,'Test','测试'],[116,'Paired stress','配对扰动']
@@ -444,13 +588,15 @@ function protocol(){
    ['What can a policy observe?','策略可以观察什么？','Use RGB for language and onboard images, RGB with proprioception for joint and gripper feedback, or proprioception alone for a nonvisual baseline. The state profile exposes simulator ground truth and must be reported separately. AC-One keeps its original head camera. Some other robots use a simulated base mount.','RGB 模式提供语言与机载画面。RGB 加本体状态模式还提供关节和夹爪反馈。也可以只接收本体状态。开放仿真真值的 state 模式需单独报告。AC-One 沿用原装头相机，部分其他本体使用仿真加装的机座相机。'],
    ['Which trials are comparable?','哪些回合可以放在一起比较？','Match the task, robot, start type, observation profile, action representation, control rate and episode budget. Also keep image width, sampling, refresh interval, language and action chunk length constant. Two M3 subtasks begin with a tool in hand. The paired stress cases reuse test seeds while changing one condition.','固定任务、本体、起点、观测、动作表示、控制频率和时限。还应保持图像宽度、采样数、刷新间隔、语言及动作块长度一致。M3 的两项子任务从持有工具开始。配对扰动沿用测试集种子，每次改变一项条件。'],
    ['How is a result verified?','如何复核结果？','Replay the recorded commands in a fresh simulation. The grader recomputes observation digests, rewards, events, physical state and task checks. Missing, altered and diagnostic episodes stay separate. A comparable rate requires the complete verified group. The released cases are visible to researchers.','在新建仿真环境中重放归档指令，重新计算观测摘要、奖励、事件、物理状态和任务判据。缺失、改动与诊断回合需单列。只有整组记录通过复核后，才报告可比较的比例。研究者可以查看全部用例。'],
-   ['What do the 36 examples show?','36 条示例说明了什么？','The fixed-command examples exercise each task–robot pair. Of these selected records, 32 satisfy their strict checks. Four RJ45 records retain the cable but miss continuous grip. The examples were selected individually and cannot be pooled to estimate a policy’s success rate. The left-arm trace in the analysis is a separate diagnostic.','每个任务与本体组合各有一条固定指令示例。其中 32 条满足严格判据，4 条网线示例都能保持接头，但夹持不连续。由于样本经过逐条筛选，不能汇总为策略成功率。实验分析里的左臂记录是单独的诊断示例。']
+   ['Which actions can a method return?','可以使用哪些动作接口？','A method may send joint targets, absolute end-effector poses in the robot base frame or pose increments in the base or tool frame. The gripper command is an absolute opening. Single actions and bounded action chunks are supported. Each method supplies its own decision logic.','支持关节目标、基座坐标系下的绝对末端位姿，以及基座或工具坐标系下的位姿增量。夹爪指令为绝对开口量。可以发送单步动作或在规定长度内提交动作块。决策方法由研究者自行选择。']
   ];
   $('#notes').innerHTML=faq.map(r=>'<details><summary>'+t(r[0],r[1])+'<i class="plus"></i></summary><p>'+t(r[2],r[3])+'</p></details>').join('');
   const rows=[
-   ['file','Research brief','技术简报','PDF · EN / 中文 · 4 pp','data/MILLI-report.pdf?v=academic-1'],
+   ['file','Capability and metric guide','能力与指标手册','PDF · EN / 中文','data/MILLI-report.pdf?v=metrics-1'],
+   ['dots','Task–capability matrix','任务与能力矩阵','CSV · 33 × 5','data/dimensions.csv'],
+   ['crop','Task metrics and criteria','任务指标与判据',t('CSV · 127 entries','CSV · 127 条'),'data/metrics.csv'],
    ['crop','All 688 cases','688 条用例清单','CSV · 166 KB','data/cases.csv'],
-   ['crop','36 example records','36 条示例索引','CSV · 5 KB','data/examples.csv'],
+
    ['github','Website source','网站源码','GitHub',repo],
    ['github','Data dictionary and case lookup','字段说明与用例查询','GitHub',repo+'/blob/main/DATA.md']
   ];
@@ -458,7 +604,7 @@ function protocol(){
 }
 async function copy(btn){
   const el=document.getElementById(btn.dataset.copy);
-  const reset=el.id==='interval-address'?['Copy link','复制链接']:['Copy','复制'];
+  const reset=['Copy','复制'];
   let success=false;
   try{await navigator.clipboard.writeText(el.textContent);success=true}catch(_){
     const range=document.createRange();range.selectNodeContents(el);
@@ -476,17 +622,21 @@ function translate(){
   $('#language').textContent=t('中文','EN');$('#language').lang=t('zh-CN','en');
   $('#language').setAttribute('aria-label',t('用中文阅读','Read in English'));
   $('#phone-stations').setAttribute('aria-label',t('Workcell','工位'));
-  $('#find').placeholder=t('Search tasks','搜索工位或任务');
+  $('.solid').href='data/MILLI-report.pdf?v=metrics-1'+(zh()?'#page=4':'');
+  $('#find').placeholder=t('Search tasks or metrics','搜索工位、任务或指标');
   $('#find').setAttribute('aria-label',$('#find').placeholder);
   $('#hamburger').setAttribute('aria-label',t('Menu','菜单'));
   $('.git').title=t('GitHub · Website source','GitHub · 网站源码');
-  $('#chart').setAttribute('aria-label',t('Lower of the two contact forces over time','两指中较小的接触力随时间变化'));
-  $('#trace-control').setAttribute('aria-label',t('Inspect force by time','按时间查看接触力'));
+
   $('#navigation').setAttribute('aria-label',t('Main','主导航'));
-  $('#strip').setAttribute('aria-label',t('Five assembly skills','五种装配能力'));
+
   for(const [e,en,cn]of langNodes)if(e.isConnected)e.textContent=t(en,cn);
+  if(zh()){
+    const line=$('.scope-line');
+    line.innerHTML=line.textContent.split(/(?<=，)/).map(s=>'<span>'+escape(s)+'</span>').join('');
+  }
   const open=$$('#notes details').map(d=>d.open);
-  plateRow();optionalResearch();showPreviews();list();viewer();sequence();protocol();
+  renderAxes();matrix();optionalResearch();showPreviews();list();viewer();protocol();
   $$('#notes details').forEach((d,i)=>d.open=!!open[i]);
   window.dispatchEvent(new Event('language'));
 }
