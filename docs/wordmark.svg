@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 44" fill="none">
-<title>MILLI</title>
-<g stroke-linecap="round" stroke-linejoin="round" stroke-width="6.2">
-<path stroke="#3451a1" d="M4 37V23a9.15 9.15 0 0 1 18.3 0v14-14a9.15 9.15 0 0 1 18.3 0v4.7"/>
-<path stroke="#213967" d="M55 15v22M70 5v32M85 5v32M100 15v22"/>
-</g>
-<circle cx="40.6" cy="37" r="3.65" fill="#12968d"/>
-<g fill="#213967"><circle cx="55" cy="5" r="3.55"/><circle cx="100" cy="5" r="3.55"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.24 -3.24 204.93 96.48" role="img" aria-label="MILLI"><title>MILLI</title><path fill="#123756" d="M0 32H10.7V41.7C14.5 34.6 21.4 30.7 30 30.7 39.1 30.7 45.5 35.2 48.1 42.8 52.8 35.4 59.9 30.7 69.1 30.7 82.1 30.7 89 39.2 89 53V90H78V54.8C78 45.4 73.3 40.3 65.1 40.3 56.3 40.3 50 47.1 50 57.4V90H39V54.8C39 45.5 34.5 40.3 26.1 40.3 17.4 40.3 11 47.4 11 57.6V90H0Z"/><g transform="translate(110.8 0)"><path fill="#123756" d="M-5.5 32h11v58h-11Z"/><circle cx="0" cy="13.4" r="6.65" fill="#123756"/></g><g data-part="grasp" transform="translate(151.3 0)"><g data-part="left"><path fill="#123756" d="M-21.5 0H-10.5V48C-10.5 55 -15 61 -15 67V72.8H-6L-11.4 78.2 -6 83.6H-17.4Q-21.5 83.6 -21.5 79.5Z"/></g><g data-part="right" transform="scale(-1 1)"><path fill="#123756" d="M-21.5 0H-10.5V48C-10.5 55 -15 61 -15 67V72.8H-6L-11.4 78.2 -6 83.6H-17.4Q-21.5 83.6 -21.5 79.5Z"/></g><g data-part="piece" transform="rotate(45 0 78.2)"><path fill="#008C80" d="M-5.7 72.5h11.4v11.4h-11.4Z"/></g></g><g transform="translate(191.8 0)"><path fill="#123756" d="M-5.5 32h11v58h-11Z"/><circle cx="0" cy="13.4" r="6.65" fill="#123756"/></g></svg>
