@@ -1,0 +1,90 @@
+{
+ "cameras": {
+  "head": {
+   "mount": "Head depth_Link",
+   "source": "Marvin Pro depth housing / assumed FoV",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    484.0874959967339,
+    484.0874959967339,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.0,
+    -0.002,
+    0.0
+   ],
+   "xyzw": [
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476,
+    0.0
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "left_wrist": {
+   "mount": "Link_Left_wrist",
+   "source": "Marvin Pro wrist housing / MILLI +18 deg wedge, 77 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    316.80741932757655,
+    316.80741932757655,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.0,
+    -0.002,
+    0.0
+   ],
+   "xyzw": [
+    0.0,
+    0.8090169943749482,
+    0.5877852522924704,
+    0.0
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "right_wrist": {
+   "mount": "Link_Right_wrist",
+   "source": "Marvin Pro wrist housing / MILLI +18 deg wedge, 77 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    316.80741932757655,
+    316.80741932757655,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.0,
+    -0.002,
+    0.0
+   ],
+   "xyzw": [
+    0.0,
+    0.8090169943749482,
+    0.5877852522924704,
+    0.0
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  }
+ },
+ "task": "life/lens",
+ "arm": "tianji",
+ "seed": 4,
+ "sha": {
+  "head": "02c33de1f0834cbacbc5ab8bcf8941430412324d1cd91ce974394b7726820ebb",
+  "left_wrist": "dd7005622aeccc777a920f650d5ffd8b5fc41653fa7e46eba669285d0d786847",
+  "right_wrist": "7722ee188f142348d14b6448fccb71416557aa43ebbb9648543241df1c6732e3"
+ }
+}

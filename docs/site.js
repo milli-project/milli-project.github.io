@@ -684,6 +684,8 @@ async function copy(btn){
 $$('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>copy(btn)));
 function translate(){
   document.documentElement.lang=t('en','zh-CN');
+  const everyday=$('#everyday-preview');
+  if(everyday)everyday.href='./everyday/'+(location.protocol==='file:'?'index.html':'')+'?lang='+lang;
   document.title=t('MILLI · A Benchmark for Fine-Grained Robotic Manipulation','MILLI · 机器人精细操作评测基准');
   $('#language').textContent=t('中文','EN');$('#language').lang=t('zh-CN','en');
   $('#language').setAttribute('aria-label',t('用中文阅读','Read in English'));

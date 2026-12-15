@@ -1,0 +1,90 @@
+{
+ "cameras": {
+  "head": {
+   "mount": "bridge",
+   "source": "MILLI base mast",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    505.43380648127305,
+    505.43380648127305,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.0,
+    0.0,
+    0.456
+   ],
+   "xyzw": [
+    0.22650370197302705,
+    -0.22650370197302705,
+    -0.669847798378493,
+    0.6698477983784931
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "left_wrist": {
+   "mount": "L/link6",
+   "source": "RoboTwin wrist / MILLI 67 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    380.7304687909551,
+    380.7304687909551,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    -0.055000117542192264,
+    0.031999797973503434,
+    0.03799999999999999
+   ],
+   "xyzw": [
+    0.6885595519199961,
+    -0.6885570227041812,
+    -0.16089558689473774,
+    0.16089617789831406
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "right_wrist": {
+   "mount": "R/link6",
+   "source": "RoboTwin wrist / MILLI 67 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    380.7304687909551,
+    380.7304687909551,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    -0.055000117542192264,
+    0.031999797973503434,
+    0.03799999999999999
+   ],
+   "xyzw": [
+    0.6885595519199961,
+    -0.6885570227041812,
+    -0.16089558689473774,
+    0.16089617789831406
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  }
+ },
+ "task": "life/earbuds",
+ "arm": "dual_piper",
+ "seed": 4,
+ "sha": {
+  "head": "f92fa4e703217ebd2a09adb603d2f192c0c4e6ab9c6ee5bfda56589a5910033a",
+  "left_wrist": "1812a5f52fe2d5a695cade6a6e398954d6780652df423c94fd3fa81a6cf1b209",
+  "right_wrist": "31592e3ebe52156a1d5d5e15110d6e81408e4a31a4e818d575b0b2e380fdb69e"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "cameras": {
+  "head": {
+   "mount": "base_link",
+   "source": "MILLI base mast",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    505.43380648127305,
+    505.43380648127305,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.08600000000000001,
+    0.154,
+    0.435
+   ],
+   "xyzw": [
+    0.18576392237496905,
+    -0.2270953146612186,
+    -0.7399624969280577,
+    0.6052891758017672
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "wrist": {
+   "mount": "link6",
+   "source": "Menagerie L5",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    443.86036496441534,
+    454.5420632494236,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.0475,
+    0.0,
+    0.075
+   ],
+   "xyzw": [
+    0.3695963628162275,
+    -0.3695950052154748,
+    -0.6028269778266124,
+    0.6028247635235479
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  }
+ },
+ "task": "life/earbuds",
+ "arm": "l5",
+ "seed": 4,
+ "source": "onboard render of an archived reference state",
+ "model_sha": "6abd07f45202fc1fa4e05a56c0cfd98a67d762f6210364661827355529402ae7",
+ "phase": "R_seat",
+ "tick": 549,
+ "hz": 50,
+ "time_s": 10.98,
+ "sha": {
+  "head": "468f2b84ec4d0122489281d147897532a898bea8c65723dc3afd4c2ede53f36a",
+  "wrist": "35074df2d25936d9c4a8af88e05b8b442475c1c0b0b4d2e5b13a568370d42242"
+ }
+}

@@ -1,0 +1,47 @@
+MILLI Everyday     •     六项日常精细操作  /  Six daily tasks
+v1.3.0-rc.1     •     everyday-1
+
+将整个压缩包解压到一个新文件夹。双击 index.html，在现代浏览器中打开。
+图像和视频均在包内。只有访问源码或运行指南需要联网。遇到浏览器无法
+播放视频时，直接用播放器打开 films 目录中的 MP4 文件。
+
+任务回放  每项一段仿真视频。单击动作名称可定位到该步。每段只用一个
+          评测结束后选定的固定机位，策略无法接收这个机位。
+机载视角  先选本体，再选待机或操作中。待机是复位时的机载观测，
+          操作中按同一台机器人的记录状态重绘。两组使用相同的机载光学
+          参数、材质和场景。单臂提供头部与手腕，双臂提供头部和两腕。
+逐项结果  选择格子查看测量与运行命令。失败案例保留原判决。36 组已知
+          位姿参考动作各一次，另有六次 AC-One 反例。没有训练策略。
+          请勿把这些记录当成算法成功率或实机验证。
+
+源码与运行说明
+https://github.com/milli-project/MILLI/blob/v1.3.0-rc.1/docs/everyday.zh-CN.md
+
+Extract the entire ZIP into a new folder and open index.html. Select EN to
+switch to English. The viewer is self-contained. Only the external links
+need a connection. If your browser cannot decode H.264, open the files in
+films with a compatible media player.
+
+Replays    One fixed observer per completed simulation. Click a motion to seek.
+Cameras    Choose the robot, then Home or In motion. Home shows the observation
+           at reset. In motion uses the same onboard optics and a recorded
+           state. No external viewpoint is supplied to the policy.
+Results    Select a cell for measurements and commands. There is one reference
+           example per task and robot, plus six AC-One negative controls.
+           The controller used known poses. These trials cannot estimate
+           policy success rates or establish hardware performance.
+
+All pictured mechanisms are simulations. Some camera mounts, optical settings,
+peripheral inertias and driving parameters are simulation choices.
+The full task definitions, asset provenance and command reference are at
+https://github.com/milli-project/MILLI/tree/v1.3.0-rc.1
+
+File layout
+  art/          Poster frames rendered from the reference episodes
+  cameras/      90 home frames in 36 groups, with sensor parameters and hashes
+  operation/    90 views from saved states at the indicated tick and time
+  evidence/     Physical results in JSON. The physics-only run did not request
+                images. It was followed by separate onboard capture.
+  films/        Six 1024 × 768, 25 fps H.264 simulation replays
+  vendor/       Local fonts and their respective notices
+  LICENSE.txt   Terms for the original MILLI code and original content

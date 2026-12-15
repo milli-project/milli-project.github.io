@@ -1,0 +1,96 @@
+{
+ "cameras": {
+  "head": {
+   "mount": "bridge",
+   "source": "MILLI base mast",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    505.43380648127305,
+    505.43380648127305,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.0,
+    0.0,
+    0.456
+   ],
+   "xyzw": [
+    0.22650370197302705,
+    -0.22650370197302705,
+    -0.669847798378493,
+    0.6698477983784931
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "left_wrist": {
+   "mount": "L/link6",
+   "source": "RoboTwin wrist / MILLI 67 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    380.7304687909551,
+    380.7304687909551,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    -0.055000117542192264,
+    0.031999797973503434,
+    0.03799999999999999
+   ],
+   "xyzw": [
+    0.6885595519199961,
+    -0.6885570227041812,
+    -0.16089558689473774,
+    0.16089617789831406
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "right_wrist": {
+   "mount": "R/link6",
+   "source": "RoboTwin wrist / MILLI 67 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    380.7304687909551,
+    380.7304687909551,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    -0.055000117542192264,
+    0.031999797973503434,
+    0.03799999999999999
+   ],
+   "xyzw": [
+    0.6885595519199961,
+    -0.6885570227041812,
+    -0.16089558689473774,
+    0.16089617789831406
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  }
+ },
+ "task": "life/stapler",
+ "arm": "dual_piper",
+ "seed": 4,
+ "source": "onboard render of an archived reference state",
+ "model_sha": "d3e0c3e0b81987a4a5b5a050eef1f54699172794520bfeaf96cf02810847a880",
+ "phase": "seat",
+ "tick": 246,
+ "hz": 50,
+ "time_s": 4.92,
+ "sha": {
+  "head": "84920f4d69a0c2083a37acda1e0c045579bb81bbb75c9732b7f167e8bab900e3",
+  "left_wrist": "6fad33733b510a50a070b00db6fa1d216d90bcd22aa5ed7744121dc3907b9f7f",
+  "right_wrist": "f6358a1e4dcc319a8ce73f6f7d54aee61ff2f72a5418de6f49da72db76e2c494"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "cameras": {
+  "head": {
+   "mount": "base_link",
+   "source": "MILLI base mast",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    505.43380648127305,
+    505.43380648127305,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.019,
+    0.124,
+    0.393
+   ],
+   "xyzw": [
+    0.18576392237496905,
+    -0.2270953146612186,
+    -0.7399624969280577,
+    0.6052891758017672
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "wrist": {
+   "mount": "link6",
+   "source": "RoboTwin wrist / MILLI 67 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    380.7304687909551,
+    380.7304687909551,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    -0.055000117542192264,
+    0.031999797973503434,
+    0.03799999999999999
+   ],
+   "xyzw": [
+    0.6885595519199961,
+    -0.6885570227041812,
+    -0.16089558689473774,
+    0.16089617789831406
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  }
+ },
+ "task": "life/binder",
+ "arm": "piper",
+ "seed": 4,
+ "source": "onboard render of an archived reference state",
+ "model_sha": "03886f9e8d2a98d8df23c179702aeca96418d8c0885a29ae675592e209902b26",
+ "phase": "thread",
+ "tick": 242,
+ "hz": 50,
+ "time_s": 4.84,
+ "sha": {
+  "head": "1c3076b5fe5db8e5a7476c1740ae7568d03804c9cf929eb4b847139787edc925",
+  "wrist": "990b1f77b9faaf5d925db59f069a88c830561f7e2fc319d3f736a136b5f00e1a"
+ }
+}

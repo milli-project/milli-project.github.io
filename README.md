@@ -20,6 +20,8 @@ MILLI defines simulated workcells, initial conditions and physical checks for pr
 
 Tasks can involve multiple capabilities. Mounting includes two preparation steps marked with open circles. The examples above are individual conditions within their respective tasks. The complete set of required checks determines a trial’s outcome.
 
+**[MILLI Everyday preview](https://milli-project.github.io/everyday/?lang=en)** · Six daily tasks on six robots. Compare the same onboard cameras at home and during assembly, inspect the reference outcomes, or watch the fixed-camera replays. [Run these tasks](https://github.com/milli-project/MILLI/blob/main/docs/everyday.md). The preview is separate from the v1.0 scores.
+
 ## Explore the benchmark
 
 - Open [the RJ45 task](https://milli-project.github.io/#workcells/1/0/ac/head) to inspect how contact, latch engagement and retention relate to the same task. Switch between AC-One, PiPER, L5 and Panda to see the available onboard cameras.
@@ -68,6 +70,8 @@ Use `--original` on a base case to see the archived instruction. The examples ab
 GitHub Pages serves `main/docs` without a build step or analytics. Three.js, Instrument Sans, IBM Plex Mono, Newsreader and a subset of Noto Serif SC are served locally. License notices are in [docs/vendor](docs/vendor/). See the [editing notes](EDITING.md) for publication checks.
 
 ## 中文说明
+
+[**MILLI Everyday 预览**](https://milli-project.github.io/everyday/?lang=zh)新增六项生活任务，每项提供六种本体的机载画面。可对照待机与操作时刻，查看分项判决并观看固定机位回放。[运行指南](https://github.com/milli-project/MILLI/blob/main/docs/everyday.zh-CN.md)。本预览单独记录结果。
 
 [v1.0 登记表](docs/data/registry.csv)覆盖 15 个工位、33 项任务和 45 个任务与本体组合。948 条配置中有 934 条可运行，9 条因视野不足、5 条因未找到可用逆解而排除。688 条基础配置对应 388 组初态。246 条扩展配置单独统计。AC-One 覆盖全部任务，网线、USB-C、USB-A 和 ICSP 排针还支持 PiPER、L5、Panda。
 

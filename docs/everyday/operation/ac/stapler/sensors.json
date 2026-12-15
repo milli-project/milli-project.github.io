@@ -1,0 +1,96 @@
+{
+ "cameras": {
+  "head": {
+   "mount": "base_link",
+   "source": "AC-One / dual.json",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    414.9115631103516,
+    414.65271606445316,
+    338.876643371582,
+    252.18643493652345
+   ],
+   "xyz_m": [
+    0.09236579337574145,
+    0.012252319272352864,
+    0.2611062388173519
+   ],
+   "xyzw": [
+    0.36053069003012267,
+    -0.358650502481587,
+    -0.6147084354180584,
+    0.6029270088841528
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "left_wrist": {
+   "mount": "left_link6",
+   "source": "AC-One / dual.json",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    413.77222595214846,
+    413.30041809082036,
+    333.73450164794923,
+    259.5095024108887
+   ],
+   "xyz_m": [
+    0.06309350998206836,
+    0.010070994515278582,
+    0.06843573943899416
+   ],
+   "xyzw": [
+    0.3631819420673972,
+    -0.35581660252688235,
+    -0.6103701417846895,
+    0.6074057230057339
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "right_wrist": {
+   "mount": "right_link16",
+   "source": "AC-One / dual.json",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    413.9283096313477,
+    413.63841247558594,
+    329.0188583374024,
+    241.49399795532227
+   ],
+   "xyz_m": [
+    0.07188489214153417,
+    0.00971863395150411,
+    0.0679569117810746
+   ],
+   "xyzw": [
+    0.36364413310014715,
+    -0.3512515602172598,
+    -0.6118640817289636,
+    0.608282525966968
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  }
+ },
+ "task": "life/stapler",
+ "arm": "ac",
+ "seed": 4,
+ "source": "onboard render of an archived reference state",
+ "model_sha": "12c422210b8c9f7c3b8eb0945fca8c5bd841c8360cad77b7e3fb2e7bd15fa47a",
+ "phase": "seat",
+ "tick": 246,
+ "hz": 50,
+ "time_s": 4.92,
+ "sha": {
+  "head": "eac9e6cb55fb02588c2ecd7fdd2d8c7fe476171badeee4e6be22df91789fe3a6",
+  "left_wrist": "c563ba2e07169b1222ee17adce90d9e21391af8856ca5e43d48e3ddd30a5cc33",
+  "right_wrist": "2f9c070d11dc8e6859a7fddf768012822ff405be5328ed13cf255d0d83717864"
+ }
+}

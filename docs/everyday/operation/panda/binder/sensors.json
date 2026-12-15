@@ -1,0 +1,69 @@
+{
+ "cameras": {
+  "head": {
+   "mount": "link0",
+   "source": "MILLI base mast",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    505.43380648127305,
+    505.43380648127305,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.198,
+    0.14100000000000001,
+    0.435
+   ],
+   "xyzw": [
+    0.18576392237496905,
+    -0.2270953146612186,
+    -0.7399624969280577,
+    0.6052891758017672
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  },
+  "wrist": {
+   "mount": "hand",
+   "source": "RoboTwin center / MILLI -26 deg bracket, 64 deg vertical lens",
+   "size_wh": [
+    672,
+    504
+   ],
+   "fx_fy_cx_cy": [
+    403.2843013183448,
+    403.2843013183448,
+    335.5,
+    251.5
+   ],
+   "xyz_m": [
+    0.045,
+    2.399963561217075e-14,
+    0.042
+   ],
+   "xyzw": [
+    0.688983680195134,
+    0.688983680194497,
+    0.159064415963314,
+    0.159064415959907
+   ],
+   "axes": "camera to mount, +X right, +Y up, -Z forward"
+  }
+ },
+ "task": "life/binder",
+ "arm": "panda",
+ "seed": 4,
+ "source": "onboard render of an archived reference state",
+ "model_sha": "d4e83b930a36e451b78b546812ff2329ecb7c8af756a81fbf9a607d780eb22eb",
+ "phase": "thread",
+ "tick": 242,
+ "hz": 50,
+ "time_s": 4.84,
+ "sha": {
+  "head": "4e20595f5f990cd3a75b857cb66aa9ddd4f1a713c916f6141b1f30a3a6778b7a",
+  "wrist": "faadd46c4940ff25fa028f8f9b7bd8ed56fc3227eddd1f9d0f75587447b67553"
+ }
+}
