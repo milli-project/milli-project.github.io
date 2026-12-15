@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f6f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://milli-project.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MILLI">
-<meta property="og:title" content="MILLI · The last millimeter of robotic assembly">
+<meta property="og:title" content="MILLI · A Benchmark for Fine-Grained Robotic Manipulation">
 <meta property="og:description" content="Explore 33 precision manipulation tasks across 15 simulated workcells, with onboard views, recordings and a force trace.">
 <meta property="og:url" content="https://milli-project.github.io/">
-<meta property="og:image" content="https://milli-project.github.io/assets/share.png">
+<meta property="og:image" content="https://milli-project.github.io/assets/share.png?v=academic-1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="MILLI is a benchmark for precision robotic assembly and inspection. Explore 33 tasks, 15 simulated workcells and a force trace from an RJ45 insertion.">
-<title>MILLI — Precision Robotic Assembly</title>
-<link rel="icon" href="./mark.svg" type="image/svg+xml">
-<link rel="preload" href="./assets/model/view-0.webp" as="image">
-<link rel="stylesheet" href="./site.css">
+<title>MILLI · A Benchmark for Fine-Grained Robotic Manipulation</title>
+<link rel="icon" href="./mark.svg?v=academic-1" type="image/svg+xml">
+<link rel="preload" href="./vendor/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css?v=academic-1">
 <script defer src="./data/records.js"></script>
 <script defer src="./assets/model/anchors.js"></script>
 <script defer src="./catalog.js"></script>
 <script defer src="./data/roster.js"></script>
-<script defer src="./site.js"></script>
-<script defer src="./drawing.js"></script>
-<script defer src="./trace.js"></script>
+<script defer src="./research.js"></script>
+<script defer src="./site.js?v=academic-1"></script>
+<script defer src="./trace.js?v=academic-1"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprites" aria-hidden="true">
@@ -43,16 +43,22 @@
 <symbol id="menu" viewBox="0 0 24 24"><path d="M1 7.8h22M1 16h22"/></symbol>
 <symbol id="crop" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16M3 10h18m-18 5h18"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 5c3-1.3 6-1.2 9 .8 3-2 6-2.1 9-.8v14c-3-1.2-6-1-9 1-3-2-6-2.2-9-1ZM12 5.8V20"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3.3"/><path d="M3.5 5v14c0 4.4 17 4.4 17 0V5M3.5 12c0 4.4 17 4.4 17 0"/></symbol>
+<symbol id="ref" viewBox="0 0 24 24"><path d="M5 18c4 0 5-4 5-8V5H3v8h5m8 5c4 0 5-4 5-8V5h-7v8h5"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M14.8 5 8 12l6.8 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9.2 5 6.8 7-6.8 7"/></symbol>
 </defs>
 </svg>
 <a class="skip" href="#workcells" data-zh="跳至工位索引">Skip to workcells</a>
 <header class="mast">
  <div class="wrap bar">
-  <a class="brand" href="#top" aria-label="MILLI"><img alt="" src="mark.svg" width="36" height="32"><img src="wordmark.svg" alt="MILLI" width="74" height="23"></a>
+  <a class="brand" href="#top" aria-label="MILLI"><img alt="MILLI" src="wordmark.svg?v=academic-1" width="108" height="44"></a>
   <nav aria-label="Main" id="navigation">
-   <a href="#workcells" data-zh="工位">Workcells</a>
-   <a href="#evaluation" data-zh="评测">Evaluation</a>
-   <a href="#protocol" data-zh="协议">Protocol</a>
+   <a href="#overview" data-zh="概览">Overview</a>
+   <a href="#workcells" data-zh="任务">Tasks</a>
+   <a href="#protocol" data-zh="评测协议">Protocol</a>
+   <a href="#evaluation" data-zh="实验分析">Analysis</a>
    <a href="#resources" data-zh="资料">Resources</a>
   </nav>
   <div class="nav-edge">
@@ -63,22 +69,56 @@
  </div>
 </header>
 <main>
- <section class="hero wrap" aria-labelledby="main-title">
-  <div class="mast-copy">
-   <p class="kicker hero-k"><span class="orange-ticks" aria-hidden="true"></span><span data-zh="机器人精细操作基准">Robotic manipulation benchmark</span></p>
-   <h1 id="main-title"><img src="wordmark.svg" width="506" height="155" alt="MILLI"></h1>
-   <p class="lede" data-zh="机器人装配的最后一毫米。">The last millimeter of robotic assembly.</p>
-   <p class="intro" data-zh="15 个仿真工位，33 项精细任务。从插头对准接口，到松爪后零件能否保持在位。">33 tasks across 15 simulated workcells, from aligning a connector to checking that it holds after release.</p>
+ <section class="hero wrap" id="overview" aria-labelledby="main-title">
+  <div class="intro">
+   <h1 id="main-title"><span class="study" lang="en">MILLI</span><span class="subject" data-zh="机器人精细操作评测基准">A Benchmark for Fine-&#8288;Grained Robotic Manipulation</span></h1>
+   <div class="byline" id="byline" hidden></div>
+   <nav class="strip" id="strip" aria-label="Mounting, Insertion, Locking, Loosening and Inspection"></nav>
    <div class="actions">
-    <a class="action solid" href="#workcells"><svg class="ico"><use href="#dots"/></svg><span data-zh="浏览工位">Explore workcells</span></a>
-    <button class="action watch" id="watch" data-film="0"><svg class="ico"><use href="#cinema"/></svg><span data-zh="观看演示">Watch demos</span></button>
+    <a class="action solid" target="_blank" rel="noopener" href="data/MILLI-report.pdf?v=academic-1"><svg class="ico"><use href="#file"/></svg><span class="brief-long" data-zh="技术简报">Research brief</span><span class="brief-short" data-zh="简报">Brief</span></a>
+    <button class="action watch" id="watch" data-film="0"><svg class="ico"><use href="#cinema"/></svg><span data-zh="仿真视频">Videos</span></button>
+    <a class="action" href="#workcells"><svg class="ico"><use href="#dots"/></svg><span data-zh="浏览任务">Tasks</span></a>
+    <a class="action" href="#resources"><svg class="ico"><use href="#db"/></svg><span data-zh="公开数据">Data</span></a>
+    <a class="action" href="#cite"><svg class="ico"><use href="#ref"/></svg><span data-zh="引用">BibTeX</span></a>
    </div>
   </div>
+  <figure class="examples" aria-label="Simulation examples">
+   <div class="examples-grid" id="examples-grid"></div>
+   <figcaption>
+    <div class="switcher" role="group" aria-label="Simulation gallery">
+     <button type="button" aria-controls="examples-grid" data-set="tasks" aria-pressed="true" data-zh="仿真任务">Simulation tasks</button>
+     <button type="button" aria-controls="examples-grid" data-set="robots" aria-pressed="false" data-zh="同一任务，四种机器人">One task, four robots</button>
+    </div>
+    <button type="button" id="motion" class="icon-btn" aria-label="Pause previews"><svg class="ico"><use href="#stop"/></svg></button>
+   </figcaption>
+  </figure>
+ </section>
+ <section class="abstract wrap" aria-labelledby="abstract-title">
+  <h2 id="abstract-title" data-zh="摘要">Abstract</h2>
+  <p data-zh="网线插头已经卡进接口，松开夹爪后也没有脱落。仅凭最后一帧，能否确定机器人完成了整个操作？">A robot inserts an Ethernet plug. The plug stays in place after the gripper opens. Can the final image tell us whether the robot completed the entire manipulation correctly?</p>
+  <p data-zh="MILLI 在仿真中研究精细操作的过程与结果。它涵盖 15 个工位、33 项任务，包括连接器插接、紧固件装配和实验室器材操作。每项任务分别定义操作要求与物理判据。评测器会回放动作，检查接触、位姿或松爪后的保持情况。研究者可以在相同起点下比较方法，或用配对扰动检验方法对环境变化的敏感性。">MILLI studies both the process and the outcome of fine-grained manipulation in simulation. Its 33 tasks span 15 workcells, from mating electrical connectors to fastening components and handling laboratory samples. Each task specifies physical criteria. Replaying the commands lets the evaluator check contact, pose or retention after release. Matched initial states support comparisons between methods, while paired perturbations isolate sensitivity to changes in the environment.</p>
+  <div class="abstract-links"><a class="text-link" href="#evaluation"><span data-zh="查看一次未通过评测的插接记录">Examine a failed insertion</span><svg class="ico"><use href="#next"/></svg></a></div>
+ </section>
+ <section class="wrap block catalog" id="workcells" aria-labelledby="work-h">
+  <div class="section-start">
+   <h2 id="work-h" data-zh="任务与工位">Task collection</h2>
+   <p data-zh="选择工位，查看机器人在同一重置状态下的机载相机画面。15 个工位均可查看 AC-One，网线工位另有 PiPER、L5 和 Panda。下方单独列出操作过程的存档画面。">Choose a workcell to see onboard images captured at the same reset. AC-One covers all 15 workcells. The Ethernet task also includes PiPER, L5 and Panda. Archived views during manipulation appear separately below.</p>
+  </div>
+  <div class="catalog-body">
+   <div class="index-list">
+    <label class="search"><svg class="ico"><use href="#magnify"/></svg><input type="search" id="find" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off" spellcheck="false"><output id="matches"></output></label>
+    <div class="selector phone"><select id="phone-stations" aria-label="Workcell"></select></div>
+    <div id="stations"></div>
+   </div>
+   <div class="viewer" id="viewer"></div>
+  </div>
+  <details id="fit" hidden>
+   <summary><span data-zh="查看轴承、挡圈与立轴的装配关系">Inspect the bearing, retaining ring and spindle</span><i class="plus"></i></summary>
   <figure class="machine" aria-label="6004 bearing assembly">
    <div id="model" class="model">
     <svg class="axis" width="100%" height="100%" aria-hidden="true"><line id="centreline" x1="86%" y1="0" x2="14%" y2="100%"/></svg>
     <div class="ground"></div>
-    <img id="poster" src="assets/model/view-0.webp" alt="Exploded drawing of a retaining ring, a 6004 ball bearing and its spindle" draggable="false" width="1380" height="1200" fetchpriority="high">
+    <img loading="lazy" id="poster" src="assets/model/view-0.webp" alt="Exploded drawing of a retaining ring, a 6004 ball bearing and its spindle" draggable="false" width="1380" height="1200" fetchpriority="low">
     <canvas id="object" aria-hidden="true"></canvas>
     <svg class="leaders" id="leaders" width="100%" height="100%" aria-hidden="true"></svg>
     <span class="part part-a" data-part="clip"><b data-zh="轴用挡圈">Retaining ring</b><small>1.18 mm</small></span>
@@ -93,28 +133,20 @@
    </div>
    <figcaption class="sr" data-zh="轴承工位分解示意图。用滑杆将轴承装到轴肩上，再使挡圈入槽。">Interactive assembly illustration. Move the slider to seat the bearing and fit the retaining ring.</figcaption>
   </figure>
+  </details>
  </section>
- <nav class="strip" id="strip" aria-label="Mounting, Insertion, Locking, Loosening and Inspection"></nav>
- <section class="wrap block catalog" id="workcells" aria-labelledby="work-h">
+ <section class="wrap block protocol" id="protocol" aria-labelledby="protocol-h">
   <div class="section-start">
-   <div><p class="kicker"><span class="cross" aria-hidden="true"></span><span data-zh="任务目录">Task collection</span></p>
-   <h2 id="work-h" data-zh="工位索引">Workcell index</h2></div>
-   <p data-zh="15 个工位均搭载 AC-One。网线工位还可以切换到 PiPER、L5 和 Panda。图像来自同一次重置时的机载相机。">Explore all 15 stations on AC-One. At the RJ45 station, compare three more robots. Each set of onboard views captures the same reset.</p>
+   <h2 id="protocol-h" data-zh="评测协议">Evaluation protocol</h2>
+   <p data-zh="33 项任务和 4 种机器人组成 36 种有效组合。部分任务共用起点。下面 688 条评测配置对应 388 个独立初始状态。">The 33 tasks and four robots form 36 supported task–robot combinations. Some tasks share a starting state. These 688 evaluation cases use 388 distinct starts.</p>
   </div>
-  <div class="catalog-body">
-   <div class="index-list">
-    <label class="search"><svg class="ico"><use href="#magnify"/></svg><input type="search" id="find" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off" spellcheck="false"><output id="matches"></output></label>
-    <div class="selector phone"><select id="phone-stations" aria-label="Workcell"></select></div>
-    <div id="stations"></div>
-   </div>
-   <div class="viewer" id="viewer"></div>
-  </div>
+  <div id="splits" class="splits"></div>
+  <div id="notes" class="notes"></div>
  </section>
  <section class="lab" id="evaluation" aria-labelledby="eval-title">
   <div class="wrap block">
-   <p class="kicker"><span class="cross"></span><span data-zh="评测实录　/　AC-One 左臂 · RJ45">Evaluation record　/　AC-One · RJ45</span></p>
    <div class="section-start evaluation-heading">
-    <h2 id="eval-title" data-zh="网线插稳了，&#10;为什么没通过？">It stayed in. Why did it fail?</h2>
+    <h2 id="eval-title" data-zh="插头留在了接口里，为什么仍然失败？">The plug stayed in. Why did the trial fail?</h2>
     <p data-zh="水晶头插入 12.82 毫米，松爪后经回拉仍保持在位。但推进过程中，两指并没有持续夹稳。">The plug reached 12.82 mm and survived the pull test after release. The strict check caught a brief loss of grip during insertion.</p>
    </div>
    <div class="sequence" id="sequence"></div>
@@ -126,26 +158,45 @@
      <a class="text-link" href="data/contact.csv" download="MILLI-RJ45-contact.csv"><svg class="ico"><use href="#crop"/></svg><span data-zh="下载曲线数据">Download plot data</span></a>
     </div>
     <div class="plot">
-     <div class="plot-cap"><span data-zh="两指中较小的接触力">Lower of the two contact forces</span><div id="scope"><button aria-pressed="true" data-zoom="0" data-zh="全程">Full</button><button aria-pressed="false" data-zoom="1" data-zh="局部">Detail</button></div></div>
+     <div class="plot-cap"><span data-zh="两指中较小的接触力">Lower of the two contact forces</span><div id="scope"><button aria-pressed="true" data-zoom="0" data-zh="全程">Full</button><button aria-pressed="false" data-zoom="1" data-zh="局部">Detail</button><button aria-pressed="false" data-zoom="2" data-zh="逐段">Interval</button></div></div>
      <div class="plot-area" id="plot-area"><canvas id="chart" role="img" aria-label="Lower of the two finger forces during insertion"></canvas><input type="range" id="trace-control" min="0" max="24621" value="22038" aria-label="Inspect force by time"><div class="tooltip" id="trace-tip"></div></div>
      <div class="legend"><span data-zh="接触力 (N)">Force (N)</span><span data-zh="未达标">Grip violation</span><span data-zh="回合时间 (s)">Episode time (s)</span></div>
+     <div id="intervals" hidden>
+      <div class="move-interval">
+       <button class="icon-btn" id="prev-event" type="button" aria-label="Previous grip violation"><svg class="ico"><use href="#prev"/></svg></button>
+       <output id="event-info" aria-live="polite"></output>
+       <button class="icon-btn" id="next-event" type="button" aria-label="Next grip violation"><svg class="ico"><use href="#next"/></svg></button>
+      </div>
+      <div class="interval-actions">
+       <button type="button" class="text-link" id="longest" data-zh="定位最长一段">Show longest interval</button>
+       <span class="sr" id="interval-address"></span>
+       <button type="button" class="copy-btn" data-copy="interval-address"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制链接">Copy link</span></button>
+      </div>
+     </div>
     </div>
    </div>
-   <p class="footnote" data-zh="这条记录来自固定指令的左臂扩展示例。上图为仿真头相机回放，控制器没有使用图像反馈。">This left-arm extension used fixed commands. The simulated head camera shows the replay. The controller received no images.</p>
+   <p class="footnote" data-zh="图中是 AC-One 左臂的一次固定指令回放。头部相机仅用于记录，控制器没有接收图像反馈。曲线每 25 微秒记录一次，区间时长按未达标的采样点数计算。">This AC-One left-arm replay used fixed commands. The head camera recorded the trial without providing feedback to the controller. Each force sample represents 25 µs. Durations count samples at or below the threshold.</p>
+   <div class="control-study">
+    <h3 data-zh="换一个起点，同一组指令还能完成任务吗？">Can the same commands work from a different start?</h3>
+    <p data-zh="另一组对照实验在 15 个工位分别选取 4 个开发起点。AC-One 在每个工位重放该工位的固定指令和时序，没有根据新起点调整动作。">In a separate control, AC-One replayed each workcell’s fixed command sequence and timing from four development starts at each of the 15 workcells. The robot did not adapt to the new starts.</p>
+    <table class="results">
+     <caption class="sr" data-zh="AC-One 在不同起点下的固定指令回放结果">AC-One open-loop replay across development starts</caption>
+     <thead><tr><th scope="col" data-zh="回放情况">Replay outcome</th><th scope="col" data-zh="回合数">Trials</th><th scope="col" data-zh="通过全部判据">Passed all checks</th></tr></thead>
+     <tbody>
+      <tr><th scope="row" data-zh="提前终止">Stopped early</th><td>36</td><td>0</td></tr>
+      <tr><th scope="row" data-zh="走完指令">Reached the final command</th><td>24</td><td>0</td></tr>
+     </tbody>
+     <tfoot><tr><th scope="row" data-zh="合计">Total</th><td>60</td><td>0</td></tr></tfoot>
+    </table>
+    <p class="footnote" data-zh="这组对照只检验固定指令对起点变化的敏感性，不能据此推断学习策略或真机的表现。">This control measures how fixed commands respond to a change of starting state. It does not establish the performance of learned policies or physical robots.</p>
+   </div>
+   <div class="control-study" id="comparisons" hidden></div>
+   <div class="control-study" id="matched-media" hidden></div>
   </div>
- </section>
- <section class="wrap block protocol" id="protocol" aria-labelledby="protocol-h">
-  <div class="section-start">
-    <div><p class="kicker"><span class="cross"></span><span data-zh="评测协议">Protocol</span></p>
-    <h2 id="protocol-h" data-zh="如何比较方法">How to compare methods</h2></div>
-    <p data-zh="33 项任务与 4 款机器人共组成 36 种有效组合。多个子任务共用起点。688 个配置对应 388 个独立物理初态。">The 33 tasks span 36 task–robot pairs. Several subtasks share a starting point, so the 688 configurations represent 388 distinct physical starts.</p>
-  </div>
-  <div id="splits" class="splits"></div>
-  <div id="notes" class="notes"></div>
  </section>
  <section class="wrap block materials" id="resources" aria-labelledby="resources-h">
   <div class="section-start">
-    <div><p class="kicker"><span class="cross"></span><span data-zh="研究版本">Research release</span></p><h2 id="resources-h" data-zh="研究资料">Resources</h2></div>
+    <h2 id="resources-h" data-zh="研究资料">Resources</h2>
     <p data-zh="下载技术简报、用例清单和示例索引。网站代码与图表数据已公开，完整仿真工程、模型和逐步轨迹暂未公开。">Download the research brief, case list and example index. The website source and plot data are public. The simulator, licensed models and full trajectories remain private.</p>
   </div>
   <div id="downloads"></div>
@@ -161,7 +212,7 @@
   </details>
  </section>
 </main>
-<footer class="wrap footer"><a href="#top" class="brand"><img src="mark.svg" alt="" width="34" height="31"><img src="wordmark.svg" width="66" height="20" alt="MILLI"></a>
+<footer class="wrap footer"><a href="#top" class="brand"><img src="wordmark.svg?v=academic-1" width="108" height="44" alt="MILLI"></a>
   <span data-zh="安装、插接、锁紧、松脱与检验">Mounting, Insertion, Locking, Loosening and Inspection</span>
   <a class="text-link" href="#top" data-zh="返回顶部">Back to top</a>
 </footer>

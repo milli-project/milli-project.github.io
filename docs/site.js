@@ -53,7 +53,7 @@ function show(mode,element,html){
   if(modal.open)return;
   opener=element;
   body.innerHTML=html;modal.dataset.mode=mode;
-  modal.showModal();body.scrollTop=0;
+  modal.showModal();body.scrollTop=0;playPreviews();
   $('.dismiss').focus({preventScroll:true});
   animation=transition(true);
   body.querySelector('.dismiss').addEventListener('click',hide);
@@ -90,8 +90,179 @@ function film(i,element){
   v.play().catch(()=>{});
 }
 $('#watch').addEventListener('click',e=>film(0,e.currentTarget));
+// A blank entry has no visible link or placeholder. Links go only to reviewed public URLs.
+const meta=window.MILLI_RESEARCH;
+function publicURL(value){
+  try{const u=new URL(value,location.href);return u.protocol==='https:'||u.origin===location.origin&&u.protocol==='http:'?u.href:''}catch(_){return ''}
+}
+const localText=value=>Array.isArray(value)?t(value[0],value[1]||value[0]):value;
+function optionalResearch(){
+  const names=$('#byline');
+  names.hidden=!meta.authors.length&&!meta.affiliations.length;
+  names.innerHTML=[meta.authors,meta.affiliations].map((group,j)=>
+    '<p>'+group.map(entry=>{
+      const link=entry.url&&publicURL(entry.url),name=escape(localText(entry.name));
+      const label=link?'<a href="'+escape(link)+'">'+name+'</a>':name;
+      return label+(entry.indices?.length?'<sup>'+escape(entry.indices.join(','))+'</sup>':'');
+    }).join(j?'　·　':'　')+'</p>').join('');
+  $$('.optional').forEach(n=>n.remove());
+  for(const [link,caption,symbol] of [[meta.paper,t('Paper','论文'),'book'],[meta.simulator,t('Benchmark code','仿真代码'),'github']]){
+    if(!link||!publicURL(link))continue;
+    const a=document.createElement('a');
+    a.className='action optional';a.href=publicURL(link);a.rel='noopener';a.target='_blank';
+    a.innerHTML=icon(symbol)+'<span>'+caption+'</span>';$('.actions').append(a);
+  }
+  const panel=$('#comparisons');
+  panel.hidden=!meta.comparisons.length;
+  if(!panel.hidden){
+    const fields=[['method','Method','方法'],['task','Task','任务'],['robot','Robot','机器人'],['profile','Inputs','输入'],['split','Split','划分'],['seeds','Seeds','种子数'],['score','Strict success','严格成功率']];
+    panel.innerHTML='<h3>'+t('Policy comparisons','策略对比')+'</h3><div class="table-wrap"><table class="results"><thead><tr>'+fields.map(([,en,cn])=>'<th scope="col">'+t(en,cn)+'</th>').join('')+'</tr></thead><tbody>'+
+     meta.comparisons.map(row=>{
+      const score=row.passed+' / '+row.trials+' ('+(100*row.passed/row.trials).toFixed(1)+'%)';
+      const data={...row,score};
+      return '<tr>'+fields.map(([key])=>{
+        const value=escape(localText(data[key]));
+        return key==='method'?'<th scope="row"><a href="'+escape(publicURL(row.source))+'">'+value+'</a></th>':'<td>'+value+'</td>';
+      }).join('')+'</tr>';
+     }).join('')+'</tbody></table></div>';
+  }
+  const matched=$('#matched-media');
+  matched.hidden=!meta.matchedMedia.length;
+  if(!matched.hidden){
+    matched.innerHTML='<h3>'+t('Matched simulation and robot views','仿真与实机对照')+'</h3>'+
+      meta.matchedMedia.map(e=>'<p>'+escape(localText(e.title))+'</p><div class="paired">'+['simulation','robot'].map((key,i)=>
+       '<figure><video playsinline controls preload="metadata" src="'+escape(publicURL(e[key]))+'"></video><figcaption>'+[t('Simulation','仿真'),t('Physical robot','实机')][i]+'</figcaption></figure>').join('')+'</div>').join('');
+  }
+}
+
+// The still sequences are discrete camera observations, never interpolated footage.
+const frameIDs=["RJ-atlas15-start","RJ-atlas15-ready","RJ-atlas15-pick","RJ-atlas15-scan002","USB-Cfine-h_0","USB-Cfine-h_rest","USB-Cfine-w_grip","USB-Cfine-w_align","USB-Aproof01-h_0","USB-Aproof01-h_rest","USB-Aproof01-w_grip","USB-Aproof01-w_align","M3-turn02-h_rest","M3-turn02-h_terminal","M3-turn02-w_reindex_1","M3-turn02-w_seat","ICSP-IB03-h_before","ICSP-IB03-h_take","ICSP-IB03-w_enter","ICSP-IB03-w_read","FFC-view2-h_survey","FFC-view2-h_terminal","FFC-detail-l_insert","FFC-detail-r_close","M2-front-h_look","M2-front-h_turn","M2-front-l_aim","M2-front-r_5330","DIN-DINv2-h_view","DIN-DINv2-h_check","DIN-DINv2-l_hang","DIN-DINv2-r_5380","PT-pt04-h_1800","PT-pt04-h_check","PT-pt04-l_lead","PT-pt04-r_press2","SP-s01-h_rest","SP-s01-h_transfer","SP-s01-l_seat","SP-s01-r_contract","OR-s25-h_reset","OR-s25-h_audit","OR-s25-l_capture","OR-s25-r_press","OP-v05-h_reset","OP-v05-h_audit","OP-v05-l_edge","OP-v05-r_turn2","WP-r1-h_rest","WP-r1-h_above","WP-r1-l_loaded","WP-r1-r_hold2","MS-v2a0-h_above","MS-v2a0-h_parked","MS-v2a1-l_loaded","MS-v2a2-r_open","DP-p1-h_rest","DP-p1-h_sample2","DP-p1-l_loaded","DP-p1-r_sample1"];
+const phases=[
+  ['At the tray','料架旁'],['Lifting the slide','提起玻片'],['Above the stage','移到载台上方'],
+  ['On the stage','放置到位'],['Retrieving the slide','取回玻片'],['Clear of the stage','离开载台']
+];
+const stagePic=k=>'assets/observations/stage-'+k+'.webp';
+function stills(button,slides,k,heading){
+  const side=(id,tip)=>'<button type="button" class="icon-btn" data-step="'+id+'" aria-label="'+tip+'">'+icon(id)+'</button>';
+  show('photo',button,'<div class="photo gallery"><div class="media-heading"><h3 id="dialog-title">'+escape(heading)+'</h3>'+closeButton()+'</div><img id="gallery-img" alt=""><div class="photo-controls">'+side('prev',t('Previous image','上一张'))+'<p aria-live="polite"></p>'+side('next',t('Next image','下一张'))+'</div></div>');
+  const img=$('#gallery-img'),caption=$('.photo-controls p');
+  function advance(delta){
+    k=(k+delta+slides.length)%slides.length;
+    img.src=slides[k].src;
+    img.alt=heading+' · '+slides[k].name;
+    caption.textContent=(k+1)+' / '+slides.length+'　'+slides[k].name;
+  }
+  $$('[data-step]').forEach(b=>b.addEventListener('click',()=>advance(b.dataset.step==='prev'?-1:1)));
+  $('.gallery').addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  advance(0);
+}
+function observations(n){
+  const frames=frameIDs.slice((n-1)*4,n*4).map((name,i)=>({name,src:'assets/observations/'+fmt(n)+'-'+fmt(i+1)+'.webp'}));
+  const title=t('Archived task views','工位过程记录')+' · AC-One';
+  const area=document.createElement('section');area.className='contact-sheet';
+  area.innerHTML='<h4>'+title+'</h4><div>'+frames.map((f,i)=>'<button aria-label="'+t('View frame ','查看画面 ')+(i+1)+' · '+f.name+'"><img loading="lazy" width="360" height="270" src="'+f.src+'" alt=""></button>').join('')+'</div><p>'+
+   t('Selected onboard images from this workcell. Views may come from separate runs and differ from the reset above.','选自本工位的机载相机，可能来自不同回合，和上方的重置画面分开记录。')+'</p>';
+  [...area.querySelectorAll('button')].forEach((b,k)=>b.addEventListener('click',()=>stills(b,frames,k,subtitle(n)+' · AC-One')));
+  $('#viewer').append(area);
+}
+const fit=$('#fit');
+fit.addEventListener('toggle',()=>{
+  if(!fit.open||fit.dataset.ready)return;
+  const loader=document.createElement('script');loader.src='./drawing.js';
+  fit.dataset.ready='true';
+  loader.onerror=()=>{delete fit.dataset.ready};
+  document.head.append(loader);
+});
+$('a[href="#cite"]').addEventListener('click',()=>{$('#cite').open=true});
+function citeLink(){if(location.hash==='#cite')$('#cite').open=true}
+window.addEventListener('hashchange',citeLink);citeLink();
+
+// The gallery crops the original program overlays only in the compact previews.
+// The viewer always opens the unmodified recording with its controller notes.
+const previews=$('#examples-grid');
+let group=location.hash==='#robots'?'robots':'tasks',paused=motion.matches,shown=false,phase=2,slideTimer;
+function playPreviews(){
+  clearInterval(slideTimer);
+  const active=shown&&!document.hidden&&!modal.open&&!paused;
+  for(const v of $$('#examples-grid video')){
+    if(!active)v.pause();else v.play().catch(()=>{});
+  }
+  if(active&&group==='tasks'){
+    slideTimer=setInterval(()=>{
+      phase=(phase+1)%phases.length;
+      const node=$('#staged');
+      if(node)node.src=stagePic(phase);
+    },1500);
+  }
+  const hint=paused?t('Play previews','播放预览'):t('Pause previews','暂停预览');
+  $('#motion').setAttribute('aria-label',hint);$('#motion').title=hint;
+  $('#motion use').setAttribute('href',paused?'#play':'#stop');
+}
+function showPreviews(){
+  const many=group==='robots';
+  const ids=many?[1,2,3,4]:[0,4,5];
+  const captions=many?movies.slice(1).map(n=>[n,t('RJ45 insertion','网线插接')]):[
+    [t('USB-C insertion','USB-C 插接'),t('AC-One · Left arm','AC-One · 左臂')],
+    [t('Ethernet connection','网线插接'),'Panda · RJ45'],
+    [t('Calibration slide','标定玻片取放'),t('AC-One · Keyframes','AC-One · 关键帧')]
+  ];
+  $('.examples').setAttribute('aria-label',t('Simulation examples','仿真演示'));
+  $('.switcher').setAttribute('aria-label',t('Simulation gallery','仿真示例分组'));
+  $$('.switcher button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===group)));
+  const same=previews.dataset.set===group;
+  if(!same){
+    previews.dataset.set=group;
+    previews.scrollLeft=0;
+    previews.innerHTML=ids.map((id,k)=>{
+      const path='assets/films/demo'+id;
+      const panel=id===5?'<img id="staged" src="'+stagePic(phase)+'" width="720" height="540" alt="">':
+       '<video poster="'+path+'.webp" src="'+path+'.mp4" preload="metadata" muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>';
+      return '<button type="button" aria-haspopup="dialog" class="preview preview-'+id+'"><span class="image-window">'+panel+'<span class="open-preview">'+icon(id===5?'expand':'play')+'</span></span><span class="example-name"><i lang="en">('+String.fromCharCode(97+k)+')</i><strong></strong></span><span class="example-note"></span></button>';
+    }).join('');
+    $$('.preview').forEach((b,k)=>{
+      const v=b.querySelector('video');
+      if(v){
+        v.muted=true;
+        v.addEventListener('loadedmetadata',()=>{
+          if(v.seekable.length&&v.currentTime<.1)v.currentTime=Math.min(v.duration*.40,many?2.9:(ids[k]===0?2.4:3.2));
+        },{once:true});
+      }
+      b.addEventListener('click',()=>{
+        if(ids[k]===5)stills(b,phases.map((row,i)=>({name:t(...row),src:stagePic(i)})),phase,t('Calibration slide · AC-One head camera','标定玻片 · AC-One 头部相机'));
+        else film(ids[k],b);
+      });
+    });
+  }
+  $$('.preview').forEach((b,k)=>{
+    b.querySelector('strong').textContent=captions[k][0];
+    b.querySelector('.example-note').textContent=captions[k][1];
+    b.setAttribute('aria-label',captions[k].join(' · ')+' · '+(ids[k]===5?t('View six keyframes','查看六张关键帧'):t('Watch the full video','播放完整录像')));
+  });
+  playPreviews();
+}
+$('#motion').addEventListener('click',()=>{paused=!paused;playPreviews()});
+motion.addEventListener('change',()=>{paused=motion.matches;playPreviews()});
+$$('.switcher button').forEach(b=>b.addEventListener('click',()=>{
+  if(group===b.dataset.set)return;
+  group=b.dataset.set;showPreviews();
+  try{history.replaceState(null,'',group==='robots'?'#robots':'#overview')}catch(_){}
+}));
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;playPreviews()},{threshold:.02}).observe(previews);
+}else shown=true;
+document.addEventListener('visibilitychange',playPreviews);
+modal.addEventListener('close',playPreviews);
+window.addEventListener('hashchange',()=>{
+  if(location.hash!=='#robots')return;
+  group='robots';showPreviews();$('#overview').scrollIntoView({block:'start'});
+});
+
 function plateRow(){
-  $('#strip').innerHTML=plates.map(([n,task,image,en,cn])=>'<a class="plate" href="#workcells/'+n+'/'+task+'/ac/head" aria-label="'+t(en,cn)+' · '+subtitle(n)+'"><img src="assets/field/'+image+'.webp" alt="" width="360" height="270"><h3>'+t(en,cn)+'</h3><span class="plus" aria-hidden="true"></span></a>').join('');
+  $('#strip').innerHTML=plates.map(([n,task,image,en,cn])=>'<a class="plate" href="#workcells/'+n+'/'+task+'/ac/head" title="'+t(en,cn)+' · '+subtitle(n)+'"><b>'+en[0]+'</b>'+t(en.slice(1),'<span>'+cn+'</span>')+'</a>').join('<span class="mid" aria-hidden="true">·</span>');
   $$('.plate').forEach((a,k)=>a.addEventListener('click',e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey)return;
     e.preventDefault();resetSearch();const [n,j]=plates[k];
@@ -197,6 +368,8 @@ function caseSheet(element,task,arm){
 function viewer(){
   const {cell:n,robot:a,task:j,camera:v}=state;
   const container=$('#viewer');
+  fit.hidden=n!==10||!filterMatches().length;
+  if(fit.hidden)fit.open=false;
   if(!filterMatches().length){container.innerHTML='';container.hidden=true;return}
   container.hidden=false;
   const descriptions=baseTask(n),eyes=cameras[n][a].views;
@@ -225,6 +398,7 @@ function viewer(){
   }));
   $('#blowup').addEventListener('click',e=>photo(e.currentTarget,src,title,t('Reset seed ','重置种子 ')+seed+'　/　'+dims));
   $('.reel')?.addEventListener('click',e=>film(n===2?0:({ac:1,piper:2,l5:3,panda:4})[a],e.currentTarget));
+  if(a==='ac')observations(n);
 }
 function select(n,j=0,a='ac',v='head',scroll=false,push=false){
   if(!cameras[n])return;
@@ -270,11 +444,11 @@ function protocol(){
    ['What can a policy observe?','策略可以观察什么？','Use RGB for language and onboard images, RGB with proprioception for joint and gripper feedback, or proprioception alone for a nonvisual baseline. The state profile exposes simulator ground truth and must be reported separately. AC-One keeps its original head camera. Some other robots use a simulated base mount.','RGB 模式提供语言与机载画面。RGB 加本体状态模式还提供关节和夹爪反馈。也可以只接收本体状态。开放仿真真值的 state 模式需单独报告。AC-One 沿用原装头相机，部分其他本体使用仿真加装的机座相机。'],
    ['Which trials are comparable?','哪些回合可以放在一起比较？','Match the task, robot, start type, observation profile, action representation, control rate and episode budget. Also keep image width, sampling, refresh interval, language and action chunk length constant. Two M3 subtasks begin with a tool in hand. The paired stress cases reuse test seeds while changing one condition.','固定任务、本体、起点、观测、动作表示、控制频率和时限。还应保持图像宽度、采样数、刷新间隔、语言及动作块长度一致。M3 的两项子任务从持有工具开始。配对扰动沿用测试集种子，每次改变一项条件。'],
    ['How is a result verified?','如何复核结果？','Replay the recorded commands in a fresh simulation. The grader recomputes observation digests, rewards, events, physical state and task checks. Missing, altered and diagnostic episodes stay separate. A comparable rate requires the complete verified group. The released cases are visible to researchers.','在新建仿真环境中重放归档指令，重新计算观测摘要、奖励、事件、物理状态和任务判据。缺失、改动与诊断回合需单列。只有整组记录通过复核后，才报告可比较的比例。研究者可以查看全部用例。'],
-   ['What do the 36 examples show?','36 条示例说明了什么？','The fixed-command examples exercise each task–robot pair. Of these selected records, 32 satisfy their strict checks. Four RJ45 records retain the cable but miss continuous grip. The examples were selected individually and cannot be pooled to estimate a policy’s success rate. The left-arm trace above is an additional example.','每个任务与本体组合各有一条固定指令示例。其中 32 条满足严格判据，4 条网线示例都能保持接头，但夹持不连续。由于样本经过逐条筛选，不能汇总为策略成功率。上方的左臂记录是额外示例。']
+   ['What do the 36 examples show?','36 条示例说明了什么？','The fixed-command examples exercise each task–robot pair. Of these selected records, 32 satisfy their strict checks. Four RJ45 records retain the cable but miss continuous grip. The examples were selected individually and cannot be pooled to estimate a policy’s success rate. The left-arm trace in the analysis is a separate diagnostic.','每个任务与本体组合各有一条固定指令示例。其中 32 条满足严格判据，4 条网线示例都能保持接头，但夹持不连续。由于样本经过逐条筛选，不能汇总为策略成功率。实验分析里的左臂记录是单独的诊断示例。']
   ];
   $('#notes').innerHTML=faq.map(r=>'<details><summary>'+t(r[0],r[1])+'<i class="plus"></i></summary><p>'+t(r[2],r[3])+'</p></details>').join('');
   const rows=[
-   ['file','Research brief','技术简报','PDF · EN / 中文 · 4 pp','data/MILLI-report.pdf'],
+   ['file','Research brief','技术简报','PDF · EN / 中文 · 4 pp','data/MILLI-report.pdf?v=academic-1'],
    ['crop','All 688 cases','688 条用例清单','CSV · 166 KB','data/cases.csv'],
    ['crop','36 example records','36 条示例索引','CSV · 5 KB','data/examples.csv'],
    ['github','Website source','网站源码','GitHub',repo],
@@ -284,6 +458,7 @@ function protocol(){
 }
 async function copy(btn){
   const el=document.getElementById(btn.dataset.copy);
+  const reset=el.id==='interval-address'?['Copy link','复制链接']:['Copy','复制'];
   let success=false;
   try{await navigator.clipboard.writeText(el.textContent);success=true}catch(_){
     const range=document.createRange();range.selectNodeContents(el);
@@ -292,12 +467,12 @@ async function copy(btn){
   }
   btn.querySelector('span').textContent=success?t('Copied','已复制'):t('Select & copy','请手动复制');
   btn.querySelector('use').setAttribute('href',success?'#check':'#copy');
-  clearTimeout(btn._delay);btn._delay=setTimeout(()=>{btn.querySelector('span').textContent=t('Copy','复制');btn.querySelector('use').setAttribute('href','#copy')},1900);
+  clearTimeout(btn._delay);btn._delay=setTimeout(()=>{btn.querySelector('span').textContent=t(...reset);btn.querySelector('use').setAttribute('href','#copy')},1900);
 }
 $$('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>copy(btn)));
 function translate(){
   document.documentElement.lang=t('en','zh-CN');
-  document.title=t('MILLI — Precision Robotic Assembly','MILLI 毫厘 — 机器人精细装配与检验');
+  document.title=t('MILLI · A Benchmark for Fine-Grained Robotic Manipulation','MILLI · 机器人精细操作评测基准');
   $('#language').textContent=t('中文','EN');$('#language').lang=t('zh-CN','en');
   $('#language').setAttribute('aria-label',t('用中文阅读','Read in English'));
   $('#phone-stations').setAttribute('aria-label',t('Workcell','工位'));
@@ -311,7 +486,7 @@ function translate(){
   $('#strip').setAttribute('aria-label',t('Five assembly skills','五种装配能力'));
   for(const [e,en,cn]of langNodes)if(e.isConnected)e.textContent=t(en,cn);
   const open=$$('#notes details').map(d=>d.open);
-  plateRow();list();viewer();sequence();protocol();
+  plateRow();optionalResearch();showPreviews();list();viewer();sequence();protocol();
   $$('#notes details').forEach((d,i)=>d.open=!!open[i]);
   window.dispatchEvent(new Event('language'));
 }

@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 40" fill="#f34a18">
-<path d="M0 4h8v24h7v8H0zM36 4h8v32H29v-8h7zM12 4h20v7h-6v13h-8V11h-6z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<title>MILLI</title>
+<path d="M5.5 35V22a9.15 9.15 0 0 1 18.3 0v13-13a9.15 9.15 0 0 1 18.3 0v4.5" stroke="#3451a1" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42.1" cy="36" r="3.7" fill="#12968d"/>
 </svg>
