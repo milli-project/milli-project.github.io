@@ -651,7 +651,9 @@ function protocol(){
   $('#notes').innerHTML=faq.map(r=>'<details><summary>'+t(r[0],r[1])+'<i class="plus"></i></summary><p>'+t(r[2],r[3])+'</p></details>').join('');
   const rows=[
    ['github','MILLI source and setup guide','仿真源码与运行指南','GitHub',meta.simulator+(zh()?'/blob/main/README.zh-CN.md':'')],
-   ['file','Package checksums','发行包校验值','SHA-256 · v1.1.0',meta.simulator+'/releases/download/v1.1.0/MILLI-v1.1.0-SHA256SUMS.txt'],
+   ['file','Package checksums','发行包校验值','SHA-256 · v1.2.0',meta.simulator+'/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt'],
+   ['github','Linux and macOS installation','Linux 和 macOS 安装指南','GitHub',meta.simulator+'/blob/main/docs/platforms'+(zh()?'.zh-CN':'')+'.md'],
+   ['github','Windows installation','Windows 安装指南','GitHub',meta.simulator+'/blob/main/docs/windows'+(zh()?'.zh-CN':'')+'.md'],
    ['file','Capability and metric guide','能力与指标手册','PDF · EN / 中文','data/MILLI-report.pdf?v=public-1'],
    ['dots','Task–capability matrix','任务与能力矩阵','CSV · 33 × 5','data/dimensions.csv'],
    ['crop','Task metrics and criteria','任务指标与判据',t('CSV · 127 entries','CSV · 127 条'),'data/metrics.csv'],

@@ -18,15 +18,15 @@
 <title>MILLI · A Benchmark for Fine-Grained Robotic Manipulation</title>
 <link rel="icon" href="./mark.svg?v=b3-1" type="image/svg+xml">
 <link rel="preload" href="./vendor/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=native-11">
+<link rel="stylesheet" href="./site.css?v=native-12">
 <script defer src="./data/records.js"></script>
 <script defer src="./assets/model/anchors.js"></script>
 <script defer src="./catalog.js?v=metrics-1"></script>
 <script defer src="./data/roster.js"></script>
 <script defer src="./data/release.js?v=public-1"></script>
 <script defer src="./data/measures.js"></script>
-<script defer src="./research.js?v=native-11"></script>
-<script defer src="./site.js?v=native-11"></script>
+<script defer src="./research.js?v=native-12"></script>
+<script defer src="./site.js?v=native-12"></script>
 
 </head>
 <body id="top">
@@ -177,22 +177,29 @@
  <section class="wrap block materials" id="resources" aria-labelledby="resources-h">
   <div class="section-start">
     <h2 id="resources-h" data-zh="研究资料">Resources</h2>
-    <p data-zh="选择对应系统的压缩包，解压后在项目目录打开终端。首次安装会下载依赖。下列命令用 CPU 运行双销检具提起示例。">Choose a package and open a terminal in the extracted folder. The first install downloads dependencies. These commands run the bridge lift on CPU.</p>
+    <p><span data-zh="先安装">Install</span> <a class="uv-guide" href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noreferrer">uv</a><span data-zh="，解压后运行下方命令提起双销检具。Linux 和 macOS 共用源码包，首次安装需联网。">, then run the bridge lift in the extracted folder. Linux and macOS share a source ZIP. The first install needs internet access.</span></p>
   </div>
-  <div class="install-pair">
+  <div class="install-platforms">
     <section aria-labelledby="win-title">
-      <h3 id="win-title">Windows x64</h3>
-      <p data-zh="准备 uv，用 PowerShell 运行。包含预编译动态库，无需 WSL。">Use uv and PowerShell. Includes prebuilt DLLs. No WSL required.</p>
-      <a class="installer" id="win-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-windows-x64.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 Windows 版">Download for Windows</span><span>ZIP</span></a>
+      <h3 id="win-title">Windows <small>x64</small></h3>
+      <p data-zh="在 PowerShell 中运行。包内含预编译动态库，无需 WSL。">Open PowerShell. The archive includes prebuilt DLLs and runs without WSL.</p>
+      <a class="installer" id="win-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 Windows 版">Download for Windows</span><span>ZIP</span></a>
       <div class="command install"><code id="install-windows">.\install.cmd
-.\milli.cmd demo runs\first</code><button type="button" class="copy-btn" data-copy="install-windows"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
+.\milli.cmd demo runs\first</code><button type="button" class="copy-btn" data-copy="install-windows" aria-describedby="win-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
     </section>
     <section aria-labelledby="linux-title">
-      <h3 id="linux-title">Linux x86-64</h3>
-      <p data-zh="准备 uv、GCC 和 G++，用 Bash 运行。源码包包含机器人模型和工位资产。">Use uv, GCC, G++ and Bash. Includes source, robot models and workcell assets.</p>
-      <a class="installer" id="source-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-source.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载源码与资产">Download source and assets</span><span>ZIP</span></a>
+      <h3 id="linux-title">Linux <small>x86-64 · ARM64</small></h3>
+      <p data-zh="准备 GCC 和 G++。Ubuntu 24.04 ARM64 可自动在项目内配置 Blender。">Use GCC and G++. On Ubuntu 24.04 ARM64, the installer prepares Blender locally.</p>
+      <a class="installer" id="source-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 Linux 版">Download for Linux</span><span>ZIP</span></a>
       <div class="command install"><code id="install-command">bash install.sh
-bash milli demo runs/first</code><button type="button" class="copy-btn" data-copy="install-command"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
+bash milli demo runs/first</code><button type="button" class="copy-btn" data-copy="install-command" aria-describedby="linux-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
+    </section>
+    <section aria-labelledby="mac-title">
+      <h3 id="mac-title">macOS <small>Apple Silicon · Intel</small></h3>
+      <p data-zh="准备 Apple 命令行工具。Apple 芯片请使用原生 arm64 终端。">Install Apple Command Line Tools. On Apple Silicon, use a native arm64 terminal.</p>
+      <a class="installer" id="mac-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 macOS 版">Download for macOS</span><span>ZIP</span></a>
+      <div class="command install"><code id="install-mac">bash install.sh
+bash milli demo runs/first</code><button type="button" class="copy-btn" data-copy="install-mac" aria-describedby="mac-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
     </section>
   </div>
   <div id="downloads"></div>
