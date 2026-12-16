@@ -24,7 +24,7 @@ Edit [docs/research.js](docs/research.js) to populate these sections. Empty arra
 
 ## Public registry v1.0
 
-Keep `docs/data/cases.csv` and `docs/data/roster.js` as the base snapshot. The extension rows and shared camera routes are in `docs/data/release.js`. Regenerate them from the registry and shared-view index when those change. Join by the versioned task ID and robot, and preserve both kinds of paired references. Excluded cases must remain visible and unscored. Render the repository-root `share.html` at 1200 × 630 CSS pixels and scale factor one for `docs/assets/share.png`.
+Keep `docs/data/cases.csv` and `docs/data/roster.js` as the base snapshot. The extension rows and shared camera routes are in `docs/data/release.js`. Regenerate them from the registry, shared-view index and `ac-views.csv` when those change. Check camera names independently from `control_hand` and `available_hands`. A camera-only change must preserve the selected action chain and seed, even after a reload. The base, shared and alternate-control frames each use a different file path. Join by the versioned task ID and robot, and preserve both kinds of paired references. Excluded cases must remain visible and unscored. Render the repository-root `share.html` at 1200 × 630 CSS pixels and scale factor one for `docs/assets/share.png`.
 
 ## Publication checks
 

@@ -71,5 +71,36 @@
   "description": "AC-One, RJ45, fixed pose commands, separate fixture example",
   "threshold_N_exclusive": 0.01,
   "depth_mm_start_inclusive": 0,
-  "depth_mm_end_exclusive": 11.65
+  "depth_mm_end_exclusive": 11.65,
+  "control_hand": "right",
+  "replay_frame": 828,
+  "time_s": 4.14,
+  "witness_sha256": "c2b0b1af7d954a686f550432cde7bfe22bd56f419c26730d389ee1888401d09d",
+  "q_sha256": "2eef7b2a5e8465b43356cee9034377e0600a1daa560718437931e9692eee3deb",
+  "mounted_views": [
+    {
+      "sensor": "head",
+      "parent": "base_link",
+      "source_png_sha256": "0acde2d8578c5d855c2d70c2a7ef269f96e5538cd5d58a675547228508c948d0",
+      "webp_sha256": "d843fe39af61af69eeaaf9cf39662a911570fcfb7944de38e40a0181a1cb1e99",
+      "file": "assets/observations/rj45-feed-head.webp",
+      "script_sha256": "fc65c2bf5d0235c431844c50b9a0a222192e69022d80c037e8d8e0216438e1a3"
+    },
+    {
+      "sensor": "left_wrist",
+      "parent": "left_link6",
+      "source_png_sha256": "8d69becf8319d3724133480e840b11ca1c1bd788200654fe0bdebc71454f0bf2",
+      "webp_sha256": "20af71db2edeabe81eb55fbde0cf9d205cb8b167e2e4b9faf1b34032baba21f5",
+      "file": "assets/observations/rj45-feed-left_wrist.webp",
+      "script_sha256": "fc65c2bf5d0235c431844c50b9a0a222192e69022d80c037e8d8e0216438e1a3"
+    },
+    {
+      "sensor": "right_wrist",
+      "parent": "right_link16",
+      "source_png_sha256": "6d2665c3cf6cf704a2f74a5e6e955d9eeb1066da74f1c739202f197287bf07aa",
+      "webp_sha256": "88071524b3b3e37ad63467898b73c65e80bd7bf284dafe1f66c0da0164c31208",
+      "file": "assets/observations/rj45-feed.webp",
+      "script_sha256": "b64466fa4bdd7b11aaab0d7b0348c87cbc0185063c3c0cf745347100afb24ea7"
+    }
+  ]
 }

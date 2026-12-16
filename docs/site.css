@@ -911,6 +911,7 @@ dialog[data-mode="measures"]::backdrop{background:rgb(15 35 71 / .36);backdrop-f
 .case-example{margin-top:24px;padding-block:21px 6px;border-top:1px solid var(--line)}
 .case-example h4{font-size:1.02rem;font-weight:575}
 .example-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.example-views.triple{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
 .example-views button{text-align:left;cursor:zoom-in}
 .example-views img{display:block;width:100%;height:auto;border-radius:8px}
 .example-views button:hover img{opacity:.9}
@@ -975,3 +976,31 @@ dialog[data-mode="measures"]::backdrop{background:rgb(15 35 71 / .36);backdrop-f
  #everyday-preview:hover .ico{transform:translateX(3px)}
 }
 @media(max-width:520px){#everyday-preview{font-size:.875rem;min-height:39px;margin-top:10px}}
+
+/* The arm controls the joints. The eye tabs only change the displayed sensor. */
+.drive-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;row-gap:6px;padding:2px 0 12px;color:var(--quiet);font-size:.91rem}
+.drive-label{font-weight:535}
+.drive-row strong{font-weight:620;color:var(--ink)}
+.drive-id{margin-left:auto;font:500 .78rem/1.45 var(--mono);overflow-wrap:anywhere}
+.drive-switch{display:inline-flex;gap:3px;background:var(--soft);border-radius:9px;padding:3px}
+.drive-switch button{padding:5px 14px;min-height:34px;font-size:.89rem;line-height:1.35;border-radius:6px;font-weight:560}
+.drive-switch button:hover{color:var(--link);background:var(--paper)}
+.drive-switch button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#case-rig:not([hidden]){display:flex;flex-wrap:wrap;gap:3px 24px;color:var(--ink);font-size:.88rem;line-height:1.6;margin-block:12px}
+#case-rig+#pair-info{margin-top:0}
+@media(max-width:520px){
+ .drive-row{font-size:.88rem;gap:8px;row-gap:5px}
+ .drive-id{font-size:.73rem}
+ .drive-switch button{font-size:.85rem;padding-inline:10px;min-height:38px}
+ .controls{flex-wrap:wrap;row-gap:0}
+ .eye-tabs{gap:14px}
+ .eye-tabs button{white-space:nowrap}
+ .eye-tabs button[aria-pressed=true]:after{bottom:5px}
+}
+@media(max-width:425px){
+ .drive-row:has(.drive-switch) .drive-id{margin-left:0;flex-basis:100%}
+ :lang(en) .controls:has(.reel) .eye-tabs{order:3;flex-basis:100%;justify-content:space-between}
+}
+@media(max-width:359px){
+ .controls:has(.reel) .eye-tabs{order:3;flex-basis:100%;justify-content:space-between}
+}

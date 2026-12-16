@@ -2,7 +2,7 @@
 
 **A Benchmark for Fine-Grained Robotic Manipulation**
 
-[**Run the benchmark**](https://github.com/milli-project/MILLI) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip) · [Linux and macOS](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) · [Project website](https://milli-project.github.io/) · [中文主页](https://milli-project.github.io/?lang=zh) · [Capability and metric guide](docs/data/MILLI-report.pdf) · [Data dictionary](DATA.md)
+[**Run the benchmark**](https://github.com/milli-project/MILLI) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [Linux and macOS](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Project website](https://milli-project.github.io/) · [中文主页](https://milli-project.github.io/?lang=zh) · [Capability and metric guide](docs/data/MILLI-report.pdf) · [Data dictionary](DATA.md)
 
 [![Five MILLI capabilities shown through the robot’s onboard cameras](docs/assets/share.png)](https://milli-project.github.io/)
 
@@ -24,6 +24,7 @@ Tasks can involve multiple capabilities. Mounting includes two preparation steps
 
 ## Explore the benchmark
 
+- Check a fixed AC-One case with [left-arm control](https://milli-project.github.io/?lang=en#workcells/1/0/ac/left_wrist) or [right-arm control](https://milli-project.github.io/?lang=en#workcells/1/0/ac/left_wrist/right). All three cameras stay available.
 - Open [the RJ45 task](https://milli-project.github.io/#workcells/1/0/ac/head) to inspect how contact, latch engagement and retention relate to the same task. Switch between AC-One, PiPER, L5 and Panda to see the available onboard cameras.
 - Browse the [workcells](https://milli-project.github.io/#workcells) by capability, task or physical measure. AC-One covers all 15 workcells. PiPER, L5 and Panda also support [RJ45](https://milli-project.github.io/#workcells/1/0/piper/head), [USB-C](https://milli-project.github.io/#workcells/2/0/panda/hand_camera), [USB-A](https://milli-project.github.io/#workcells/3/0/l5/head) and [ICSP](https://milli-project.github.io/#workcells/5/0/piper/robotwin_wrist). Compare the same shared layout by changing the robot selector.
 - View [simulation footage](https://milli-project.github.io/#environments) and [four robot demonstrations](https://milli-project.github.io/#robots). These recordings illustrate the environments.
@@ -35,8 +36,9 @@ Tasks can involve multiple capabilities. Mounting includes two preparation steps
 | --- | --- |
 | [dimensions.csv](docs/data/dimensions.csv) | 33 tasks × five capability labels |
 | [metrics.csv](docs/data/metrics.csv) | 127 task–measure entries with units, limits where specified and report fields |
-| [registry.csv](docs/data/registry.csv) | All 948 configurations with eligibility, pairing and onboard sensors |
-| [shared-views.csv](docs/data/shared-views.csv) | 24 mounted-camera images tied to 12 shared-layout cases across four robots |
+| [registry.csv](docs/data/registry.csv) | All 948 configurations with eligibility, pairing onboard sensors and available arms |
+| [ac-views.csv](docs/data/ac-views.csv) | 33 AC-One images including both control arms on the same three base connector layouts |
+| [shared-views.csv](docs/data/shared-views.csv) | 27 mounted-camera images tied to 12 shared-layout cases across four robots |
 | [examples.csv](docs/data/examples.csv) | Strict AC-One example coverage and negative example type for each task |
 | [m3-instructions.csv](docs/data/m3-instructions.csv) | Revised English and Chinese operation order for 20 M3 drive cases |
 | [cases.csv](docs/data/cases.csv) | 688 base cases, 388 initial-state groups and 116 paired stress cases |

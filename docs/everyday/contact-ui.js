@@ -36,7 +36,7 @@ const loadScope=(()=>{
      <div><a href="contact/tianji-forces.npz" download>${tr('原始记录','Raw loads')} ${icon('save')}</a>
      <a href="contact/template.csv" download>${tr('标定模板','CSV template')} ${icon('save')}</a>
      <a href="contact/profile.json" download>${tr('参数','Profile')} ${icon('save')}</a>
-     <a href="https://github.com/milli-project/MILLI/blob/v1.3.0-rc.2/docs/airpods-pro${english?'':'.zh-CN'}.md" target="_blank" rel="noopener">${tr('标定说明','Calibration guide')} ${icon('open')}</a></div>
+     <a href="https://github.com/milli-project/MILLI/blob/v1.3.0/docs/airpods-pro${english?'':'.zh-CN'}.md" target="_blank" rel="noopener">${tr('标定说明','Calibration guide')} ${icon('open')}</a></div>
     </div>
   </section>`
  }

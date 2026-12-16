@@ -14,7 +14,7 @@ const repo='https://github.com/milli-project/milli-project.github.io';
 const robots={ac:'AC-One',l5:'L5',panda:'Panda',piper:'PiPER'};
 const starts={feed:['From feeder','从料架取件'],handoff:['In-hand start','已夹持起步']};
 const camerasText={head:['Head','头部'],left_wrist:['Left wrist','左腕'],right_wrist:['Right wrist','右腕'],hand_camera:['Wrist','腕部'],wrist_cam:['Wrist','腕部'],robotwin_wrist:['Wrist','腕部']};
-const state={cell:1,robot:'ac',task:0,camera:'head',base:false,search:'',axis:''};
+const state={cell:1,robot:'ac',task:0,camera:'head',drive:'auto',base:false,search:'',axis:''};
 
 const fmt=n=>('0'+n).slice(-2);
 let lang='en';
@@ -23,7 +23,23 @@ try{lang=localStorage.getItem('milli.lang')==='zh'?'zh':'en'}catch(_){}
 if(['zh','en'].includes(loc.searchParams.get('lang')))lang=loc.searchParams.get('lang');
 const zh=()=>lang==='zh', t=(en,cn)=>zh()?cn:en;
 const langNodes=$$('[data-zh]').map(el=>[el,el.textContent,el.dataset.zh]);
-const images=(n,robot,eye,shared)=>'assets/cameras/'+fmt(n)+'-'+robot+'-'+eye+(shared?'-shared':'')+'.webp';
+const images=(n,robot,eye,shared,drive)=>'assets/cameras/'+fmt(n)+'-'+robot+'-'+eye+
+  (shared?'-shared':drive==='auto'?'':'-'+drive)+'.webp'+(robot==='ac'&&n<=5?'?v=mounted-1':'');
+const armName=side=>({left:t('Left','左臂'),right:t('Right','右臂'),both:t('Both arms','双臂'),single:t('Single arm','单臂')})[side];
+function armControl(optics,robot){
+  if(robot!=='ac')return '';
+  const key=optics.caseKey||optics.key;
+  const [primary]=release.hands[key]||['both'];
+  const label=t('Control arm','操作臂');
+  let choice='<strong>'+armName(primary)+'</strong>';
+  if(optics.alternate){
+    const group=[['auto',armName(primary)+t(' · Auto',' · 自动')],[optics.alternate,armName(optics.alternate)]];
+    choice='<div class="drive-switch" role="group" aria-label="'+label+'">'+group.map(([id,text])=>
+      '<button type="button" data-drive="'+id+'" aria-pressed="'+(state.drive===id)+'">'+text+'</button>').join('')+'</div>';
+  }
+  return '<div class="drive-row"><span class="drive-label">'+label+'</span>'+choice+
+    (key?'<span class="drive-id">'+escape(key)+'</span>':'')+'</div>';
+}
 const viewFor=(n,a,base)=>(!base&&release.shared[n]?.[a])||cameras[n]?.[a];
 const subtitle=(n)=>cat[n][zh()?1:0];
 const modal=$('#overlay'), body=$('#modal-body');
@@ -381,7 +397,7 @@ function applyAxis(key,jump){
   state.axis=key;resetSearch();$('#axis-filter').value=key;
   const valid=allTasksAt(state.cell);
   const row=valid.find(x=>x.j===state.task)||valid[0]||members(key)[0];
-  Object.assign(state,{cell:row.n,task:row.j,robot:'ac',camera:'head',base:false});
+  Object.assign(state,{cell:row.n,task:row.j,robot:'ac',camera:'head',drive:'auto',base:false});
   list();viewer();
   if(jump)requestAnimationFrame(()=>$('#workcells').scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'}));
 }
@@ -463,7 +479,7 @@ function caseSheet(element,task,arm){
    '<div class="media-heading"><div><p class="kicker"><span class="cross"></span>'+t('Case list','用例清单')+'　/　'+rows.length+'</p><h3 id="dialog-title">'+escape(heading)+'</h3></div>'+closeButton()+'</div>'+
    '<p class="mono">'+info+'</p><nav class="split-choice" aria-label="'+t('Split','分组')+'">'+filters+'</nav>'+
    '<div class="case-header case-line">'+table+'</div><div id="case-list"></div>'+
-   '<p id="case-target" hidden></p><p id="pair-info" aria-live="polite"></p><div class="command"><code id="case-command" dir="ltr"></code><button class="copy-btn" data-copy="case-command">'+icon('copy')+'<span>'+t('Copy','复制')+'</span></button></div>'+
+   '<p id="case-target" hidden></p><div id="case-rig"></div><p id="pair-info" aria-live="polite"></p><div class="command"><code id="case-command" dir="ltr"></code><button class="copy-btn" data-copy="case-command">'+icon('copy')+'<span>'+t('Copy','复制')+'</span></button></div>'+
    '<p class="note">'+t('Run this in the website repository to view the case and its paired comparison, if available.','在网站仓库根目录执行这条命令，可查看用例及已有的配对对照。')+' <a style="text-decoration:underline" href="'+repo+'/blob/main/DATA.md" target="_blank" rel="noreferrer">'+t('Instructions','使用说明')+'</a></p></section>');
   const button=$('[data-copy="case-command"]'),area=$('#case-list');
   button.addEventListener('click',()=>copy(button));
@@ -479,6 +495,22 @@ function caseSheet(element,task,arm){
     const caseTarget=$('#case-target');
     caseTarget.hidden=!targetName;
     caseTarget.textContent=targetName?t('Assigned target  ','指定目标　')+targetName:'';
+    const rig=$('#case-rig');
+    rig.replaceChildren();
+    if(sensors){
+      const channels=document.createElement('span');
+      channels.textContent=t('Cameras','机载相机')+'　'+sensors.split(' + ').map(c=>t(...camerasText[c])).join(' · ');
+      rig.append(channels);
+      const routing=release.hands[extended?key:'base/'+key];
+      if(routing){
+        const [primary,options]=routing,action=document.createElement('span');
+        action.textContent=t('Default control','默认操作臂')+'　'+armName(primary)+
+          (options.length>1?t('　·　Available ','　·　可选 ')+options.map(armName).join(' / '):
+           primary==='both'?'':t(' only','（仅此臂）'));
+        rig.append(action);
+      }
+    }
+    rig.hidden=!sensors;
     const hint=$('#pair-info');hint.replaceChildren();
     if(others.length){
       const prompt=extended
@@ -498,9 +530,8 @@ function caseSheet(element,task,arm){
       }
     }else if(row[6]){
       hint.textContent=row[6]==='view'?t('Excluded from scoring. Visibility in the required view is insufficient.','不计分。目标在规定视野内的可见性不足。'):t('Excluded from scoring. No feasible inverse kinematics solution was found.','不计分。此摆位未找到可用的逆运动学解。');
-    }else{
-      hint.textContent=t('Onboard cameras','机载相机')+' · '+sensors;
     }
+    hint.hidden=!hint.childNodes.length;
     $('#case-command').innerHTML='python inspect_case.py <span>'+escape(key)+'</span>';
     clearTimeout(button._delay);
     button.querySelector('span').textContent=t('Copy','复制');
@@ -519,7 +550,8 @@ function caseSheet(element,task,arm){
     }
   }
   $$('[data-split]').forEach(b=>b.addEventListener('click',()=>filter(b.dataset.split)));
-  const active=viewFor(state.cell,arm,state.base)?.key;
+  const photo=viewFor(state.cell,arm,state.base);
+  const active=photo?.key||photo?.caseKey?.replace(/^base\//,'');
   const selected=active&&rows.find(r=>r[0]===active);
   filter(selected?selected[1]:(base?'dev':splits[0]),selected||undefined);
 }
@@ -542,19 +574,29 @@ function viewer(){
   const robotSelector=Object.keys(cameras[n]).length>1?sel('robot',t('Robot','机器人'),Object.keys(cameras[n]).map(k=>[k,robots[k]]),a):'<span class="solo">AC-One</span>';
   const taskSelector=available.length<2?'<strong>'+escape(taskName(available[0]))+'</strong>':sel('task',t('Task','任务'),available.map(r=>[r.j,taskName(r)]),j);
   const views=eyes.map(k=>'<button data-eye="'+k+'" aria-pressed="'+(k===v)+'">'+t(...camerasText[k])+'</button>').join('');
-  const title=subtitle(n)+' · '+robots[a]+' · '+t(...camerasText[v]);
-  const shared=!!optics.key,src=images(n,a,v,shared),seed=optics.seed;
+  const primary=release.hands[optics.caseKey||optics.key]?.[0]||'both';
+  const activeHand=state.drive==='auto'?primary:state.drive;
+  const title=subtitle(n)+' · '+robots[a]+' · '+t(...camerasText[v])+
+    (a==='ac'?' · '+t('Control arm ','操作臂 ')+armName(activeHand):'');
+  const shared=!!optics.key,src=images(n,a,v,shared,state.drive),seed=optics.seed;
   const from=shared?t('Shared layout','共享摆位'):t('Reset seed','重置种子');
   const toggle=a==='ac'&&release.shared[n]?'<button type="button" id="source-toggle">'+(shared?t('View base reset','查看基础摆位'):t('View shared layout','查看共享摆位'))+'</button>':'';
   const [width,height]=optics.dimensions[v],dims=width+' × '+height;
   const reel=n===1||(n===2&&a==='ac')?'<button class="reel" type="button">'+icon('cinema')+t('Demo','演示')+'</button>':'';
-  container.innerHTML='<div class="controls">'+robotSelector+'<div class="eye-tabs">'+views+'</div>'+reel+'</div>'+
+  container.innerHTML='<div class="controls">'+robotSelector+'<div role="group" aria-label="'+t('Camera','观察视角')+'" class="eye-tabs">'+views+'</div>'+reel+'</div>'+
+  armControl(optics,a)+
   '<button id="blowup" aria-label="'+t('Enlarge picture','放大图像')+'" class="sensor" style="aspect-ratio:'+width+'/'+height+'"><img draggable="false" alt="'+title+'" src="'+src+'" width="'+width+'" height="'+height+'"><span>'+icon('expand')+'</span></button>'+
   '<div class="image-meta"><span>'+from+'　/　'+seed+'</span>'+toggle+'<span>'+v+'　/　'+dims+'</span></div>'+
   '<div class="task-select"><span class="kicker">'+t('Task','任务')+' '+(available.findIndex(r=>r.j===j)+1)+' / '+available.length+'</span>'+taskSelector+'</div>'+
   pickTask(n,j)+taskIndicators(byId.get(row[0]))+'<p class="criterion"><b>'+t('Criteria','判据')+'</b> '+t(...check)+'</p>'+
   '<button type="button" class="text-link open-cases" aria-haspopup="dialog">'+icon('crop')+casesLabel+'</button>';
   $('.open-cases').addEventListener('click',e=>caseSheet(e.currentTarget,row,a));
+  $$('[data-drive]').forEach(btn=>btn.addEventListener('click',()=>{
+    const next=btn.dataset.drive;
+    if(next===state.drive)return;
+    select(n,j,a,v,false,false,state.base,next);
+    $('[data-drive="'+next+'"]').focus({preventScroll:true});
+  }));
   $('#source-toggle')?.addEventListener('click',()=>{
     const dest=viewFor(n,a,shared);
     select(n,j,a,dest.views.includes(v)?v:dest.views[0],false,false,shared);
@@ -562,11 +604,11 @@ function viewer(){
   });
   $('#robot')?.addEventListener('change',e=>{const next=e.target.value;
     const dest=viewFor(n,next,false);
-    select(n,j,next,v==='head'?'head':dest.views.find(x=>x!=='head')||'head');$('#robot').focus({preventScroll:true})});
+    select(n,j,next,dest.views.includes(v)?v:dest.views.find(x=>x!=='head')||'head');$('#robot').focus({preventScroll:true})});
   $('#task')?.addEventListener('change',e=>{select(n,+e.target.value,a,v);$('#task').focus({preventScroll:true})});
   $$('[data-eye]').forEach(btn=>btn.addEventListener('click',()=>{
     const target=btn.dataset.eye;
-    if(v!==target){select(n,j,a,target,false,false,state.base);$('[data-eye="'+target+'"]').focus({preventScroll:true})}
+    if(v!==target){select(n,j,a,target,false,false,state.base,state.drive);$('[data-eye="'+target+'"]').focus({preventScroll:true})}
   }));
   $('#blowup').addEventListener('click',e=>photo(e.currentTarget,src,title,from+' '+seed+'　/　'+dims));
   $('.reel')?.addEventListener('click',e=>film(n===2?0:({ac:1,piper:2,l5:3,panda:4})[a],e.currentTarget));
@@ -578,23 +620,27 @@ function example(n){
   const slides=usb?[
     {name:t('Calibrated · 2.475 s','标定后 · 2.475 秒'),src:'assets/observations/usb-left.webp'},
     {name:t('Original · 2.475 s','原配置 · 2.475 秒'),src:'assets/observations/usb-previous.webp'}
-  ]:[{name:t('Right wrist · 4.140 s','右腕 · 4.140 秒'),src:'assets/observations/rj45-feed.webp'}];
-  const caption=usb?t('Both images use the same recorded pose, wrist camera and lighting. Only the finger surfaces change. These frames come from a separate recording.','同一条存档，同一姿态、左腕视角与光照。只更改随夹指运动的表面材质。两图与上方重置画面分开记录。'):t('The connector stayed seated, but one finger lost contact on nine 25 µs steps. Six of seven checks passed. This fixed-command example is outside the scored registry.','插头在回拉后仍保持到位。一根夹指有九个 25 微秒的时步失力，七项判据只通过六项。这条固定指令示例不计入登记集成绩。');
+  ]:['head','left_wrist','right_wrist'].map(eye=>({
+    name:t(...camerasText[eye]),
+    src:'assets/observations/rj45-feed'+(eye==='right_wrist'?'':'-'+eye)+'.webp'
+  }));
+  const caption=usb?t('Both images use the same recorded pose, wrist camera and lighting. Only the finger surfaces change. These frames come from a separate recording.','同一条存档，同一姿态、左腕视角与光照。只更改随夹指运动的表面材质。两图与上方重置画面分开记录。'):t('At 4.140 s, all three views show the same recorded right-arm pose. The plug stayed seated, but one finger lost contact on nine 25 µs steps. This fixed-command example passed six of seven checks and is outside the scored registry.','三路画面对应同一个时刻（4.140 秒），来自右臂操作的历史记录。插头在回拉后保持到位，但一根夹指有九个 25 微秒的时步失力，七项判据只通过六项。此固定指令示例不计入登记集成绩。');
   const box=document.createElement('section');box.className='case-example';
-  box.innerHTML='<h4>'+title+'</h4><div class="example-views">'+slides.map(f=>'<button type="button"><img loading="lazy" src="'+f.src+'" alt=""><span>'+f.name+'</span></button>').join('')+'</div><p>'+caption+'</p><a download href="data/'+(usb?'example-views':'rj45-example')+'.json">'+t('Download the record','下载示例记录')+' · JSON</a>';
+  box.innerHTML='<h4>'+title+'</h4><div class="example-views'+(usb?'':' triple')+'">'+slides.map(f=>'<button type="button"><img loading="lazy" src="'+f.src+'" alt=""><span>'+f.name+'</span></button>').join('')+'</div><p>'+caption+'</p><a download href="data/'+(usb?'example-views':'rj45-example')+'.json?v=mounted-1">'+t('Download the record','下载示例记录')+' · JSON</a>';
   box.querySelectorAll('button').forEach((btn,i)=>btn.addEventListener('click',()=>stills(btn,slides,i,title)));
   $('#viewer').append(box);
 }
-function select(n,j=0,a='ac',v='head',scroll=false,push=false,base=false){
+function select(n,j=0,a='ac',v='head',scroll=false,push=false,base=false,drive='auto'){
   if(!cameras[n])return;
   if(!Object.prototype.hasOwnProperty.call(cameras[n],a)){a='ac';v='head'}
   base=!!(a==='ac'&&release.shared[n]&&(base||!viewFor(n,a,false).views.includes(v)&&cameras[n][a].views.includes(v)));
   if(!viewFor(n,a,base).views.includes(v))v='head';
   if(!baseTask(n)[j])j=0;
   if(!covers(byId.get(baseTask(n)[j][0]),state.axis)){state.axis='';$('#axis-filter').value='';}
-  Object.assign(state,{cell:n,task:j,robot:a,camera:v,base});
+  if(drive!==viewFor(n,a,base).alternate)drive='auto';
+  Object.assign(state,{cell:n,task:j,robot:a,camera:v,base,drive});
   list();viewer();
-  try{history[push?'pushState':'replaceState'](null,'','#workcells/'+n+'/'+j+'/'+a+'/'+v+(base?'/base':'')+(state.axis?'/'+state.axis:''))}catch(_){}
+  try{history[push?'pushState':'replaceState'](null,'','#workcells/'+n+'/'+j+'/'+a+'/'+v+(base?'/base':'')+(drive==='auto'?'':'/'+drive)+(state.axis?'/'+state.axis:''))}catch(_){}
   if(scroll)goCell(false);
 }
 function goCell(init){
@@ -614,12 +660,12 @@ function fromUrl(init=false){
   if(hash==='#robots'){group='robots';showPreviews();jump($('#environments'));return}
   if(/^#evaluation\/\d+$/.test(hash)){jump($('#evaluation'));return}
   if(hash==='#workcells'&&state.axis){applyAxis('',false);jump($('#workcells'));return}
-  const u=hash.match(/^#workcells\/(\d+)\/(\d+)\/(\w+)\/(\w+)(?:\/(base))?(?:\/([a-z]+))?$/);
+  const u=hash.match(/^#workcells\/(\d+)\/(\d+)\/(\w+)\/(\w+)(?:\/(base))?(?:\/(left|right))?(?:\/([a-z]+))?$/);
   if(u&&cameras[+u[1]]){
-    state.axis=axisByKey(u[6])?u[6]:'';
+    state.axis=axisByKey(u[7])?u[7]:'';
     $('#axis-filter').value=state.axis;
 
-    resetSearch();select(+u[1],+u[2],u[3],u[4],false,false,!!u[5]);
+    resetSearch();select(+u[1],+u[2],u[3],u[4],false,false,!!u[5],u[6]);
     requestAnimationFrame(()=>goCell(init));
   }
 }
@@ -643,24 +689,25 @@ function protocol(){
   $('#splits').innerHTML='<div class="bars">'+splits.map(s=>'<i style="flex:'+s[0]+'"></i>').join('')+'</div><ul>'+splits.map(s=>'<li><i></i><b>'+s[0]+'</b><span>'+t(s[1],s[2])+'</span></li>').join('')+'</ul>';
   const faq=[
    ['What do the example records show?','如何理解正反例覆盖？','Archived AC-One examples pass all checks for 32 of 33 tasks. In RJ45, one finger lost contact during insertion. There is a negative example for each task, including two early stops and two evaluated prefixes. These are checks on individual records. Only complete comparison groups support a success rate.','32 项任务有 AC-One 严格正例。网线插入时曾出现单指失力，尚缺严格正例。33 项均有反例，其中 2 条中止、2 条为截段重判。这是单条记录的覆盖情况，只有完整的可比组才能用于计算成功率。'],
-   ['What can a policy observe?','策略可以观察什么？','Use RGB for language and onboard images, RGB with proprioception for joint and gripper feedback, or proprioception alone for a nonvisual baseline. The state profile exposes simulator ground truth and must be reported separately. AC-One keeps its original head camera. Some other robots use a simulated base mount.','RGB 模式提供语言与机载画面。RGB 加本体状态模式还提供关节和夹爪反馈。也可以只接收本体状态。开放仿真真值的 state 模式需单独报告。AC-One 沿用原装头相机，部分其他本体使用仿真加装的机座相机。'],
-   ['Which trials are comparable?','哪些回合可以放在一起比较？','Match the task, robot, start type, observation profile, action representation, control rate and episode budget. Also keep image width, sampling, refresh interval, language and action chunk length constant. Two M3 subtasks begin with a tool in hand. The paired stress cases reuse test seeds while changing one condition.','固定任务、本体、起点、观测、动作表示、控制频率和时限。还应保持图像宽度、采样数、刷新间隔、语言及动作块长度一致。M3 的两项子任务从持有工具开始。配对扰动沿用测试集种子，每次改变一项条件。'],
+   ['What can a policy observe?','策略可以观察什么？','Use RGB for language and onboard images, RGB with proprioception for joint and gripper feedback, or proprioception alone for a nonvisual baseline. The state profile exposes simulator ground truth and must be reported separately. AC-One supplies its head and both wrists on all 686 runnable cases. The operating arm is selected separately. Single-arm robots supply two views.','RGB 模式提供语言与机载画面。RGB 加本体状态模式还提供关节和夹爪反馈。也可以只接收本体状态。开放仿真真值的 state 模式需单独报告。AC-One 的 686 条可运行用例均提供头部、左腕和右腕三路画面。操作臂单独选择。单臂机器人提供两路。'],
+   ['Which trials are comparable?','哪些回合可以放在一起比较？','Match the version, task, robot, arm setting, start type, observation profile, action representation, control rate and episode budget. Also keep image width, sampling, refresh interval, language and action chunk length constant. Two M3 subtasks begin with a tool in hand. The paired stress cases reuse test seeds while changing one condition.','固定版本、任务、本体、操作臂设置、起点、观测、动作表示、控制频率和时限。还应保持图像宽度、采样数、刷新间隔、语言及动作块长度一致。M3 的两项子任务从持有工具开始。配对扰动沿用测试集种子，每次改变一项条件。'],
    ['How is a result verified?','如何复核结果？','Replay the recorded commands in a fresh simulation. The grader recomputes observation digests, rewards, events, physical state and task checks. Missing, altered and diagnostic episodes stay separate. A comparable rate requires the complete verified group. The released cases are visible to researchers.','在新建仿真环境中重放归档指令，重新计算观测摘要、奖励、事件、物理状态和任务判据。缺失、改动与诊断回合需单列。只有整组记录通过复核后，才报告可比较的比例。研究者可以查看全部用例。'],
    ['Which actions can a method return?','可以使用哪些动作接口？','A method may send joint targets, absolute end-effector poses in the robot base frame or pose increments in the base or tool frame. The gripper command is an absolute opening. Single actions and bounded action chunks are supported. Each method supplies its own decision logic.','支持关节目标、基座坐标系下的绝对末端位姿，以及基座或工具坐标系下的位姿增量。夹爪指令为绝对开口量。可以发送单步动作或在规定长度内提交动作块。决策方法由研究者自行选择。']
   ];
   $('#notes').innerHTML=faq.map(r=>'<details><summary>'+t(r[0],r[1])+'<i class="plus"></i></summary><p>'+t(r[2],r[3])+'</p></details>').join('');
   const rows=[
    ['github','MILLI source and setup guide','仿真源码与运行指南','GitHub',meta.simulator+(zh()?'/blob/main/README.zh-CN.md':'')],
-   ['file','Package checksums','发行包校验值','SHA-256 · v1.2.0',meta.simulator+'/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt'],
+   ['file','Package checksums','发行包校验值','SHA-256 · v1.3.0',meta.simulator+'/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt'],
    ['github','Linux and macOS installation','Linux 和 macOS 安装指南','GitHub',meta.simulator+'/blob/main/docs/platforms'+(zh()?'.zh-CN':'')+'.md'],
    ['github','Windows installation','Windows 安装指南','GitHub',meta.simulator+'/blob/main/docs/windows'+(zh()?'.zh-CN':'')+'.md'],
    ['file','Capability and metric guide','能力与指标手册','PDF · EN / 中文','data/MILLI-report.pdf?v=public-1'],
    ['dots','Task–capability matrix','任务与能力矩阵','CSV · 33 × 5','data/dimensions.csv'],
    ['crop','Task metrics and criteria','任务指标与判据',t('CSV · 127 entries','CSV · 127 条'),'data/metrics.csv'],
-   ['crop','Full registry and onboard cameras','完整配置与机载相机',t('CSV · 948 entries','CSV · 948 条'),'data/registry.csv'],
+   ['crop','Registry, control arms and cameras','登记用例、操作臂与机载相机',t('CSV · 948 entries','CSV · 948 条'),'data/registry.csv?v=mounted-1'],
    ['crop','Base cases','基础用例',t('CSV · 688 cases','CSV · 688 条'),'data/cases.csv'],
    ['crop','M3 instruction revisions','M3 指令修订','CSV · EN / 中文','data/m3-instructions.csv'],
-   ['crop','Shared-layout view index','共享摆位视图索引',t('CSV · 24 images','CSV · 24 张'),'data/shared-views.csv'],
+   ['crop','Shared-layout view index','共享摆位视图索引',t('CSV · 27 images','CSV · 27 张'),'data/shared-views.csv?v=mounted-1'],
+   ['crop','AC-One arm and camera index','AC-One 操作臂与机载视角',t('CSV · 33 images','CSV · 33 张'),'data/ac-views.csv?v=mounted-1'],
    ['crop','Example coverage by task','逐任务正反例覆盖',t('CSV · 33 tasks','CSV · 33 项'),'data/examples.csv'],
 
    ['github','Website source','网站源码','GitHub',repo],

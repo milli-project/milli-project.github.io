@@ -24,7 +24,8 @@ Do not combine the base and extension splits into one rate. The 388 groups apply
 - `key` is unique across all tracks. The `base/` prefix precedes the old case ID. Join `base_case` to `cases.csv:key` and group its initial state by `base_start`. The last two fields are blank on extensions.
 - `track` is `base`, `usb` or `icsp`. The `station`, `task`, `arm`, `start`, `seed` and `variant` fields identify the assembly condition. `profile` identifies the placement preset and equals `layout` on base cases. For matched layouts use `(track, station, profile, seed)` within `split=matched`.
 - `split` retains the original development, validation, test and stress splits on base cases. Extension values are `matched`, `specific`, `tolerance`, `fault` and `unavailable`. A nonempty `paired` points to a registry key. Base stress cases reference a test case. ICSP variants reference a shared nominal case.
-- `exclusion` is blank for eligible rows. `view` denotes insufficient visibility, and `ik` denotes no feasible inverse kinematics solution found. Excluded rows have empty `sensors`. Other rows list mounted RGB camera identifiers separated by ` + `. Some cases use a different wrist than the workcell’s preview.
+- `exclusion` is blank for eligible rows. `view` denotes insufficient visibility, and `ik` denotes no feasible inverse kinematics solution found. Excluded rows have empty `sensors`. Other rows list mounted RGB camera identifiers separated by ` + `. The AC-One list is always `head + left_wrist + right_wrist`. Single-arm robots provide two images.
+- `control_hand` records the automatic choice. `available_hands` lists valid control options separated by spaces. `left right` means either separate chain is available on the same fixture. `both` denotes a bimanual action, and `single` is a single-arm robot. Neither field changes with the camera tab. Both are empty for exclusions.
 
 ## Match a capability to a task
 
@@ -119,9 +120,11 @@ The [example image index](docs/data/example-views.json) identifies the USB-C lef
 
 ## Images and videos
 
-The 46 base images in `docs/assets/cameras/` show resets for 18 robot–workcell combinations. Multiple camera views for one combination share the reset. An onboard view can use an original or a simulated robot-mounted camera, as described in the protocol.
+The gallery contains 87 reset images. All 15 AC-One stations show the head, left wrist and right wrist. The base set contains 51 images for 18 robot–workcell pairs. A set of 27 `*-shared.webp` images shows the same 12 matched cases across four robots for USB-C, USB-A and ICSP. [shared-views.csv](docs/data/shared-views.csv) lists the key, sensor, resolution and digests of each WebP and its original PNG.
 
-The 24 additional `*-shared.webp` files show a head and a wrist view for each of 12 robot–workcell pairs. These cover four robots at USB-C, USB-A and ICSP. [shared-views.csv](docs/data/shared-views.csv) identifies the selected case, camera, resolution, distributed WebP digest and original PNG digest. Original PNGs are outside this distribution. AC-One also retains its six older images for these workcells. Use the layout toggle or add `/base` to the AC-One camera route to display them. The 70 reset images include both sets.
+[ac-views.csv](docs/data/ac-views.csv) lists 33 new v1.3.0 AC-One frames, including the AC-One subset of the shared index. They cover the first five base workcells, three matched layouts and nine additional `*-right.webp` images. Each group of three comes from a single reset. The alternative right-arm configurations for RJ45, USB-C and USB-A keep the registered object placement and seed. Arm pose, sight line and occlusion can change. In the viewer, switch eyes independently of the control arm. Use the base layout toggle where available. Compare [left control, left wrist](https://milli-project.github.io/?lang=en#workcells/1/0/ac/left_wrist) with [right control, left wrist](https://milli-project.github.io/?lang=en#workcells/1/0/ac/left_wrist/right). Original PNGs are outside this distribution.
+
+The RJ45 contact example shows frame 828 at 4.140 s from the head and both wrists. The historical action chain was on the right. Only the original right wrist image was distributed previously. The two additional images use the recorded state in `witness.npz`. Their source hash, state hash and optical parents are listed in [the diagnostic record](docs/data/rj45-example.json). These three frames are separate from the reset gallery and the scored registry.
 
 The 60 images in `docs/assets/observations/NN-KK.webp` are separate AC-One workcell observations. NN is the two-digit workcell number. KK is a display position from 01 through 04. Select a thumbnail to read its source frame ID. The four views can span multiple runs, tasks or camera poses. Their display order does not establish a timeline. The six separate `stage-0.webp` through `stage-5.webp` stills show a calibration slide sequence, played as discrete keyframes.
 
@@ -142,3 +145,5 @@ v1.0 的 `registry.csv` 登记 948 条配置，覆盖 45 个任务与本体组�
 688 条基础配置对应 388 组初态。116 条扰动用例各有一个同种子的测试对照。用例编号的数字前缀对应任务号，工位号见 `station`。端子号、玻片编号等具体目标以对应行的 `instruction` 为准。
 
 本仓库提供展示页面、指标索引、仿真素材及用例配置。完整仿真工程、机器人模型与控制指令档案未随本次公开资料分发。
+
+从 v1.3.0 起，686 条可运行的 AC-One 登记用例都向视觉策略提供头部、左腕和右腕。选取观察视角不改变操作臂。`control_hand` 记录自动选择，`available_hands` 记录允许的操作臂。`left right` 表示可任选一臂，`both` 表示双臂协同。初态图与历史过程记录分开显示。旧示范的相机和手臂仅描述那次录制。
