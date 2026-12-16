@@ -82,9 +82,10 @@
  "task": "life/earbuds",
  "arm": "dual_piper",
  "seed": 4,
+ "model_sha": "2b003ccaa257a1a332f3070dabced933de3732af91b81fcfff7f1abe654f8349",
  "sha": {
-  "head": "f92fa4e703217ebd2a09adb603d2f192c0c4e6ab9c6ee5bfda56589a5910033a",
-  "left_wrist": "1812a5f52fe2d5a695cade6a6e398954d6780652df423c94fd3fa81a6cf1b209",
-  "right_wrist": "31592e3ebe52156a1d5d5e15110d6e81408e4a31a4e818d575b0b2e380fdb69e"
+  "head": "47f58e4ae980105b49a3ff3394c7ec44b93df234a8551d9dad083fba4f29cfa2",
+  "left_wrist": "0fbb99cc1f7b5521cbb0d350df3b947bc97e66eee2a4804b5c843171c466ccf5",
+  "right_wrist": "0d73643a3a39d663ff272872a6617accd110857b25cea99c533c617fc1c8aeac"
  }
 }

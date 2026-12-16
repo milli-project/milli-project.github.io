@@ -82,9 +82,10 @@
  "task": "life/earbuds",
  "arm": "ac",
  "seed": 4,
+ "model_sha": "205540003b297fc03cfff21e8d30bb17c5518240d7fe76b16668541412918159",
  "sha": {
-  "head": "80d4ba32922040b1ab2721c6dd5b6facfc5c04d74f69f65fd71e3104eef28afb",
-  "left_wrist": "026f97faa8573aaf8da67f3213d346407b1aa6679a66171c2a884951b4e146bb",
-  "right_wrist": "b9069ba28bb42c509cd3908fe052a4688207d058f41d0031cdf90d53af1ee2d2"
+  "head": "804ac2bcddee9715160356850c96ff01f7ba5d89d5d79d5f8d027f828367f77e",
+  "left_wrist": "b1347588fe282f40adfe3a81787ee0a45bd3c4413ad643efc7aef21fa1274bbd",
+  "right_wrist": "cef2617f76b373f4d0510c7ed545d0a8a95636677bcd03903b5e4dbf258b687f"
  }
 }

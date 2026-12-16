@@ -1,0 +1,79 @@
+{
+  "schema": "milli.ap2.usbc.gauge.v1",
+  "simulator": "mujoco-3.16.0",
+  "fixture_hz": 2000,
+  "inputs": [],
+  "initial_sha256": "c9b612e18fe77cc1469ec35c105c041cde589e73d87e62a1b3d57b59e1c9f91b",
+  "scope": "Scripted instrument fixture. No proof of tactile equivalence.",
+  "sign": "Positive extraction / opening. Includes gravity.",
+  "unobserved": "Hard stops, off-axis loads, pressure distribution and rate dependence.",
+  "profile_sha256": "c9b612e18fe77cc1469ec35c105c041cde589e73d87e62a1b3d57b59e1c9f91b",
+  "profile_source": "unmeasured-prior",
+  "has_instrument_input": false,
+  "simulated": {
+    "L/pull": {
+      "samples": 2389,
+      "units": [
+        "mm",
+        "N"
+      ],
+      "min_load": 0.051993000000000004,
+      "max_load": 0.4565959659519056,
+      "work_mJ": 1.5028053952104696
+    },
+    "L/insert": {
+      "samples": 2389,
+      "units": [
+        "mm",
+        "N"
+      ],
+      "min_load": 0.051993000000000004,
+      "max_load": 0.42529416124565533,
+      "work_mJ": -1.4850249804398605
+    },
+    "R/pull": {
+      "samples": 2389,
+      "units": [
+        "mm",
+        "N"
+      ],
+      "min_load": 0.051993000000000004,
+      "max_load": 0.4565959659519056,
+      "work_mJ": 1.502805395210478
+    },
+    "R/insert": {
+      "samples": 2389,
+      "units": [
+        "mm",
+        "N"
+      ],
+      "min_load": 0.051993000000000004,
+      "max_load": 0.42529416124565533,
+      "work_mJ": -1.4850249804398779
+    },
+    "lid/open": {
+      "samples": 3801,
+      "units": [
+        "deg",
+        "mN m"
+      ],
+      "min_load": -2.3563343196474644,
+      "max_load": 10.600802674703564,
+      "work_mJ": 1.1141314283195642
+    },
+    "lid/close": {
+      "samples": 3801,
+      "units": [
+        "deg",
+        "mN m"
+      ],
+      "min_load": -2.8099583739776617,
+      "max_load": 10.147178620373385,
+      "work_mJ": -0.21156683048850278
+    }
+  },
+  "rates": {
+    "mm_s": 10.0,
+    "deg_s": 60.0
+  }
+}

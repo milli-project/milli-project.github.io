@@ -9,9 +9,9 @@ const tasks = {
   bad:['刻意错开 17°，镜头停在卡口上方。','With a deliberate 17° indexing error, the lens stops above the bayonet.']
  },
  earbuds: {
-  name:['无线耳机','Earbuds'],title:['把耳机放回充电盒','Return the earbuds'],
+  name:['AirPods Pro','AirPods Pro'],title:['AirPods Pro 归盒','Dock the AirPods Pro'],
   group:['个人电子与摄影','Electronics & photography'],
-  text:['左右耳机各自入槽，压住槽底的弹簧触点，再合上盒盖。仿真只检查机械接触。','Set each earbud in its own recess, compress both spring contacts and close the case. The check measures mechanical contact only.'],
+  text:['左右耳各自入槽，四个弹片同时受力，再沿铰链推合盒盖。本次模拟第二代 USB-C 款的机械接触。','Seat each earpiece against two spring contacts, then push the lid along its arc. The model represents the second generation with a USB-C case.'],
   phases:[['放入左耳机','Seat the left earbud'],['放入右耳机','Seat the right earbud'],['推下盒盖','Close the lid'],['撤离并检查','Withdraw and check']],
   bad:['把左右耳机放错槽，配合与合盖检查未通过。','The swapped placement misses the seating and lid checks.']
  },
@@ -82,7 +82,11 @@ function to(mode,slug=cell,arm=robot,view=eye,when=moment){
 }
 function facts(m,slug){
  if(!m.success){
-  if(slug==='earbuds')return tr('右耳机偏心 '+m.R.xy_mm.toFixed(2)+' mm，超过 0.84 mm 的容差。即使触点压下也未通过。','Right earbud offset '+m.R.xy_mm.toFixed(2)+' mm exceeds the 0.84 mm tolerance despite both contacts touching.')
+  if(slug==='earbuds'){
+   if(!m.load_guard.valid)return tr('装配超出载荷或行程限制。','A load or travel guard was exceeded.')
+   if(!m.L.engaged||!m.R.engaged)return tr('至少一只耳机未在对应槽中接合。','At least one earpiece missed its matching contacts.')
+   return tr('盒盖、撤手或稳定时长不满足条件。','Check lid closure, withdrawal and stable dwell.')
+  }
   if(slug==='stapler'&&m.in_feed_contact)return tr('已送钉到位，但压盖仍张开 '+m.open_deg.toFixed(1)+'°。','The strip reached the stop, but the cover remains open by '+m.open_deg.toFixed(1)+'°.')
   if(slug==='stapler')return tr('钉排已进槽，压盖仍张开 '+m.open_deg.toFixed(1)+'°，没有送钉到位。','Strip in the guide, cover still open '+m.open_deg.toFixed(1)+'°. Feed check failed.')
   if(slug==='zipper'){
@@ -93,7 +97,7 @@ function facts(m,slug){
  }
  switch(slug){
  case 'lens':return tr('旋转 '+m.turn_deg.toFixed(1)+'°，锁销伸出 '+m.lock_bolt_mm.toFixed(2)+' mm。','Turned '+m.turn_deg.toFixed(1)+'° with '+m.lock_bolt_mm.toFixed(2)+' mm of pin extension.')
- case 'earbuds':return tr('4 个触点均接触，最小压缩量 '+Math.min(...m.L.pins_mm,...m.R.pins_mm).toFixed(2)+' mm。','All four contacts touch. Minimum compression '+Math.min(...m.L.pins_mm,...m.R.pins_mm).toFixed(2)+' mm.')
+ case 'earbuds':return tr('终局四个触点均接合，最小压缩量 '+Math.min(...m.L.pins_mm,...m.R.pins_mm).toFixed(2)+' mm。','All four contacts engaged at the end. Minimum travel '+Math.min(...m.L.pins_mm,...m.R.pins_mm).toFixed(2)+' mm.')
  case 'binder':return tr('6 个孔均已套入，最大偏心 '+Math.max(...m.offsets_mm).toFixed(3)+' mm。','All six holes threaded. Maximum offset '+Math.max(...m.offsets_mm).toFixed(3)+' mm.')
  case 'stapler':return tr('推钉片已接触钉排，前端与挡块间距小于 0.01 mm。','Follower engaged. Gap to the front stop below 0.01 mm.')
  case 'zipper':return tr('拉头移动 '+m.slider_mm.toFixed(1)+' mm，18 颗活动齿全部啮合。','Slider travel '+m.slider_mm.toFixed(1)+' mm. All 18 moving teeth engaged.')
@@ -138,12 +142,13 @@ function player(){
     </div>
    </div>
   </div>
- </section>`
+ </section>${cell==='earbuds'?loadScope.panel():''}`
 }
 function attachPlayer(resume){
  const v=$('#clip'), seek=$('.playbar input'), duration=trials.timing[cell].steps/50
  const go=$('.transport'), speed=$('#speed')
  activePlayer=v
+ const syncLoad=cell==='earbuds'?loadScope.mount(v):null
  function toggle(){
   if(v.paused||v.ended){
    if(v.ended)v.currentTime=0
@@ -158,6 +163,7 @@ function attachPlayer(resume){
  function sync(){
   if(activePlayer!==v||!$('.playbar time'))return
   const s=Math.min(duration,v.currentTime)
+  if(syncLoad)syncLoad(s)
   seek.value=s
   seek.style.setProperty('--played',100*s/duration+'%')
   $('.playbar time').textContent=timecode(s)+' / '+timecode(duration)
@@ -280,7 +286,7 @@ function records(){
  const row=rows(), ex=row.reference, m=ex.metrics, negative=rows(cell,'ac').negative
  return `<div class="panel-head">
  <div><p class="tag">${tr('仿真记录','Simulation log')} · SEED 04</p><h1>${tr('逐项查看装配结果','Explore the results')}</h1></div>
- <p class="lede">${tr('每个组合只跑一次，36 组中有 29 组完成。参考程序知道物体位姿，结果不用于估算成功率。选择表格中的任一格查看详情。','One run per combination. 29 of 36 assemblies completed with layout-aware reference commands. These are single examples, not success rates. Select any cell for details.')}</p>
+ <p class="lede">${tr('每个组合只列一次，36 组中有 '+trials.rows.filter(r=>r.reference.metrics.success).length+' 组完成。参考程序知道物体位姿，结果不用于估算成功率。选择表格中的任一格查看详情。','One example per combination. '+trials.rows.filter(r=>r.reference.metrics.success).length+' of 36 assemblies completed with layout-aware reference commands. These are single examples, not success rates. Select any cell for details.')}</p>
  </div>
  <div class="stats">
  <div>

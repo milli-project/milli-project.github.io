@@ -1,5 +1,5 @@
 MILLI Everyday     •     六项日常精细操作  /  Six daily tasks
-v1.3.0-rc.1     •     everyday-1
+v1.3.0-rc.2     •     everyday-1
 
 将整个压缩包解压到一个新文件夹。双击 index.html，在现代浏览器中打开。
 图像和视频均在包内。只有访问源码或运行指南需要联网。遇到浏览器无法
@@ -14,8 +14,12 @@ v1.3.0-rc.1     •     everyday-1
           位姿参考动作各一次，另有六次 AC-One 反例。没有训练策略。
           请勿把这些记录当成算法成功率或实机验证。
 
+耳机任务  切换到 AirPods Pro 可拖动受力曲线、定位峰值，并导出 2 kHz
+          的仿真载荷记录。默认值尚无实物测力验证，模板中不含实测值。
+          见 https://github.com/milli-project/MILLI/blob/v1.3.0-rc.2/docs/airpods-pro.zh-CN.md
+
 源码与运行说明
-https://github.com/milli-project/MILLI/blob/v1.3.0-rc.1/docs/everyday.zh-CN.md
+https://github.com/milli-project/MILLI/blob/v1.3.0-rc.2/docs/everyday.zh-CN.md
 
 Extract the entire ZIP into a new folder and open index.html. Select EN to
 switch to English. The viewer is self-contained. Only the external links
@@ -31,10 +35,14 @@ Results    Select a cell for measurements and commands. There is one reference
            The controller used known poses. These trials cannot estimate
            policy success rates or establish hardware performance.
 
+AirPods Pro    Drag a trace or jump to its peak. Download raw 2 kHz loads,
+               parameters and a blank measurement template from the replay.
+               Default loads are estimates without physical measurements.
+
 All pictured mechanisms are simulations. Some camera mounts, optical settings,
 peripheral inertias and driving parameters are simulation choices.
 The full task definitions, asset provenance and command reference are at
-https://github.com/milli-project/MILLI/tree/v1.3.0-rc.1
+https://github.com/milli-project/MILLI/tree/v1.3.0-rc.2
 
 File layout
   art/          Poster frames rendered from the reference episodes
@@ -42,6 +50,7 @@ File layout
   operation/    90 views from saved states at the indicated tick and time
   evidence/     Physical results in JSON. The physics-only run did not request
                 images. It was followed by separate onboard capture.
+  contact/      Simulated loads, aligned chart samples, profile and CSV template
   films/        Six 1024 × 768, 25 fps H.264 simulation replays
   vendor/       Local fonts and their respective notices
   LICENSE.txt   Terms for the original MILLI code and original content

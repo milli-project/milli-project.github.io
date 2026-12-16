@@ -56,8 +56,9 @@
  "task": "life/earbuds",
  "arm": "panda",
  "seed": 4,
+ "model_sha": "339d7869e892d2792e5d5c40ba5e1d50385d476689c4d2a831cfb8bd78423846",
  "sha": {
-  "head": "d6cf859e6589ed79ea74cbc97b2b933cf1fbecb9dcddf7f28dba5522b5a429e7",
-  "wrist": "e5351eb0063f20791e15ee9e0208e8c29692d9ef8dfe577781e3fc555ba5336a"
+  "head": "972f13751dbb9d75da8a0a475d6db2d1bc045638383e33dd1d573c2a9ee28dae",
+  "wrist": "d1d843d4065844b1cf246cacf65832850c300707a022214e097145458b266276"
  }
 }

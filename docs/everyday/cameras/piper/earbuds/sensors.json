@@ -56,8 +56,9 @@
  "task": "life/earbuds",
  "arm": "piper",
  "seed": 4,
+ "model_sha": "e3849609b6a41fbe087bbe62965f3bb165de82738f88eb8421474e9c165d4a91",
  "sha": {
-  "head": "2c7cbd14d2ce5f71faced91c3eedc212f72c32864e48e06dd1ea63bcc287d596",
-  "wrist": "cf417ceca94ccab33c208a0ab04128d81b1f3ecc6873c3e428e001b372b07016"
+  "head": "b5c9c9c8cd9c632633c8c41f9323cd90ac0c485cde1e4e4ba2ff302aae409a51",
+  "wrist": "acdf09484c400d9e919bffdc17d6f9a511c5c7f154df9ce1a0a98b44993f2115"
  }
 }

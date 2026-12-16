@@ -82,15 +82,15 @@
  "task": "life/earbuds",
  "arm": "dual_piper",
  "seed": 4,
- "source": "onboard render of an archived reference state",
- "model_sha": "45a21cb81d327df8695ec307fde0750b92a0e3964db24be9f75b1e2918da3ad1",
- "phase": "R_seat",
- "tick": 549,
- "hz": 50,
- "time_s": 10.98,
+ "model_sha": "2b003ccaa257a1a332f3070dabced933de3732af91b81fcfff7f1abe654f8349",
  "sha": {
-  "head": "cf28dcb9cc55086d5f32a79cc60d01fa94fcb97d777831ff678d67cc6ae3eb8d",
-  "left_wrist": "37729cbadf189f100c3500de6b0eaa5d7c251b50119e359850f020efa02af94d",
-  "right_wrist": "541e44368178c9c10f7c4126898d6c6de138a15374aeee801f5b5866e8cae62c"
- }
+  "head": "fd3425f35f074bb3cd2c01c81ac3b6229681df45842937d40f4f5f19cf298407",
+  "left_wrist": "484388c472ff6fe691c9d79e9d407f84da513e63533c4e1cbd3cb20d02afc461",
+  "right_wrist": "5cb0a2bfc4390282c5b6b1eae2e0a452c0b78be436b12f2d405b575a7fb139c1"
+ },
+ "source": "onboard render of an archived reference state",
+ "phase": "R_seat",
+ "tick": 613,
+ "hz": 50,
+ "time_s": 12.26
 }

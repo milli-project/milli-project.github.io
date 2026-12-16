@@ -56,8 +56,9 @@
  "task": "life/earbuds",
  "arm": "l5",
  "seed": 4,
+ "model_sha": "fe02bc0f49437a8292ff399a1b83011f63186543e6791f623a248241e3eaf6ed",
  "sha": {
-  "head": "0846e5b58d6c5674a5ed09f00dd243a60d589be2951e4d64bc419c45b1187523",
-  "wrist": "8bdc5106557434137c4f99f35710e145b32e8da51c952a78b2d2ac221b42611e"
+  "head": "feeda6e94cb1584f0ea0889e3bfcbb0381f57ad4cd35704586fe567b6833c900",
+  "wrist": "2caea42a5f39bb0a0fa9b84ba02b4bdde4a9ca31a5a15665cb33aa0c385c1c4a"
  }
 }

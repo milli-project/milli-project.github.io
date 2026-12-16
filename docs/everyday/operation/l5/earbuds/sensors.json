@@ -56,14 +56,14 @@
  "task": "life/earbuds",
  "arm": "l5",
  "seed": 4,
- "source": "onboard render of an archived reference state",
- "model_sha": "6abd07f45202fc1fa4e05a56c0cfd98a67d762f6210364661827355529402ae7",
- "phase": "R_seat",
- "tick": 549,
- "hz": 50,
- "time_s": 10.98,
+ "model_sha": "fe02bc0f49437a8292ff399a1b83011f63186543e6791f623a248241e3eaf6ed",
  "sha": {
-  "head": "468f2b84ec4d0122489281d147897532a898bea8c65723dc3afd4c2ede53f36a",
-  "wrist": "35074df2d25936d9c4a8af88e05b8b442475c1c0b0b4d2e5b13a568370d42242"
- }
+  "head": "1c5ea0f314cb95e838ee5137156c2c6899100b3e7fb4dc22863c15963668b9af",
+  "wrist": "07f869ae94d1fa0b17cf1cce56e7704f315f9342455f71956cc577649adb082a"
+ },
+ "source": "onboard render of an archived reference state",
+ "phase": "R_seat",
+ "tick": 613,
+ "hz": 50,
+ "time_s": 12.26
 }
