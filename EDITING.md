@@ -26,6 +26,24 @@ Edit [docs/research.js](docs/research.js) to populate these sections. Empty arra
 
 Keep `docs/data/cases.csv` and `docs/data/roster.js` as the base snapshot. The extension rows and shared camera routes are in `docs/data/release.js`. Regenerate them from the registry, shared-view index and `ac-views.csv` when those change. Check camera names independently from `control_hand` and `available_hands`. A camera-only change must preserve the selected action chain and seed, even after a reload. The base, shared and alternate-control frames each use a different file path. Join by the versioned task ID and robot, and preserve both kinds of paired references. Excluded cases must remain visible and unscored. Render the repository-root `share.html` at 1200 × 630 CSS pixels and scale factor one for `docs/assets/share.png`.
 
+## Everyday film library
+
+The homepage and `docs/everyday/` share `library/catalog.js`, `wall.js` and `wall.css` under `docs/everyday/`. The ten cuts in `library/wall.mp4` each last 80 frames and present 18 runs. Keep the order in `catalog.wall` aligned with the video, the stills and the clickable regions. Both views of each run share one 25 fps MP4, with the wide lens on the left. Each comparison contains six close views in catalog arm order. Hold the last frame of shorter runs. The mobile player rearranges the same video frames.
+
+When replacing a run, update its metadata, still, scene cover if applicable, comparison and reel together. Check each cut with reduced motion enabled and again during playback. Verify both languages, keyboard seeking, a portrait phone, the original six tasks and a link such as `#library/keycap/ac/split`. Keep private review files, controller inputs and raw simulation states outside this repository.
+
+After any Everyday change, regenerate `docs/everyday/MANIFEST.sha256` from the tracked release files in a clean tree. From `docs/everyday/`, use the following Python snippet. The checksum file excludes itself.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+
+manifest = Path("MANIFEST.sha256")
+names = sorted(p.as_posix() for p in Path(".").rglob("*") if p.is_file() and p != manifest)
+rows = [sha256(Path(name).read_bytes()).hexdigest() + "  " + name + "\n" for name in names]
+manifest.write_bytes("".join(rows).encode("utf-8"))
+```
+
 ## Publication checks
 
 - Use the preview command in [README.md](README.md). Test English and Chinese on both narrow and wide screens. Check the five tabs, arrow keys, matrix links, task filters and workcell search.
