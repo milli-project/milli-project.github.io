@@ -49,7 +49,7 @@ const bodies = {
  piper:['单臂 PiPER','PiPER'],l5:['ARX L5','ARX L5'],panda:['Franka Panda','Franka Panda']
 }
 const sensors={head:['头部','Head'],left_wrist:['左腕','Left wrist'],right_wrist:['右腕','Right wrist'],wrist:['腕部','Wrist']}
-const tabTitles={replay:['任务回放','Replays'],cameras:['机载视角','Cameras'],records:['逐项结果','Results']}
+const tabTitles={library:['影像库','Library'],replay:['动作拆解','Breakdowns'],cameras:['机载视角','Cameras'],records:['逐项结果','Results']}
 const $=s=>document.querySelector(s)
 const icon=id=>' <svg aria-hidden="true"><use href="#i-'+id+'"/></svg>'
 const ids=Object.keys(tasks), robots=Object.keys(bodies), tabs=Object.keys(tabTitles)
@@ -60,7 +60,7 @@ const current=flag=>flag?' aria-current="true"':''
 const index=slug=>String(ids.indexOf(slug)+1).padStart(2,'0')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let dark=matchMedia('(prefers-color-scheme: dark)').matches
-let page,cell,robot,eye,moment,activePlayer
+let page,cell,robot,eye,moment,activePlayer,library
 const rows=(s=cell,r=robot)=>trials.rows.find(x=>x.arm===r&&x.task==='life/'+s)
 const timecode=sec=>String(Math.floor(sec/60)).padStart(2,'0')+':'+String(Math.floor(sec%60)).padStart(2,'0')
 const timeLabel=sec=>sec.toFixed(2)+' s'
@@ -75,6 +75,7 @@ function readRoute(){
  moment=page==='cameras'&&when==='operation'?'operation':'home'
 }
 function to(mode,slug=cell,arm=robot,view=eye,when=moment){
+ if(mode==='library'){location.hash='library';return}
  if(mode==='replay')arm=trials.timing[slug].arm
  if(mode!=='cameras'||!rows(slug,arm).cameras.includes(view))view='head'
  const next=[mode,slug,arm,view].join('/')+(mode==='cameras'&&when==='operation'?'/operation':'')
@@ -362,14 +363,24 @@ function render(resume=0){
  if(activePlayer){const v=activePlayer;activePlayer=null;v.pause()}
  readRoute()
  document.documentElement.lang=english?'en':'zh-Hans'
- document.title=text(tasks[cell].name)+' · '+text(tabTitles[page])+' · MILLI Everyday'
- $('.brand').href='https://milli-project.github.io/?lang='+(english?'en':'zh')
+ document.title=(page==='library'?'':text(tasks[cell].name)+' · ')+text(tabTitles[page])+' · MILLI Everyday'
+ $('.brand').href=(isLocal?'../index.html':'../')+'?lang='+(english?'en':'zh')
  $('#language').textContent=tr('EN','中文')
  $('#language').setAttribute('aria-label',tr('English','简体中文'))
  palette()
  const nav=$('#navigation')
  nav.setAttribute('aria-label',tr('主要功能','Sections'))
  nav.innerHTML=tabs.map(k=>`<button data-tab="${k}"${current(page===k)}>${text(tabTitles[k])}</button>`).join('')
+ $('#main').classList.toggle('is-library',page==='library')
+ if(page==='library'){
+  $('#rail').replaceChildren()
+  if(library&&library.english===english){library.follow();return}
+  if(library)library.destroy()
+  library=window.MilliLibrary($('#panel'),english)
+  if(restore)$(restore)?.focus({preventScroll:true})
+  return
+ }
+ if(library){library.destroy();library=null}
  $('#panel').innerHTML=page==='replay'?player():page==='cameras'?cameraPage():records()
  const rail=$('#rail')
  rail.classList.toggle('numbered',page==='records')
@@ -405,7 +416,7 @@ document.addEventListener('click',event=>{
  if(data.select)to('records',data.cell,data.select,'head')
 })
 document.addEventListener('keydown',event=>{
- if(event.altKey||event.ctrlKey||event.metaKey||$('#zoom').open)return
+ if(page==='library'||event.altKey||event.ctrlKey||event.metaKey||$('#zoom').open)return
  if(event.target.closest('select,button,input,a'))return
  if(event.key===' '&&activePlayer){event.preventDefault();$('.transport')?.click()}
  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
@@ -420,5 +431,9 @@ $('#language').onclick=()=>{
  render(activePlayer?.currentTime||0)
 }
 $('#theme').onclick=()=>{dark=!dark;palette()}
-window.addEventListener('hashchange',()=>render())
+window.addEventListener('hashchange',()=>{
+ const previous=page
+ render()
+ if(page!==previous)window.scrollTo({top:0,behavior:'instant'})
+})
 render()

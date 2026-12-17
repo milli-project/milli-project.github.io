@@ -5,16 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>MILLI Everyday · 日常精细操作</title>
-<meta name="description" content="Inspect six everyday robot tasks on six platforms. Compare synchronized head and wrist images, watch the replays and see which mechanical checks passed.">
+<meta name="description" content="Explore 180 selected simulation replays across 30 everyday scenes and six robots. Compare grippers up close or inspect the original six tasks from mounted cameras.">
 <meta property="og:title" content="MILLI Everyday">
-<meta property="og:description" content="Six daily tasks through the robot’s own cameras.">
-<meta property="og:image" content="https://milli-project.github.io/everyday/operation/dual_piper/lens/left_wrist.png">
+<meta property="og:description" content="30 scenes, six robots, 180 selected simulation replays.">
+<meta property="og:image" content="https://milli-project.github.io/everyday/library/wall.webp">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wall.css">
+<link rel="stylesheet" href="library.css">
 <script defer src="record.js"></script>
 <script defer src="contact/samples.js"></script>
 <script defer src="contact-ui.js"></script>
-<script defer src="app.js"></script>
+<script defer src="library/catalog.js"></script>
+<script defer src="wall.js"></script>
+<script defer src="library.js"></script>
+<script defer src="app.js?v=library-1"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -47,6 +52,7 @@
  <nav id="rail"></nav>
 </main>
 <footer class="wrap" id="foot"></footer>
+<dialog id="screening" aria-labelledby="clip-title"></dialog>
 <dialog id="zoom">
  <div class="lightbox">
   <img alt="" id="zoomImage">

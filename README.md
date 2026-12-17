@@ -20,7 +20,7 @@ MILLI defines simulated workcells, initial conditions and physical checks for pr
 
 Tasks can involve multiple capabilities. Mounting includes two preparation steps marked with open circles. The examples above are individual conditions within their respective tasks. The complete set of required checks determines a trial’s outcome.
 
-**[MILLI Everyday preview](https://milli-project.github.io/everyday/?lang=en)** · Six daily tasks on six robots. Compare the same onboard cameras at home and during assembly, inspect the reference outcomes, or watch the fixed-camera replays. [Run these tasks](https://github.com/milli-project/MILLI/blob/main/docs/everyday.md). The preview is separate from the v1.0 scores.
+**[MILLI Everyday film library](https://milli-project.github.io/everyday/?lang=en#library)** · Explore 180 selected simulation replays across 30 scenes and six robots. Watch a [keycap installation from two angles](https://milli-project.github.io/everyday/?lang=en#library/keycap/ac/split), or [compare six robots pruning a pothos](https://milli-project.github.io/everyday/?lang=en#library/yellow-leaf/ac/compare). The original six tasks retain their onboard views, motion breakdowns and results. Everyday is separate from the v1.0 scores. [Task definitions](https://github.com/milli-project/MILLI/blob/1149261fe2001ab1c94d9d094a2b4ce03121526f/docs/everyday-extension.md) · [Media notes](docs/everyday/READ-ME.txt)
 
 ## Explore the benchmark
 
@@ -73,7 +73,7 @@ GitHub Pages serves `main/docs` without a build step or analytics. Three.js, Ins
 
 ## 中文说明
 
-[**MILLI Everyday 预览**](https://milli-project.github.io/everyday/?lang=zh)新增六项生活任务，每项提供六种本体的机载画面。可对照待机与操作时刻，查看分项判决并观看固定机位回放。[运行指南](https://github.com/milli-project/MILLI/blob/main/docs/everyday.zh-CN.md)。本预览单独记录结果。
+[**MILLI Everyday 精细操作影像库**](https://milli-project.github.io/everyday/?lang=zh#library)收录了 30 个生活场景、6 种机器人各一条仿真回放，共 180 条。可以[从两个视角看键帽安装](https://milli-project.github.io/everyday/?lang=zh#library/keycap/ac/split)，也可以[对比六种机器人怎样摘掉绿萝黄叶](https://milli-project.github.io/everyday/?lang=zh#library/yellow-leaf/ac/compare)。原版六项仍可查看机载画面、动作拆解和逐项结果。生活任务与 v1.0 分开记录。[任务定义与图纸来源](https://github.com/milli-project/MILLI/blob/1149261fe2001ab1c94d9d094a2b4ce03121526f/docs/everyday-extension.zh-CN.md) · [影像说明](docs/everyday/READ-ME.txt)
 
 [v1.0 登记表](docs/data/registry.csv)覆盖 15 个工位、33 项任务和 45 个任务与本体组合。948 条配置中有 934 条可运行，9 条因视野不足、5 条因未找到可用逆解而排除。688 条基础配置对应 388 组初态。246 条扩展配置单独统计。AC-One 覆盖全部任务，网线、USB-C、USB-A 和 ICSP 排针还支持 PiPER、L5、Panda。
 

@@ -17,6 +17,7 @@ const camerasText={head:['Head','头部'],left_wrist:['Left wrist','左腕'],rig
 const state={cell:1,robot:'ac',task:0,camera:'head',drive:'auto',base:false,search:'',axis:''};
 
 const fmt=n=>('0'+n).slice(-2);
+let everydayReel;
 let lang='en';
 const loc=new URL(location.href);
 try{lang=localStorage.getItem('milli.lang')==='zh'?'zh':'en'}catch(_){}
@@ -732,7 +733,15 @@ $$('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>copy(btn)));
 function translate(){
   document.documentElement.lang=t('en','zh-CN');
   const everyday=$('#everyday-preview');
-  if(everyday)everyday.href='./everyday/'+(location.protocol==='file:'?'index.html':'')+'?lang='+lang;
+  if(everyday){
+    const libraryURL=()=>'./everyday/'+(location.protocol==='file:'?'index.html':'')+'?lang='+lang+'#library';
+    everyday.href=libraryURL();
+    if(everydayReel) everydayReel.setLanguage(zh());
+    else if(window.MilliWall) everydayReel=window.MilliWall($('#home-reel'),{
+      zh:zh(),base:'./everyday/library/',
+      href:(key,arm,mode)=>libraryURL()+'/'+[key,arm,mode].join('/')
+    });
+  }
   document.title=t('MILLI · A Benchmark for Fine-Grained Robotic Manipulation','MILLI · 机器人精细操作评测基准');
   $('#language').textContent=t('中文','EN');$('#language').lang=t('zh-CN','en');
   $('#language').setAttribute('aria-label',t('用中文阅读','Read in English'));
