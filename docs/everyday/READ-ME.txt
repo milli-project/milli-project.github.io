@@ -1,14 +1,10 @@
-MILLI Everyday  ·  精细操作影像库
+MILLI  ·  日常任务录像资料
 30 个生活场景  /  6 种机器人  /  180 条仿真回放
 
-在浏览器中打开 index.html。视频墙每组显示 18 条，共 10 组。
-点画面看完整回放，点下方短线切换组别。开启系统的减少动态效果
-选项后，视频墙会先显示静帧。页面支持离线浏览，外部链接需要联网。
-
-在回放索引按类别、机器人或记录类型筛选。每条回放可切换全景、特写
-与双视角。六机对比从同一时刻起播，较短的片段结束后停在最后一帧。
-点选某个机器人可查看该次动作的关键时刻和判据。按 K 切换播放，
-方向键左右跳转两秒，逗号和句点逐帧查看，按 Esc 退出。
+从主站的任务库打开任意一项。选择机器人、视角和播放速度，拖动时间轴
+或按逗号、句点逐帧查看。点“对比”选择另一项任务，或同时查看该任务
+的所有机器人。旧网址仍会转到同一任务。
+https://milli-project.github.io/?lang=zh#library
 
 24 项扩展场景加上原版 6 项。每组展示一条使用已知物体位姿的
 MuJoCo 仿真轨迹。其中 43 条来自相同初始布局下的复测。MagSafe 3
@@ -18,38 +14,19 @@ MuJoCo 仿真轨迹。其中 43 条来自相同初始布局下的复测。MagSaf
 参数采用公开资料和仿真假设。图纸、估计尺寸及限制见
 https://github.com/milli-project/MILLI/blob/1149261fe2001ab1c94d9d094a2b4ce03121526f/docs/everyday-extension.zh-CN.md
 
-原版六项的独立记录  ·  v1.3.0-rc.2  /  everyday-1
-
-任务回放  每项一段仿真视频。单击动作名称可定位到该步。每段只用一个
-          评测结束后选定的固定机位，策略无法接收这个机位。
-机载视角  先选本体，再选待机或操作中。待机是复位时的机载观测，
-          操作中按同一台机器人的记录状态重绘。两组使用相同的机载光学
-          参数、材质和场景。单臂提供头部与手腕，双臂提供头部和两腕。
-逐项结果  选择格子查看测量与运行命令。失败案例保留原判决。36 组已知
-          位姿参考动作各一次，另有六次 AC-One 反例。没有训练策略。
-          请勿把这些记录当成算法成功率或实机验证。
-
-耳机任务  切换到 AirPods Pro 可拖动受力曲线、定位峰值，并导出 2 kHz
-          的仿真载荷记录。默认值尚无实物测力验证，模板中不含实测值。
-          见 https://github.com/milli-project/MILLI/blob/v1.3.0-rc.2/docs/airpods-pro.zh-CN.md
-
-源码与运行说明
+原版六项 · v1.3.0-rc.2  /  everyday-1
+旧版资料包含机载观察、回放、原生判据和载荷采样，适用旧采集条件。
+仿真载荷采用假设参数，未经实物测力验证。
 https://github.com/milli-project/MILLI/blob/v1.3.0-rc.2/docs/everyday.zh-CN.md
 
-
-MILLI Everyday film library
+MILLI · Everyday replay data
 30 scenes  /  6 robots  /  180 simulated replays
 
-Open index.html in a browser and select EN. Choose any tile to play a full
-run or use the ten segments below the wall to switch groups of 18. Reduced
-motion starts the wall on a still frame. Only external links require a network.
-
-Search for a task or robot and filter the results. The player offers wide,
-close and paired views. Compare six starts all robots together. Shorter runs
-hold their last frame. Select a robot to see its timeline and measurements.
-K toggles playback. Left and right skip two seconds. Use comma and period to
-step one frame or Shift and an arrow key to change runs. Escape closes the
-player. A link such as #library/keycap/ac/split opens a specific view.
+Open the task library, select a robot and choose a view or playback speed.
+With the player focused, press comma or period to step by one frame.
+Compare two tasks or select all robots for the same task. Legacy links
+now open the corresponding task in the shared library.
+https://milli-project.github.io/?lang=en#library
 
 The 24 additional scenes and original six tasks are separate from v1.0.
 Each pair has one selected MuJoCo simulation with known object poses.
@@ -62,18 +39,9 @@ https://github.com/milli-project/MILLI/blob/1149261fe2001ab1c94d9d094a2b4ce03121
 
 Original six tasks  ·  v1.3.0-rc.2  /  everyday-1
 
-Replays    One fixed observer per completed simulation. Click a motion to seek.
-Cameras    Choose the robot, then Home or In motion. Home shows the observation
-           at reset. In motion uses the same onboard optics and a recorded
-           state. No external viewpoint is supplied to the policy.
-Results    Select a cell for measurements and commands. There is one reference
-           example per task and robot, plus six AC-One negative controls.
-           The controller used known poses. These trials cannot estimate
-           policy success rates or establish hardware performance.
-
-AirPods Pro    Drag a trace or jump to its peak. Download raw 2 kHz loads,
-               parameters and a blank measurement template from the replay.
-               Default loads are estimates without physical measurements.
+The historical files include onboard views, original trial results and
+load traces. Contact forces use simulated parameters without physical
+validation. See the original experiment notes for recording conditions.
 
 All pictured mechanisms are simulations. Some camera mounts, optical settings,
 peripheral inertias and driving parameters are simulation choices.

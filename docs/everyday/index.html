@@ -1,63 +1,19 @@
 <!doctype html>
-<html lang="zh-Hans">
-<head>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>MILLI Everyday · 日常精细操作</title>
-<meta name="description" content="Explore 180 selected simulation replays across 30 everyday scenes and six robots. Compare grippers up close or inspect the original six tasks from mounted cameras.">
-<meta property="og:title" content="MILLI Everyday">
-<meta property="og:description" content="30 scenes, six robots, 180 selected simulation replays.">
-<meta property="og:image" content="https://milli-project.github.io/everyday/library/wall.webp">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="wall.css">
-<link rel="stylesheet" href="library.css">
-<script defer src="record.js"></script>
-<script defer src="contact/samples.js"></script>
-<script defer src="contact-ui.js"></script>
-<script defer src="library/catalog.js"></script>
-<script defer src="wall.js"></script>
-<script defer src="library.js"></script>
-<script defer src="app.js?v=library-1"></script>
-</head>
-<body>
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8a1.4 1.4 0 0 1 2.1-1.2l12 7.2a1.4 1.4 0 0 1 0 2.4l-12 7.2A1.4 1.4 0 0 1 6 19.2Z"/></symbol>
-<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.8" d="M7.7 5v14M16.3 5v14"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m3-7 1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.3A8.9 8.9 0 0 1 9.7 3.6a8.7 8.7 0 1 0 10.7 10.7Z"/></symbol>
-<symbol id="i-open" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M4 15v5h5m6 0h5v-5m0-6V4h-5"/></symbol>
-<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
-<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-<symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
-<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-</svg>
-<header class="bar">
- <div class="wrap topline">
-  <a class="brand" href="https://milli-project.github.io/"><img src="wordmark.svg" alt="MILLI"><span>Everyday</span></a>
-  <nav id="navigation" aria-label="Section"></nav>
-  <div class="topbuttons">
-   <button id="language"></button><button id="theme"></button>
-   <a class="source" href="https://github.com/milli-project/MILLI" target="_blank" rel="noopener">GitHub <svg><use href="#i-open"/></svg></a>
-  </div>
- </div>
-</header>
-<main class="wrap" id="main">
- <noscript>请在浏览器内启用 JavaScript。Enable JavaScript to view the recordings.</noscript>
- <section id="panel"></section>
- <nav id="rail"></nav>
-</main>
-<footer class="wrap" id="foot"></footer>
-<dialog id="screening" aria-labelledby="clip-title"></dialog>
-<dialog id="zoom">
- <div class="lightbox">
-  <img alt="" id="zoomImage">
-  <div><span></span><button id="closeZoom"><svg><use href="#i-x"/></svg></button></div>
- </div>
-</dialog>
-</body>
+<title>MILLI · Task library</title>
+<link rel="canonical" href="https://milli-project.github.io/">
+<a href="../#library">MILLI · Task library · 任务库</a>
+<script>
+const [,task,arm,mode]=location.hash.slice(1).split('/');
+const root=new URL('../'+(location.protocol==='file:'?'index.html':''),location.href);
+const lang=new URLSearchParams(location.search).get('lang');
+if(lang==='en'||lang==='zh')root.searchParams.set('lang',lang);
+const valid=value=>value&&/^[a-z][a-z0-9_-]*$/.test(value);
+const view={wide:'main',close:'detail',compare:'compare'}[mode];
+root.hash=valid(task)?'workcells/everyday/'+task+'/'+(valid(arm)?arm:'ac')+
+  (typeof view==='string'?'?view='+view:''):'library';
+location.replace(root.href);
+</script>
 </html>
