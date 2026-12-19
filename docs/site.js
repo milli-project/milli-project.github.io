@@ -892,6 +892,17 @@ for(const event of ['pointerout','focusout']){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
 motion.addEventListener('change',()=>{if(motion.matches)stopPreview()});
 
+const rail=$('.index-list');
+function revealSelectedTask(){
+  const active=$('#stations [aria-pressed=true]');
+  if(!active?.offsetHeight)return;
+  const top=active.offsetTop-$('.search').offsetHeight;
+  if(top<rail.scrollTop||active.offsetTop+active.offsetHeight>rail.scrollTop+rail.clientHeight)
+    rail.scrollTop=Math.max(0,top-rail.clientHeight*.25);
+}
+// A shorter task, a collapsed panel or a smaller window can hide the selected row.
+if(window.ResizeObserver)new ResizeObserver(revealSelectedTask).observe(rail);
+
 let railKey;
 function list(){
   stopPreview();
@@ -923,12 +934,7 @@ function list(){
       <img alt="" loading="lazy" src="${still(row,state.arm||'ac')}"><span><small>${domainName(row.domain)}</small>${escape(taskName(row))}</span><span class="row-mark"></span>
       </button>`).join(''))||`<p class="empty">${t('No matching tasks.','没有匹配的任务。')} <button class="link" id="clear-search">${t('Reset filters','清除筛选')}</button></p>`;
   }
-  const active=$('#stations [aria-pressed=true]');
-  if(active&&active.offsetHeight){
-    const rail=$('.index-list'),top=active.offsetTop-$('.search').offsetHeight;
-    if(top<rail.scrollTop||active.offsetTop+active.offsetHeight>rail.scrollTop+rail.clientHeight)
-      rail.scrollTop=Math.max(0,top-rail.clientHeight*.25);
-  }
+  revealSelectedTask();
 }
 function resetFilters(){
   state.grid=false;state.page=0;

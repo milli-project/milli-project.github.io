@@ -48,6 +48,34 @@ async function checkCriteria(page, tasks, lang) {
   }
 }
 
+async function checkTaskLayout(page) {
+  const viewport = page.viewportSize();
+  if (viewport.width <= 760) return;
+  const checkHeight = async () => {
+    const {row, list, detail, content} = await page.locator('.catalog-body').evaluate(body => {
+      const rail = body.querySelector('.index-list');
+      return {row: body.offsetHeight, list: rail.offsetHeight,
+        detail: body.querySelector('#viewer').offsetHeight, content: rail.scrollHeight};
+    });
+    assert(detail > 0 && content > list, 'The full task index must scroll independently');
+    assert.equal(row, detail, 'The task list must not extend the page below the details');
+    assert(list <= detail, 'The task list must fit beside the current task');
+  };
+  await page.setViewportSize({width: viewport.width, height: 2500});
+  await checkHeight();
+  const checks = page.locator('#viewer > .gates > summary');
+  await checks.click();
+  await checkHeight();
+  await checks.click();
+  await checkHeight();
+  await page.setViewportSize(viewport);
+  await page.waitForFunction(() => {
+    const active = document.querySelector('#stations [aria-pressed=true]').getBoundingClientRect();
+    return active.top >= document.querySelector('.search').getBoundingClientRect().bottom - 1 &&
+      active.bottom <= document.querySelector('.index-list').getBoundingClientRect().bottom + 1;
+  });
+}
+
 async function check(page, lang) {
   const root = base + '?lang=' + lang;
   const count = selector => page.locator(selector).count();
@@ -147,8 +175,10 @@ async function check(page, lang) {
   await click('.measure-card a');
   await page.waitForSelector('#viewer .task-film');
   assert.equal(await active(), 'lens');
+  await checkTaskLayout(page);
   await page.goto(root + '#workcells/5/0/ac/head');
   await page.waitForSelector('#viewer .task-film');
+  await checkTaskLayout(page);
   await click('.reset-panel summary');
   await page.waitForSelector('#blowup');
   assert.equal(await active(), 'icsp');
