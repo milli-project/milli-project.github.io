@@ -8,16 +8,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MILLI">
 <meta property="og:title" content="MILLI · A Benchmark for Fine-Grained Robotic Manipulation">
-<meta property="og:description" content="Mounting, Insertion, Locking, Loosening and Inspection. Explore the task definitions and physical metrics behind 33 robot manipulation tasks.">
+<meta property="og:description" content="Mounting, Insertion, Locking, Loosening and Inspection. Explore 63 Industrial and Everyday tasks with six robots and one evaluation protocol.">
 <meta property="og:url" content="https://milli-project.github.io/">
-<meta property="og:image" content="https://milli-project.github.io/assets/share.png?v=public-1">
+<meta property="og:image" content="https://milli-project.github.io/assets/share.png?v=replay-2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="MILLI is a simulation benchmark with five capabilities, 15 workcells and 33 fine-grained manipulation tasks. Browse each task, its physical criteria and the matched evaluation cases.">
+<meta name="description" content="Explore 63 robotic manipulation tasks across Industrial and Everyday. Compare five capabilities, six robots and 225 supported task–robot combinations.">
 <title>MILLI · A Benchmark for Fine-Grained Robotic Manipulation</title>
 <link rel="icon" href="./mark.svg?v=b3-1" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?v=everyday-2">
+<link rel="stylesheet" href="./everyday/wall.css">
+<link rel="stylesheet" href="./site.css?v=points-2">
 <script defer src="./data/records.js?v=mounted-1"></script>
 <script defer src="./assets/model/anchors.js"></script>
 <script defer src="./catalog.js?v=metrics-1"></script>
@@ -25,15 +26,21 @@
 <script defer src="./data/release.js?v=mounted-1"></script>
 <script defer src="./data/measures.js"></script>
 <script defer src="./research.js?v=native-12"></script>
-<link rel="stylesheet" href="./everyday/wall.css">
-<script defer src="./everyday/library/catalog.js"></script>
-<script defer src="./everyday/wall.js"></script>
-<script defer src="./site.js?v=everyday-2"></script>
+<script defer src="./everyday/library/catalog.js?v=archive-2"></script>
+<script defer src="./data/unified.js?v=3"></script>
+<script defer src="./data/rules-en.js?v=2"></script>
+<script defer src="./data/replays.js?v=2"></script>
+<script defer src="./data/mosaic.js"></script>
+<script defer src="./everyday/wall.js?v=mosaic-1"></script>
+<script defer src="./site.js?v=points-1"></script>
 
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprites" aria-hidden="true">
 <defs>
+<symbol id="back-frame" viewBox="0 0 24 24"><path d="M5 5v14M19 5L9 12l10 7z"/></symbol>
+<symbol id="next-frame" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 3.8v16.4L20.8 12z" stroke="none" fill="currentColor"/></symbol>
 <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
 <symbol id="cinema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.8 7.9v8.2l7.1-4.1z" stroke="none" fill="currentColor"/></symbol>
@@ -54,7 +61,7 @@
 <symbol id="next" viewBox="0 0 24 24"><path d="m9.2 5 6.8 7-6.8 7"/></symbol>
 </defs>
 </svg>
-<a class="skip" href="#workcells" data-zh="跳至工位索引">Skip to workcells</a>
+<a class="skip" href="#workcells" data-zh="跳至任务库">Skip to tasks</a>
 <header class="mast">
  <div class="wrap bar">
   <a class="brand" href="#top" aria-label="MILLI"><img alt="MILLI" src="wordmark-small.svg?v=b3-1" width="109" height="48"></a>
@@ -63,7 +70,7 @@
    <a href="#capabilities" data-zh="能力与指标">Capabilities</a>
    <a href="#workcells" data-zh="任务">Tasks</a>
    <a href="#environments" data-zh="仿真环境">Environments</a>
-   <a href="#protocol" data-zh="评测协议">Protocol</a>
+   <a href="#protocol" data-zh="评分">Scoring</a>
    <a href="#resources" data-zh="资料">Resources</a>
   </nav>
   <div class="nav-edge">
@@ -78,46 +85,46 @@
   <div class="intro">
    <h1 id="main-title"><img class="study" src="wordmark.svg?v=b3-1" alt="MILLI" width="204" height="96" fetchpriority="high"><span class="subject" data-zh="机器人精细操作评测基准">A Benchmark for Fine-&#8288;Grained Robotic Manipulation</span></h1>
    <div class="byline" id="byline" hidden></div>
-   <p class="scope-line" data-zh="MILLI v1.0 通过 15 个仿真工位的 33 项任务，评测五种精细操作能力。">MILLI v1.0 covers 33 tasks across 15 simulated workcells and five manipulation capabilities.</p>
+   <p class="scope-line" data-zh="工业与日常场景共 63 项任务，覆盖 6 种机器人和 5 项操作能力。">63 tasks across Industrial and Everyday, spanning six robots and five manipulation capabilities.</p>
    <div class="actions">
-    <a class="action solid" target="_blank" rel="noopener" href="data/MILLI-report.pdf?v=public-1"><svg class="ico"><use href="#file"/></svg><span class="brief-long" data-zh="指标手册">Metric guide</span><span class="brief-short" data-zh="手册">Guide</span></a>
-    <a class="action" href="#matrix"><svg class="ico"><use href="#dots"/></svg><span data-zh="任务矩阵">Task matrix</span></a>
-    <button class="action watch" id="watch" data-film="0"><svg class="ico"><use href="#cinema"/></svg><span data-zh="仿真视频">Videos</span></button>
+    <a class="action solid" href="#library"><svg class="ico"><use href="#cinema"/></svg><span data-zh="浏览任务库">Task library</span></a>
+    <a class="action" href="#matrix"><svg class="ico"><use href="#dots"/></svg><span data-zh="能力矩阵">Task matrix</span></a>
+    <a class="action" href="#protocol"><svg class="ico"><use href="#book"/></svg><span data-zh="评分">Scoring</span></a>
     <a class="action" href="#resources"><svg class="ico"><use href="#db"/></svg><span data-zh="公开数据">Data</span></a>
     <a class="action" href="#cite"><svg class="ico"><use href="#ref"/></svg><span data-zh="引用">BibTeX</span></a>
    </div>
   </div>
-  <div class="everyday-entry">
-   <div class="entry-line">
-    <div class="entry-name"><span>MILLI <em>Everyday</em></span><span data-zh="30 个场景 · 6 种机器人 · 180 条仿真回放">30 scenes · 6 robots · 180 simulation replays</span></div>
-    <a class="text-link" id="everyday-preview" href="./everyday/?lang=en#library"><span data-zh="进入影像库">Explore the library</span><svg class="ico" aria-hidden="true"><use href="#next"/></svg></a>
-   </div>
-   <div id="home-reel" role="region"></div>
-  </div>
+  <div id="mosaic" role="group"></div>
  </section>
  <section class="capabilities wrap" id="capabilities" aria-label="Capabilities and metrics">
   <div class="axis-tabs" id="axis-tabs" role="tablist" aria-label="Capabilities"></div>
   <div id="metric-panel" role="tabpanel" tabindex="0"></div>
-  <details id="matrix" class="matrix">
-   <summary><span data-zh="查看 33 项任务的能力矩阵">View the capability matrix for all 33 tasks</span><i class="plus"></i></summary>
+  <section id="matrix" class="matrix" aria-labelledby="matrix-h">
+   <h2 id="matrix-h" data-zh="能力矩阵 · 全部 63 项任务">Capability matrix · All 63 tasks</h2>
    <div id="matrix-content"></div>
-  </details>
+  </section>
  </section>
  <section class="wrap block catalog" id="workcells" aria-labelledby="work-h">
   <div class="section-start">
-   <h2 id="work-h" data-zh="任务与工位">Task collection</h2>
-   <p data-zh="按能力选择任务，查看目标、物理判据和对应的评测用例。同一任务可以覆盖多种能力。各项阈值仅适用于注明的任务版本。">Choose a capability to find tasks, their physical checks and the corresponding evaluation cases. Tasks can involve several capabilities. Each limit applies to the specified task version.</p>
+   <h2 id="work-h" data-zh="任务库">Task collection</h2>
+   <p data-zh="对比仿真回放，逐帧查看操作与每项任务的评分判据。录像包含未通过全部检查的尝试。">Compare simulation replays, step through individual frames and inspect each task’s scoring rules. These examples include unsuccessful attempts.</p>
   </div>
   <div id="filters">
-   <label for="axis-filter" data-zh="能力维度">Capability</label>
+   <div id="domains" class="segments" role="group"></div>
    <div class="selector"><select id="axis-filter"></select></div>
+   <div class="selector"><select id="robot-filter"></select></div>
    <output id="coverage"></output>
+   <div class="segments" role="group" id="layout">
+    <button type="button" data-layout="grid"><svg class="ico" aria-hidden="true"><use href="#dots"/></svg><span data-zh="影像">Gallery</span></button>
+    <button type="button" data-layout="detail"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span data-zh="详情">Details</span></button>
+   </div>
   </div>
   <div class="catalog-body">
    <div class="index-list">
     <label class="search"><svg class="ico"><use href="#magnify"/></svg><input type="search" id="find" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off" spellcheck="false"><output id="matches"></output></label>
-    <div class="selector phone"><select id="phone-stations" aria-label="Workcell"></select></div>
+    <div class="selector phone"><select id="phone-stations" aria-label="Task"></select></div>
     <div id="stations"></div>
+    <div id="page-nav" hidden></div>
    </div>
    <div class="viewer" id="viewer"></div>
   </div>
@@ -147,82 +154,180 @@
  <section class="wrap block environments" id="environments" aria-labelledby="env-heading">
   <div class="section-start">
    <h2 id="env-heading" data-zh="仿真环境与机器人">Environments and robots</h2>
-   <p data-zh="AC-One 覆盖全部 15 个工位。网线、USB-C、USB-A 和 ICSP 排针还支持 PiPER、L5 和 Panda。可在工位中切换本体与机载视角。">AC-One covers all 15 workcells. RJ45, USB-C, USB-A and ICSP also support PiPER, L5 and Panda. Switch robots in these workcells to compare their onboard views.</p>
+   <p data-zh="AC-One 支持全部 63 项任务。选择机器人查看它支持的任务，也可以在同一场景下对比不同机器人的演示。">AC-One supports all 63 tasks. Select a robot to explore its tasks, or compare recordings of different robots in the same setting.</p>
   </div>
+  <div id="robot-coverage"></div>
   <figure class="examples" aria-label="Simulation examples">
    <div class="examples-grid" id="examples-grid"></div>
    <figcaption>
     <div class="switcher" role="group" aria-label="Simulation gallery">
-     <button type="button" aria-controls="examples-grid" data-set="tasks" aria-pressed="true" data-zh="仿真任务">Simulation tasks</button>
-     <button type="button" aria-controls="examples-grid" data-set="robots" aria-pressed="false" data-zh="同一任务，四种机器人">One task, four robots</button>
+     <button type="button" aria-controls="examples-grid" data-set="tasks" aria-pressed="true" data-zh="跨场景演示">Both settings</button>
+     <button type="button" aria-controls="examples-grid" data-set="robots" aria-pressed="false" data-zh="网线 · 4 种机器人">RJ45 · 4 robots</button>
+     <button type="button" aria-controls="examples-grid" data-set="lens" aria-pressed="false" data-zh="镜头 · 6 种机器人">Lens · 6 robots</button>
     </div>
     <button type="button" id="motion" class="icon-btn" aria-label="Pause previews"><svg class="ico"><use href="#stop"/></svg></button>
    </figcaption>
   </figure>
    <div class="control-study" id="matched-media" hidden></div>
  </section>
+ <!-- Evaluation and resources -->
  <section class="wrap block protocol" id="protocol" aria-labelledby="protocol-h">
   <div class="section-start">
-   <h2 id="protocol-h" data-zh="评测协议">Evaluation protocol</h2>
-   <p data-zh="33 项任务与 4 种本体形成 45 个组合。登记的 948 条配置中，934 条可运行。其余 14 条因视野不足或逆解不可用而排除，不计入评分。">Across 33 tasks and four robots, MILLI supports 45 task–robot combinations. Of 948 registered configurations, 934 are runnable. Scoring excludes nine with insufficient visibility and five without a feasible inverse kinematics solution.</p>
+   <h2 id="protocol-h" data-zh="统一评分">Unified scoring</h2>
+   <p data-zh="工业与日常的 63 项任务共用一套评分规则。">All 63 Industrial and Everyday tasks use the same scoring rules.</p>
   </div>
-  <div class="release-splits">
+  <div id="evaluation">
+   <div class="score-equations">
+    <div>
+     <h3 data-zh="MILLI 分数">MILLI score</h3>
+     <math display="block" data-equation="milli"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>𝒟</mi><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>d</mi><mo>∈</mo><mi>𝒟</mi></mrow></munder><mspace width=".19em"></mspace><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>𝒯</mi><mi>d</mi></msub><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><msub><mi>𝒯</mi><mi>d</mi></msub></mrow></munder><mspace width=".12em"></mspace><msub><mi>B</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub></math>
+     <div class="symbols"><span><math><mi>𝒟</mi></math> <span data-zh="参评能力">Covered skills</span></span>
+       <span><math><msub><mi>𝒯</mi><mi>d</mi></msub></math> <span data-zh="考查能力 d 的任务">Tasks using skill d</span></span></div>
+    </div>
+    <div>
+     <h3 data-zh="严格通过率">Strict success rate</h3>
+     <math display="block" data-equation="strict"><mi>R</mi><mo>=</mo><mfrac><mrow><mn>100</mn><mo>%</mo></mrow><mrow><mo>|</mo><mi>𝒯</mi><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>𝒯</mi></mrow></munder><mspace width=".19em"></mspace><mfrac><msub><mi>P</mi><mi>t</mi></msub><msub><mi>N</mi><mi>t</mi></msub></mfrac></math>
+     <div class="symbols"><span><math><msub><mi>P</mi><mi>t</mi></msub></math> <span data-zh="严格通过回合数">Strict passes</span></span>
+       <span><math><msub><mi>N</mi><mi>t</mi></msub></math> <span data-zh="计划回合数">Planned episodes</span></span></div>
+    </div>
+   </div>
+   <div class="score-derivation">
+    <div class="derivation" id="score-check">
+     <h3 data-zh="判据分">Check credit</h3>
+     <div class="expressions">
+      <math display="block" data-equation="credit"><msub><mi>p</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mo>=</mo><mo>{</mo><mtable columnalign="left left">
+        <mtr><mtd><mn>100</mn></mtd><mtd><mtext data-zh="通过">Pass</mtext></mtd></mtr>
+        <mtr><mtd><mi mathvariant="normal">min</mi><mo>⁡</mo><mo>(</mo><mn>95</mn><mo>,</mo><mspace width=".08em"></mspace><mn>100</mn><msub><mi>r</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mo>)</mo></mtd><mtd><mtext data-zh="未通过，进度可测">Partial credit</mtext></mtd></mtr>
+        <mtr><mtd><mn>0</mn></mtd><mtd><mtext data-zh="其余失败项">Other failures</mtext></mtd></mtr>
+       </mtable></math>
+     </div>
+     <div class="symbols"><span><math><msub><mi>r</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math> <span data-zh="实测进度">Measured progress</span></span>
+       <span data-zh="未到达的判据得零分。">Unreached checks earn zero.</span></div>
+    </div>
+    <div class="derivation" id="score-component">
+     <h3 data-zh="分项上限">Milestone cap</h3>
+     <div class="expressions">
+      <math display="block" data-equation="milestone"><msub><mi>M</mi><mi>e</mi></msub><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>c</mi><mo>∈</mo><msub><mi>ℳ</mi><mi>t</mi></msub></mrow></munder><mspace width="0.2em"></mspace><msub><mi>p</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub></math>
+      <math display="block" data-equation="component"><msub><mi>X</mi><mrow><mi>e</mi><mi>g</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">min</mi><mo>⁡</mo><mo>(</mo><mspace width=".14em"></mspace><msub><mi>M</mi><mi>e</mi></msub><mo>,</mo><mspace width=".15em"></mspace><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>𝒞</mi><mi>g</mi></msub><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><msub><mi>𝒞</mi><mi>g</mi></msub></mrow></munder><mspace width=".12em"></mspace><msub><mi>p</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mspace width=".16em"></mspace><mo>)</mo></math>
+     </div>
+     <div class="symbols"><span><math><msub><mi>ℳ</mi><mi>t</mi></msub></math> <span data-zh="动作里程碑">Action milestones</span></span>
+       <span><math><msub><mi>𝒞</mi><mi>g</mi></msub></math> <span data-zh="第 g 组判据">Checks in group g</span></span>
+       <span data-zh="未通过运动安全检查时，回合得零分。">Unsafe motion sets the episode score to zero.</span></div>
+    </div>
+    <div class="derivation" id="score-episode">
+     <h3 data-zh="回合分">Episode score</h3>
+     <div class="expressions">
+      <math display="block" data-equation="blend"><msub><mi>b</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mo>{</mo><mtable columnalign="left left">
+        <mtr><mtd><mn>0.8</mn><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub><mo>+</mo><mn>0.2</mn><msub><mi>X</mi><mrow><mi>e</mi><mi>o</mi></mrow></msub></mtd><mtd><mtext data-zh="有操作判据">With operations</mtext></mtd></mtr>
+        <mtr><mtd><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></mtd><mtd><mtext data-zh="无操作判据">Otherwise</mtext></mtd></mtr>
+       </mtable></math>
+      <math display="block" data-equation="episode"><msub><mi>E</mi><mi>e</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>𝒟</mi><mi>t</mi></msub><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒟</mi><mi>t</mi></msub></mrow></munder><mspace width=".12em"></mspace><msub><mi>b</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math>
+     </div>
+     <div class="symbols"><span><math><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math> <span data-zh="能力分">Skill score</span></span>
+       <span><math><msub><mi>X</mi><mrow><mi>e</mi><mi>o</mi></mrow></msub></math> <span data-zh="质量与外部验收分">Quality and verification</span></span></div>
+    </div>
+    <div class="derivation" id="score-task">
+     <h3 data-zh="任务均分">Task averages</h3>
+     <div class="expressions">
+      <math display="block" data-equation="task-skill"><msub><mi>B</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>t</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>t</mi></msub></munderover><mspace width=".15em"></mspace><msub><mi>b</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math>
+      <math display="block" data-equation="task"><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>t</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>t</mi></msub></munderover><mspace width=".15em"></mspace><msub><mi>E</mi><mi>e</mi></msub></math>
+     </div>
+     <div class="symbols"><span><math><msub><mi>B</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub></math> <span data-zh="任务内各能力综合分">Score per skill</span></span>
+       <span><math><msub><mi>S</mi><mi>t</mi></msub></math> <span data-zh="任务总分">Overall task score</span></span></div>
+    </div>
+   </div>
+   <div class="score-links">
+    <a class="text-link" id="protocol-guide" href="https://github.com/milli-project/MILLI/blob/main/docs/evaluation.md" target="_blank" rel="noreferrer" data-zh="评测与报告指南">Evaluation guide</a>
+    <a class="text-link" id="points-source" href="https://github.com/milli-project/MILLI/blob/main/milli_eval/points.py" target="_blank" rel="noreferrer">milli.points/1</a>
+    <a class="text-link" id="points-tests" href="https://github.com/milli-project/MILLI/blob/main/tools/test_points.py" target="_blank" rel="noreferrer" data-zh="评分回归测试">Scoring tests</a>
+   </div>
+  </div>
+  <div id="notes" class="notes">
+   <details id="revised-checks">
+    <summary><span data-zh="哪些物理判据有更新？">Which physical checks have changed?</span><i class="plus"></i></summary>
+    <ul class="revised-rules">
+     <li><b data-zh="日常任务 · 30 项">Everyday · 30 tasks</b><span data-zh="每个物理步都检查接触，另以至少 50 Hz 检查网格。禁止受力自碰撞、非相邻网格自交及穿过开放面。机器人接触、夹指穿入支撑面及场景实体网格的穿入深度均不得超过 1 mm。缺少完整几何证据的旧录像不能证明通过。">Everyday tasks check contact at every physics step and meshes at 50 Hz or faster. Loaded self-contact, intersection of nonadjacent robot meshes and crossings of open surfaces fail the safety check. Robot contact, finger penetration into supports and scene mesh penetration each have a 1 mm limit. Older replays without complete geometry evidence cannot certify a pass.</span></li>
+     <li><b data-zh="RJ45 网线">RJ45</b><span data-zh="插深在 [0, 11.65) mm 时双指各须大于 0.01 N。单指失力每次最多 0.025 ms，累计最多 0.25 ms，前后采样均须在窗内双指夹持且插深不回退。八路触点、锁舌和 2→5 N 回拉仍单独验收。">At depths in [0, 11.65) mm, each finger must exceed 0.01 N. A single finger can dip for up to 0.025 ms at a time and 0.25 ms in total. Both fingers must grip on adjacent in-window samples without depth reversal. All eight contacts, latch and 2→5 N pull are checked independently.</span></li>
+     <li><b data-zh="弹簧端子 · 2 项">Spring terminals · 2 tasks</b><span data-zh="抬升后至插深首次超过 4 mm，至多一个夹面可短时失力，每次最多 0.60 ms，累计最多 1.20 ms，且须恢复。跨越入口的失力按完整时长检查，须小于 0.41 ms。">From lift until depth first exceeds 4 mm, one face may lose grip for up to 0.60 ms at a time and 1.20 ms in total, with recovery. A dip crossing entry must last less than 0.41 ms in full.</span></li>
+     <li><b data-zh="轴承与挡圈 · 2 项">Bearing and circlip · 2 tasks</b><span data-zh="松手后先由三垫连续支承 105 ms。之后至退工具前，单垫可短时降至 0.075 N 或以下，单次最多 0.10 ms，累计最多 0.20 ms，且须恢复。">All three pads must support the part for 105 ms after release. Until withdrawal, one pad may then dip to 0.075 N or less for up to 0.10 ms at a time and 0.20 ms in total, with recovery.</span></li>
+     <li><b data-zh="双销检具">Gauge inspection</b><span data-zh="允许 012、0012、0112、0122 四种触测顺序。抬起超过 4.5 mm 才算另一次触测。每次都须对准并稳定接触 80 ms，峰值力小于 0.665 N。">Allowed visit orders are 012, 0012, 0112 and 0122. Lift more than 4.5 mm between visits. Every visit requires correct targeting, 80 ms of stable contact and peak force below 0.665 N.</span></li>
+     <li><b data-zh="柜门与箱盖 · 4 项">Cabinets and chests · 4 tasks</b><span data-zh="转钥匙后，门或盖的开角须连续 0.30 s 不小于 40°。可扶住或抽出钥匙。内置物品须始终至少部分留在内部，且不得触桌。">After a valid key turn, maintain an opening of at least 40° for 0.30 s. Support or key removal is allowed. Each loose item must remain at least partly inside and clear of the desk throughout.</span></li>
+     <li><b data-zh="耳套安装">Ear tip</b><span data-zh="双指夹住耳机本体，让扣好的耳套抬高超过 6 mm，连续 0.24 s 不接触外物。首个合格采样从零计时，中断即重新计时。">Grip the earbud with both fingers. Lift the attached tip more than 6 mm clear of outside contact for 0.24 s. The first valid sample starts the timer at zero. Any interruption resets it.</span></li>
+    </ul>
+   </details>
+   <details>
+    <summary><span data-zh="缺少证据、未到达和安全停机怎样处理？">What if evidence is missing or motion stops?</span><i class="plus"></i></summary>
+    <p data-zh="PASS 和 FAIL 表示实测结果。NOT_REACHED 表示前置条件未满足，计入端到端失败。N/A 不参与计算。UNKNOWN 和 INVALID 保留计划权重，受影响的分数或通过率暂缺。有效性与运动安全本身不计分。有效回合未通过运动安全检查时，回合分为零。">PASS and FAIL are measured outcomes. NOT_REACHED counts as an end-to-end failure. N/A is excluded. UNKNOWN and INVALID retain their planned weight and withhold affected scores or rates. Validity and motion safety carry no points. A valid episode that fails the motion safety check scores zero.</p>
+   </details>
+   <details>
+    <summary><span data-zh="在哪里核对分数和严格通过率？">Where can I check the two results?</span><i class="plus"></i></summary>
+    <p data-zh="打开 report.html 查看回合与判据。在 evaluation.json 的 summary.scorecard.groups[] 中，milli_score 是过程分，strict_rate 是严格通过率。summary.groups[] 中同名的 milli_score 沿用旧算法，取五项能力通过率的均值乘以 100，须有完整证据、完整时限和全部五项能力。">Open report.html for each episode and check. In evaluation.json, summary.scorecard.groups[] reports the graded milli_score and strict_rate. The earlier milli_score in summary.groups[] averages five capability pass rates and multiplies by 100. It requires full budgets, complete evidence and all five skills.</p>
+   </details>
+   <details>
+    <summary><span data-zh="什么时候可以比较策略？">When can I compare policies?</span><i class="plus"></i></summary>
+    <p data-zh="使用相同的计划、机器人、观测、动作接口和完整时限，注明任务与能力覆盖范围。更新规则后重新生成计划。缺陷件和演示不计分，短测与混合采样只用于诊断。用 score verify 核验计划，用 verify-export 核对证据与媒体，用 audit 重放物理过程。">Match plans, robots, observations, actions and full time budgets. Report task and skill coverage. Regenerate plans after rule changes. Examples and faulty fixtures are excluded. Short runs and mixed sampling rates are diagnostic previews. Check the plan with score verify, evidence with verify-export and physics with audit.</p>
+   </details>
+  </div>
+  <div class="control-study" id="comparisons" hidden></div>
+  <section id="fixed-cases" class="release-splits" aria-labelledby="fixed-title">
+   <h3 id="fixed-title" data-zh="工业固定用例 · v1.0">Industrial fixed cases · v1.0</h3>
+   <p data-zh="下图展示 15 个工业工位的固定测试计划。948 条配置中 934 条可运行，14 条因视野或逆解问题排除。这套计划单独报告，统一协议下的 63 项任务可另选种子和回合数。">This separate schedule covers 15 Industrial workcells. Of 948 registered cases, 934 run and 14 are excluded for visibility or inverse kinematics. The unified 63-task plan lets you choose seeds and episodes independently.</p>
    <h3 data-zh="基础集 · 688 条配置">Base set · 688 configurations</h3>
    <p data-zh="共享起点的子任务归到同组，共有 388 组初态。116 条扰动配置分别与测试集配对。">Subtasks sharing a start are grouped together, giving 388 initial-state groups. Each of the 116 stress cases has a test counterpart.</p>
    <div id="splits" class="splits"></div>
    <h3 data-zh="扩展集 · 246 条可运行配置">Extensions · 246 runnable configurations</h3>
    <p data-zh="USB-C、USB-A 与 ICSP 共有 49 个四本体共享摆位，形成 196 条配置。排针另有 30 条本体专项、12 条公差和 8 条故障件配置。各组分开报告。">Each of 49 shared layouts for USB-C, USB-A and ICSP is available on four robots, giving 196 configurations. ICSP adds 30 robot-specific, 12 tolerance and eight faulty-part cases. Report these groups separately.</p>
    <a href="data/registry.csv" download class="text-link" data-zh="下载完整登记表（含排除原因）">Download the registry with exclusion reasons</a>
-  </div>
-  <section id="evaluation" aria-labelledby="measure-title" class="score-notes">
-   <h3 id="measure-title" data-zh="如何计分">Scoring</h3>
-   <p data-zh="任务版本规定了成功条件。一个回合只有满足该任务的全部必选判据才算成功。按任务、机器人、起点类型和数据划分分别报告通过率。">The task version specifies which checks are required. A trial passes when every required check is satisfied. Report the pass rate separately for each task, robot, start type and split.</p>
-   <div class="formula"><b data-zh="任务通过率">Task pass rate</b><span>=</span><span class="fraction"><span data-zh="通过全部必选判据的回合数">Trials passing all required checks</span><span data-zh="该组规定的全部回合数">All trials required for the group</span></span><span>× 100%</span></div>
-   <p data-zh="只有整组用例全部通过复核，且没有额外记录或诊断回合时，才报告可比较的通过率。配对扰动另列由成功转为失败、由失败转为成功的数量。五个能力标签用于查看任务覆盖范围，不重复计算回合。">Comparable rates require complete, verified groups without extra records or diagnostic runs. For paired perturbations, report pass-to-fail and fail-to-pass counts separately. Capability labels describe coverage. A task with multiple labels contributes each trial only once to its group.</p>
   </section>
-  <div id="notes" class="notes"></div>
-   <div class="control-study" id="comparisons" hidden></div>
  </section>
  <section class="wrap block materials" id="resources" aria-labelledby="resources-h">
   <div class="section-start">
-    <h2 id="resources-h" data-zh="研究资料">Resources</h2>
-    <p><span data-zh="MILLI v1.3.0　先安装">MILLI v1.3.0 · Install</span> <a class="uv-guide" href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noreferrer">uv</a><span data-zh="，解压后运行下方命令提起双销检具。Linux 和 macOS 共用源码包，首次安装需联网。">, then run the bridge lift in the extracted folder. Linux and macOS share a source ZIP. The first install needs internet access.</span></p>
+   <h2 id="resources-h" data-zh="研究资料">Resources</h2>
+   <p><span data-zh="三个平台共用同一份源码包。先安装">All platforms use the same source ZIP. Install</span> <a class="uv-guide" href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noreferrer">uv</a><span data-zh="，再在解压目录中执行对应命令，安装依赖并列出全部 63 项任务。">, then run the commands in the extracted folder to install dependencies and list all 63 tasks.</span></p>
   </div>
   <div class="install-platforms">
     <section aria-labelledby="win-title">
       <h3 id="win-title">Windows <small>x64</small></h3>
-      <p data-zh="在 PowerShell 中运行。包内含预编译动态库，无需 WSL。">Open PowerShell. The archive includes prebuilt DLLs and runs without WSL.</p>
-      <a class="installer" id="win-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 Windows 版">Download for Windows</span><span>ZIP</span></a>
+      <p data-zh="安装 Visual Studio 2022 C++ 桌面开发工具与 Windows SDK，使用 PowerShell。">Use PowerShell with Visual Studio 2022 C++ build tools and the Windows SDK.</p>
+      <a class="installer" id="win-zip" href="https://github.com/milli-project/MILLI/archive/refs/heads/main.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 Windows 版">Download for Windows</span><span>ZIP</span></a>
       <div class="command install"><code id="install-windows">.\install.cmd
-.\milli.cmd demo runs\first</code><button type="button" class="copy-btn" data-copy="install-windows" aria-describedby="win-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
+.\milli.cmd score catalog --unified</code><button type="button" class="copy-btn" data-copy="install-windows" aria-describedby="win-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
     </section>
     <section aria-labelledby="linux-title">
       <h3 id="linux-title">Linux <small>x86-64 · ARM64</small></h3>
       <p data-zh="准备 GCC 和 G++。Ubuntu 24.04 ARM64 可自动在项目内配置 Blender。">Use GCC and G++. On Ubuntu 24.04 ARM64, the installer prepares Blender locally.</p>
-      <a class="installer" id="source-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 Linux 版">Download for Linux</span><span>ZIP</span></a>
+      <a class="installer" id="source-zip" href="https://github.com/milli-project/MILLI/archive/refs/heads/main.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 Linux 版">Download for Linux</span><span>ZIP</span></a>
       <div class="command install"><code id="install-command">bash install.sh
-bash milli demo runs/first</code><button type="button" class="copy-btn" data-copy="install-command" aria-describedby="linux-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
+bash milli score catalog --unified</code><button type="button" class="copy-btn" data-copy="install-command" aria-describedby="linux-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
     </section>
     <section aria-labelledby="mac-title">
       <h3 id="mac-title">macOS <small>Apple Silicon · Intel</small></h3>
       <p data-zh="准备 Apple 命令行工具。Apple 芯片请使用原生 arm64 终端。">Install Apple Command Line Tools. On Apple Silicon, use a native arm64 terminal.</p>
-      <a class="installer" id="mac-zip" href="https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 macOS 版">Download for macOS</span><span>ZIP</span></a>
+      <a class="installer" id="mac-zip" href="https://github.com/milli-project/MILLI/archive/refs/heads/main.zip"><svg class="ico" aria-hidden="true"><use href="#db"/></svg><span data-zh="下载 macOS 版">Download for macOS</span><span>ZIP</span></a>
       <div class="command install"><code id="install-mac">bash install.sh
-bash milli demo runs/first</code><button type="button" class="copy-btn" data-copy="install-mac" aria-describedby="mac-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
+bash milli score catalog --unified</code><button type="button" class="copy-btn" data-copy="install-mac" aria-describedby="mac-title"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
     </section>
   </div>
-  <div id="downloads"></div>
-  <details id="cite"><summary><span data-zh="引用这个研究版本">Cite this research snapshot</span><span>BibTeX</span></summary>
-    <div class="cite-box"><pre id="bib">@misc{milli2026,
-  title = {{MILLI}: Mounting, Insertion, Locking, Loosening,
-           and Inspection in Robotic Assembly},
-  year = {2026},
-  howpublished = {Simulation benchmark, research snapshot},
-  note = {MILLI v1.0 public registry, base pb-15-20261215.1},
-  url = {https://milli-project.github.io/}
-}</pre><button type="button" class="copy-btn" data-copy="bib"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
+  <div id="downloads">
+   <div id="unified-files"></div>
+   <details id="archive">
+    <summary><span data-zh="历史版本与专项资料">Archives and domain resources</span><i class="plus"></i></summary>
+    <h3 data-zh="仿真程序 v1.3.0">Simulator v1.3.0</h3>
+    <p data-zh="旧安装包保留当时的机器人模型。复现本页的统一评测，请使用上方源码。">These packages retain the original robot models. Use the source above to reproduce this catalog and the unified evaluation.</p>
+    <div id="package-files"></div>
+    <h3 data-zh="工业 · v1.0 固定用例">Industrial · v1.0 fixed cases</h3>
+    <p data-zh="15 个工位的 948 条登记配置中有 934 条可运行，14 条因视野或逆解问题排除。固定用例单独评测。688 条基础配置对应 388 组初态，另有 246 条可运行的扩展配置。">The 15 workcells have 934 runnable configurations and 14 exclusions for visibility or inverse kinematics. This separate suite has 688 base configurations across 388 initial states and 246 runnable extensions.</p>
+    <div id="industrial-files"></div>
+    <h3 data-zh="日常 · 回放与试验记录">Everyday · Replays and trial records</h3>
+    <p data-zh="30 项任务各有六种机器人的回放。最早的六项还附有机载视角和逐次试验记录，均为示例。">Each of the 30 tasks has replays for six robots. The first six also include onboard views and individual trial records. These recordings illustrate the tasks.</p>
+    <div id="everyday-files"></div>
+   </details>
+  </div>
+  <details id="cite"><summary><span data-zh="引用本版 MILLI">Cite this MILLI snapshot</span><span>BibTeX</span></summary>
+   <div class="cite-box"><pre id="bib"></pre><button type="button" class="copy-btn" data-copy="bib"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制">Copy</span></button></div>
   </details>
  </section>
+ <!-- End evaluation and resources -->
 </main>
 <footer class="wrap footer"><a href="#top" class="brand"><img src="wordmark-small.svg?v=b3-1" width="109" height="48" alt="MILLI"></a>
   <span data-zh="安装、插接、锁紧、松脱与检验">Mounting, Insertion, Locking, Loosening and Inspection</span>
@@ -232,8 +337,8 @@ bash milli demo runs/first</code><button type="button" class="copy-btn" data-cop
  <div id="modal-body"></div>
 </dialog>
 <noscript><section class="wrap nojs"><h2>Mounting, Insertion, Locking, Loosening and Inspection</h2>
-  <p>MILLI covers 33 tasks at 15 simulated workcells. The interactive views require JavaScript. You can also read the <a href="data/MILLI-report.pdf?v=public-1">bilingual metric guide</a> or download the <a href="data/dimensions.csv">task matrix</a>, <a href="data/metrics.csv">criteria</a> and <a href="data/cases.csv">688 base cases</a> and the <a href="data/registry.csv">full v1.0 registry</a>.</p>
-  <p lang="zh-CN">安装、插接、锁紧、松脱和检验五个能力维度覆盖 33 项任务。可直接查看<a href="data/MILLI-report.pdf?v=public-1#page=4">中文指标手册</a>，下载<a href="data/dimensions.csv">任务矩阵</a>、<a href="data/metrics.csv">判据</a>和<a href="data/cases.csv">基础用例</a>和<a href="data/registry.csv">v1.0 完整登记表</a>。</p>
+  <p>Explore the <a href="data/unified.csv">63-task matrix</a> for Industrial and Everyday and the <a href="https://github.com/milli-project/MILLI/blob/main/docs/evaluation.md">unified evaluation guide</a>. Interactive views require JavaScript.</p>
+  <p lang="zh-CN">下载<a href="data/unified.csv">工业与日常共 63 项任务的能力矩阵</a>，阅读<a href="https://github.com/milli-project/MILLI/blob/main/docs/evaluation.zh-CN.md">统一评测指南</a>。交互视图需要启用 JavaScript。</p>
  </section></noscript>
 </body>
 </html>

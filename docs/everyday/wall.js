@@ -1,11 +1,8 @@
-/* Ten cuts, one video decoder. The desktop halves stack on narrow screens. */
+/* Multiple cuts, one video decoder. The desktop halves stack on narrow screens. */
 (() => {
   'use strict';
   const data = window.MILLI_LIBRARY;
   const names = ['AC-One', 'Dual PiPER', 'Marvin Pro', 'PiPER', 'ARX L5', 'Panda'];
-  const duration = 80 / 25;
-  const count = 18;
-  const cuts = data.wall.length / count;
   const slots = [[1, 0, 2], [5, 1, 2]];
   for (let y = 0; y < 3; y++) {
     for (let x = 0; x < 8; x++) {
@@ -24,6 +21,9 @@
 
   window.MilliWall = function(root, options) {
     const base = options.base || 'library/';
+    const sequence = options.sequence;
+    const duration = sequence ? sequence.frames / sequence.fps : 80 / 25;
+    const cuts = sequence ? sequence.groups.length : data.wall.length / slots.length;
     const mobile = matchMedia('(max-width: 700px)');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const events = new AbortController();
@@ -70,7 +70,7 @@
       else if (cover.complete) draw(cover);
     }
     function labels() {
-      root.setAttribute('aria-label',lang('日常操作视频墙','Everyday video wall'));
+      root.setAttribute('aria-label',lang('任务视频拼图','Task video mosaic'));
       $('.mw-tip span').textContent = lang('点选画面，查看完整回放','Select a clip for the full replay');
       toggle.setAttribute('aria-label',run ? lang('暂停视频墙','Pause video wall') :
         failed ? lang('重试播放','Retry video') : lang('播放视频墙','Play video wall'));
@@ -85,9 +85,11 @@
       if (current === index && !force) return;
       current = index;
       hits.forEach(a => {
-        const [key, arm, close] = data.wall[index * count + Number(a.dataset.shot)];
-        const name = data.scenes[key].name[zh ? 0 : 1];
-        const robot = zh && arm === 'dual_piper' ? '双臂 PiPER' : names[data.arms.indexOf(arm)];
+        const shot = Number(a.dataset.shot);
+        const [key, arm, close] = sequence ? sequence.groups[index][shot] : data.wall[index * slots.length + shot];
+        const name = options.name ? options.name(key) : data.scenes[key].name[zh ? 0 : 1];
+        const robot = options.robot ? options.robot(arm) :
+          zh && arm === 'dual_piper' ? '双臂 PiPER' : names[data.arms.indexOf(arm)];
         const mode = close ? 'close' : 'wide';
         a.querySelector('b').textContent = name;
         a.querySelector('small').textContent = robot;
@@ -197,7 +199,7 @@
     labels(); syncSize(); observer.observe(root);
     return {
       setLanguage(value) {zh = value; labels(); select(current,true);},
-      suspend(value) {suspended=value;syncPlayback();},
+      suspend(value) {if(suspended!==value){suspended=value;syncPlayback();}},
       snapshot() {return {group:current,play:run};},
       destroy() {
         dead=true; events.abort(); observer.disconnect(); stopClock();

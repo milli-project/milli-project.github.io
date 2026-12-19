@@ -71,13 +71,14 @@
     let byKey = [], playlist = [], active, player, trigger, wall, destroyed=false;
     let previewTimer, preview, redraw;
     let lastFrame=0, resumeAfterSeek=false, resumeAfterBackground=false;
+    const home = (location.protocol==='file:'?'../index.html':'../')+'?lang='+(english?'en':'zh');
     const guide = 'https://github.com/milli-project/MILLI/blob/1149261fe2001ab1c94d9d094a2b4ce03121526f/';
     const metrics = [
       [order.length,tr('日常场景','Scenes')],[arms.length,tr('机器人','Robots')],[nRuns,tr('仿真回放','Replays')]
     ];
     panel.innerHTML =
-      '<div class="lib-head"><div><span class="lib-kicker">'+tr('MILLI 日常操作 · 仿真记录','MILLI EVERYDAY · SIMULATION')+'</span>'+
-      '<h1>'+tr('精细操作影像库','Everyday <em>in motion</em>')+'</h1></div><dl>'+
+      '<div class="lib-head"><div><a class="lib-kicker" href="'+home+'#library">'+tr('← 浏览全部 63 项任务','← All 63 MILLI tasks')+'</a>'+
+      '<h1>'+tr('日常任务回放','Everyday <em>replays</em>')+'</h1></div><dl>'+
       metrics.map(([n,label])=>'<div><dt>'+label+'</dt><dd>'+n+'</dd></div>').join('')+'</dl></div>'+
       '<div id="library-wall" role="region"></div>'+
       '<section class="lib-browser" aria-labelledby="browse-title">'+
@@ -97,7 +98,7 @@
       '<div class="lib-bottom"><details><summary>'+icon('info')+tr('这些录像如何产生','About these replays')+icon('down')+'</summary>'+
       '<p>'+tr('每个场景和机器人组合各选一条 MuJoCo 仿真回放。控制器使用已知物体位姿，控制频率 50 Hz，物理仿真频率 2 kHz，视频为 25 帧／秒。外部相机只供回看。','One MuJoCo replay is shown for each scene and robot pair. Scripted controllers used known object poses at 50 Hz. Physics ran at 2 kHz. External cameras recorded the action at 25 fps for review.')+'</p>'+
       '<p>'+tr('180 条记录中，43 条来自相同初始布局下的复测。6 条 MagSafe 3 回放都没有在松手后保持就位。这里的结果描述所选轨迹，不能用来估计策略成功率。','Of the 180 selected trials, 43 were rerun from the same initial layouts. None of the six MagSafe 3 plugs stayed seated after release. These selected trajectories cannot estimate policy success rates.')+'</p>'+
-      '<p>'+tr('24 项扩展场景和原版 6 项生活任务独立于 MILLI v1.0 的 33 项任务。原版六项的动作拆解、机载视角和逐项结果保留在顶部导航中。','These 24 additional scenes and the original six Everyday tasks are separate from MILLI v1.0’s 33 tasks. The other tabs cover the original six, including mounted views and negative controls.')+'</p>'+
+      '<p>'+tr('日常和工业任务共用一套评测。以下回放保留录制时的判定结果。','Everyday and Industrial tasks share one evaluation protocol. These recordings preserve their original outcomes.')+'</p>'+
       '<p>'+tr('在播放器内，按 K 播放或暂停，用左右方向键跳转 2 秒。按逗号或句点逐帧查看。按住 Shift 再按方向键可切换回放。','Press K to play or pause, or use the arrow keys to skip two seconds. Comma and period step one frame at a time. Hold Shift and press an arrow key to change replays.')+'</p>'+
       '<p><a href="'+guide+'docs/'+tr('everyday-extension.zh-CN.md','everyday-extension.md')+'" target="_blank" rel="noopener">'+
       tr('查看任务定义与图纸','Task definitions and drawings')+'</a> · '+
@@ -255,7 +256,7 @@
         '<button type="button" data-jump="'+frame+'"><span>'+(frame/25).toFixed(2)+' s</span>'+
         tr(z,labels[z])+icon('next')+'</button>').join('');
       const badge = six ? '' : '<strong class="film-verdict'+(!r.ok?' missed':'')+'">'+
-        icon(r.ok?'check':'minus')+(r.ok?tr('达到判据','Criterion met'):tr('松手后未保持','Not retained after release'))+'</strong>';
+        icon(r.ok?'check':'minus')+(r.ok?tr('录制时通过','Original check passed'):tr('松手后未保持','Not retained after release'))+'</strong>';
       const note = six ?
         '<p class="film-note">'+tr('六机同时起播，先结束的画面会停在末帧。点选画面查看该机的完整操作。','All six start together. Shorter runs hold their last frame. Select a robot to inspect its run.')+'</p>' :
         '<div class="film-meta">'+badge+
@@ -299,6 +300,7 @@
         '<div class="film-failure" hidden>'+tr('视频暂时无法播放。','Video unavailable.')+'<button type="button" data-do="retry">'+tr('重试','Retry')+'</button></div>'+
         '</div>'+control+'</div>'+
         '<div class="film-about"><p class="film-desc">'+text(item.description)+'</p>'+
+        '<a class="lib-kicker" href="'+home+'#workcells/everyday/'+key+'/'+b+'">'+tr('查看当前任务判据 →','Current task criteria →')+'</a>'+
         (six?'':'<div class="film-marks" aria-label="'+tr('关键动作','Key moments')+'">'+chapterHTML+'</div>')+
         note+objMetrics+'</div></div>'+
         '<div class="film-foot"><span>'+tr('仿真回放','Simulation replay')+' · 50 Hz · 25 fps · '+duration.toFixed(2)+' s</span>'+

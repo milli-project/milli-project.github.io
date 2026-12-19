@@ -1,12 +1,51 @@
-# MILLI v1.0 data guide
+# MILLI data guide
 
-[Task matrix](docs/data/dimensions.csv) · [Task metrics](docs/data/metrics.csv) · [Registry](docs/data/registry.csv) · [Base manifest](docs/data/cases.csv) · [Bilingual guide](docs/data/MILLI-report.pdf)
+[Unified task matrix](docs/data/unified.csv) · [Browser catalog](docs/data/unified.js) · [Evaluation protocol](https://github.com/milli-project/MILLI/blob/main/docs/evaluation.md) · [Simulator](https://github.com/milli-project/MILLI)
 
-MILLI v1.0 extends base snapshot `pb-15-20261215.1`. It covers 33 tasks in 15 simulated workcells. MILLI specifies the task, the information available to the robot and the checks for a pass. A researcher chooses how to produce the actions.
+## Unified task catalog
 
-[Run the public simulator](https://github.com/milli-project/MILLI) · [Control, replay and recording](https://github.com/milli-project/MILLI/blob/main/docs/guide.md)
+The website uses `milli-63-v2` to describe 63 tasks, six robots and 225 supported task–robot combinations. The Industrial and Everyday labels identify the domain of a task. A single plan can cover both domains.
 
-## Read the registry
+[unified.csv](docs/data/unified.csv) is UTF-8 with a byte order mark. Read it with `encoding="utf-8-sig"` in Python. Each row represents one task.
+
+| Field | Meaning |
+| --- | --- |
+| `task` | Unique task slug used in evaluation reports, for example `usb-c` or `lens` |
+| `native_id` | Execution ID, for example `2` or `life/lens`. Preserve this column as text when reading the CSV. |
+| `domain` | `industrial` (33 tasks) or `everyday` (30 tasks) |
+| `zh`, `en` | Chinese and English task labels |
+| `robots` | Space-separated robot IDs. Count the entries across all rows to obtain the 225 combinations. |
+| `mounting`, `insertion`, `locking`, `loosening`, `inspection` | A value of 1 means the skill is tested. The column totals are 31, 43, 28, 13 and 9. A task can test multiple skills. |
+
+The same rows in `window.MILLI_UNIFIED.tasks` include `criteria` and `rules`. A criterion groups check keys under a capability. Each rule declares its group, source, requirement, unit, time window and prerequisites. Quality, verification and validity checks also affect strict success. Read the complete rule list to understand the verdict.
+
+For Industrial tasks, join `siteId` to `task_id` in `dimensions.csv` and `metrics.csv`, or to `task` in `cases.csv`. The URL uses the workcell number (`station`) and zero-based task position (`sub`). Everyday uses the task slug as `siteId`. For example, [USB-C](https://milli-project.github.io/?lang=en#workcells/2/0/ac/head) and [camera lens](https://milli-project.github.io/?lang=en#workcells/everyday/lens/ac) both test insertion and locking.
+
+The catalog records its source commit in `revision`, protocol in `version` and rule digest in `rules_sha256`. Use [tools/export_catalog.py](tools/export_catalog.py) with the matching simulator checkout. Regenerate plans whenever the rule digest changes. Keep the source revision and digest with results, since physical checks can change within a protocol version.
+
+## Reading a unified result
+
+A valid episode passes strictly when every applicable check passes. The overall strict rate averages per-task rates equally. Each capability rate averages the rates of applicable tasks. Missing evidence can withhold a rate. The report also gives partial credit for measured progress. In `evaluation.json`, see `summary.scorecard.groups` for points and strict rates and `episodes` for the individual measurements and verdicts. See the [report guide](https://github.com/milli-project/MILLI/blob/main/docs/evaluation.md#reading-evaluationjson) for field definitions.
+
+The [process scorer](https://github.com/milli-project/MILLI/blob/7e25028ae619fb4fcdb2210047523b263bb75163/milli_eval/points.py) exports `milli.points/1`. Measurable failures receive at most 95 points per check. The highest positive-action milestone limits the skill and operation components. A failed motion safety check zeros the outcome. Insufficient evidence withholds the score. Applicable skill scores and operations normally carry weights of 80% and 20%. Without operation checks the skills carry full weight. Group scoring first averages episodes within each task, blends the operation score into each applicable capability, then averages the contributing tasks per capability and the covered capabilities equally. The full five-capability indicator also requires complete, full-budget coverage and an unmixed group.
+
+## Replay sources
+
+The player joins each task to its robot and its video. The 45 Industrial recordings are indexed in [replays.js](docs/data/replays.js). AC-One uses 33 archived simulations from the 583d8ae collection at 30 fps. The head and both wrist streams are aligned by frame. The M3 driving and loosening sequences run at 6× and the full cycle at 12×. The three non-AC-One RJ45 clips use the original 15 fps observer recordings. The other nine single-arm examples use 30 fps head and wrist renders of seed 0 trajectories from b2d6a1a. All six USB examples in this last group seated the plug but failed native contact quality checks. These examples illustrate the operation, independent of a scored policy run.
+
+The archived AC-One recordings illustrate individual simulation runs. The archive does not specify a separate redistribution license for these videos.
+
+## Everyday media archive
+
+The [media notes](docs/everyday/READ-ME.txt) describe the archived replays. The film library has one selected recording per supported Everyday task and robot, for 180 recordings. The original six tasks also include onboard images and trial logs. These are examples with their own recording conditions. Use the current catalog for scoring and the archive for inspecting those recordings.
+
+## Industrial v1.0 archive
+
+[Original matrix](docs/data/dimensions.csv) · [Metrics](docs/data/metrics.csv) · [Fixed registry](docs/data/registry.csv) · [Base manifest](docs/data/cases.csv) · [Bilingual guide](docs/data/MILLI-report.pdf)
+
+The following tables describe the Industrial fixed suite, which extends base snapshot `pb-15-20261215.1`. The 33 tasks occupy 15 simulated workcells. These archived capability labels and examples retain their original version. Use [unified.csv](docs/data/unified.csv) to look up present-day capability coverage.
+
+### Read the registry
 
 Use [registry.csv](docs/data/registry.csv) for all 948 records. Filter to `usable=1` for the 934 runnable cases across 45 task–robot combinations and 27 workcell–robot combinations. A runnable case can initialize under its registered conditions. This attribute says nothing about whether a method completes it.
 
@@ -27,7 +66,7 @@ Do not combine the base and extension splits into one rate. The 388 groups apply
 - `exclusion` is blank for eligible rows. `view` denotes insufficient visibility, and `ik` denotes no feasible inverse kinematics solution found. Excluded rows have empty `sensors`. Other rows list mounted RGB camera identifiers separated by ` + `. The AC-One list is always `head + left_wrist + right_wrist`. Single-arm robots provide two images.
 - `control_hand` records the automatic choice. `available_hands` lists valid control options separated by spaces. `left right` means either separate chain is available on the same fixture. `both` denotes a bimanual action, and `single` is a single-arm robot. Neither field changes with the camera tab. Both are empty for exclusions.
 
-## Match a capability to a task
+### Match a capability to a task
 
 Each row of `dimensions.csv` describes a versioned task. Join `task_id` to `metrics.csv` on the same field and to `cases.csv` on `task`. The numeric `task_number` is a display index. `station` identifies the workcell. English and Chinese names are in `workcell`, `workcell_zh`, `task` and `task_zh`.
 
@@ -39,9 +78,9 @@ Each row of `dimensions.csv` describes a versioned task. Join `task_id` to `metr
 | `loosening` | Release of an existing constraint and the resulting state | 4 |
 | `inspection` | Probing or verification under a specified load | 8 |
 
-A value of 1 marks an associated capability. With `preparation=1`, the association indicates a preparatory step. The two such rows cover slide extraction and bridge pickup. Both are related to mounting. The matrix distinguishes them with an open circle. The 70 associations overlap across 33 tasks. Column counts describe coverage only.
+A value of 1 marks an associated capability. With `preparation=1`, the association indicates a preparatory step. The two such rows cover slide extraction and bridge pickup. Both are related to mounting. The original guide distinguishes them with an open circle. The 70 associations overlap across 33 tasks. Column counts describe coverage only.
 
-## Read a physical measure
+### Read a physical measure
 
 The 127 rows in `metrics.csv` map tasks to selected measures. Each row provides the versioned task ID, station, snapshot and these fields.
 
@@ -60,13 +99,13 @@ For ordinary report fields, a dot denotes nesting and `[]` denotes each entry in
 
 A field can contain an endpoint or a range used in a larger check. For USB-C, compare the depth extrema in `depth_range_mm` to `depth_target_mm` in the socket frame. The absolute error must be below 0.040 mm. For lens seating, use the magnitude of the height error and check the seating interval. A single terminal reading cannot establish a whole interval. The task evaluator also checks contacts, ordering, release and stability where specified.
 
-## Score a group
+### Score a group
 
 Count a trial once when every required task check is true. Divide the number of passing trials by the full required group size. Report results separately by task version, robot, start type and split. Use complete, verified groups. Match observation and action profiles, camera and sampling settings, language, control rate, action chunk length and time budget. Report simulator state access separately from onboard observations.
 
 For the 116 paired perturbations, keep the case pairs intact. Report both the number of tests that change from pass to fail and the number that change from fail to pass. Capability labels do not create additional trials or a weighted overall score.
 
-## Look up a case
+### Look up a case
 
 Run this command from the repository root with Python 3.8 or newer. It reads the public CSV files without a simulator or an internet connection.
 
@@ -87,7 +126,7 @@ python inspect_case.py icsp/transfer/00/ac
 
 `registry` always contains the full row. `case` and `comparisons` retain the base schema for unprefixed IDs. `same_layout` lists the other three matched embodiments. An `excluded` message explains an unavailable layout. For M3 drive, [m3-instructions.csv](docs/data/m3-instructions.csv) gives the corrected sequence for 20 base cases in two languages. The lookup applies this revision by default. Use `--original` to recover the previous order from the base manifest. The physical checks are unchanged.
 
-## Base cases
+### Base cases
 
 The base manifest lists 688 configurations for 36 task and robot combinations. It uses 388 distinct physical starts. Treat matched tests and repeated starts as related observations.
 
@@ -110,15 +149,15 @@ The base manifest lists 688 configurations for 36 task and robot combinations. I
 
 Some tasks share a reset. All case labels are visible. The website uses shorter bilingual summaries.
 
-## Example records
+### Example records
 
 [examples.csv](docs/data/examples.csv) describes one task at a time. A value of `1` in `ac_strict_example` means the archive has at least one AC-One reference that passed all mandatory checks for that task. This holds for 32 of 33 tasks. The `negative_robot` can differ from AC-One. The `negative_end` values distinguish 29 completed records (`end`), two early stops (`abort`) and two prefixes evaluated separately (`prefix`). The `negative_check` field lists the relevant check names separated by vertical bars. Several tasks can reference the same actions. Treat these as examples, never as independent policy trials.
 
-For a separate [RJ45 diagnostic](docs/data/rj45-example.json), the AC-One executes fixed pose commands from a feeder. At insertion depths from 0 mm inclusive to 11.65 mm exclusive, each finger must maintain a normal force strictly above 0.01 N. One finger lost contact for nine of 31,824 steps, totaling 0.225 ms. The latch and pull checks passed, but the full verdict was false even with a terminal reward of 1. Loss intervals use zero-based physics indices and exclude the end. This example is outside the registered splits.
+For a separate [RJ45 diagnostic](docs/data/rj45-example.json), the AC-One executes fixed pose commands from a feeder. At insertion depths from 0 mm inclusive to 11.65 mm exclusive, each finger must maintain a normal force strictly above 0.01 N. One finger lost contact for nine of 31,824 steps, totaling 0.225 ms. The latch and pull checks passed, but the full verdict was false even with a terminal reward of 1. Loss intervals use zero-based physics indices and exclude the end. This example is outside the registered splits. The same nine dips satisfy the [revised grip rule](https://github.com/milli-project/MILLI/blob/main/docs/evaluation.md#contact-repeat-visits-and-dwell-times). The historical verdict describes the earlier evaluator.
 
 The [example image index](docs/data/example-views.json) identifies the USB-C left-wrist comparison and the RJ45 wrist illustration. Both USB-C frames show the same stored pose at 2.475 s. The optional `ac-usb-left-A252b-1` profile uses calibrated surface masks on the moving left fingers. The original remains available. Keep visual profiles separate in comparisons. The RJ45 frame illustrates the approach near the loss of contact. The simulator log supplies the force measurement.
 
-## Images and videos
+### Images and videos
 
 The gallery contains 87 reset images. All 15 AC-One stations show the head, left wrist and right wrist. The base set contains 51 images for 18 robot–workcell pairs. A set of 27 `*-shared.webp` images shows the same 12 matched cases across four robots for USB-C, USB-A and ICSP. [shared-views.csv](docs/data/shared-views.csv) lists the key, sensor, resolution and digests of each WebP and its original PNG.
 
@@ -128,9 +167,17 @@ The RJ45 contact example shows frame 828 at 4.140 s from the head and both wrist
 
 The 60 images in `docs/assets/observations/NN-KK.webp` are separate AC-One workcell observations. NN is the two-digit workcell number. KK is a display position from 01 through 04. Select a thumbnail to read its source frame ID. The four views can span multiple runs, tasks or camera poses. Their display order does not establish a timeline. The six separate `stage-0.webp` through `stage-5.webp` stills show a calibration slide sequence, played as discrete keyframes.
 
-The five original demonstration videos are in `docs/assets/films/`. The small previews crop the overlays. Opening a preview shows the complete recording. The USB-C example uses state feedback on AC-One’s left arm. The RJ45 recordings use CEM-14 at handoff. The preview starts and times are for display only. The four videos are independent recordings.
+The five original demonstration videos are in `docs/assets/films/`. The small previews crop the overlays. Opening a preview shows the complete recording. The USB-C example uses state feedback on AC-One’s left arm. The RJ45 recordings use CEM-14 at handoff. The preview starts and times are for display only. Each video is an independent recording.
 
 ## 中文说明
+
+[统一任务矩阵](docs/data/unified.csv)以任务为单位，共 63 行。工业 33 项，日常 30 项，共 225 个任务与机器人组合。`task` 是评测报告中的唯一标识，`native_id` 用于运行任务，`robots` 用空格分隔机器人标识。安装定位、插接、锁紧、松脱、主动检验分别覆盖 31、43、28、13、9 项任务。
+
+[网页目录](docs/data/unified.js)记录主仓提交、协议版本、规则摘要和各项物理判据。严格通过要求满足全部适用判据。整体严格通过率按任务等权平均，各项能力只统计涉及该能力的任务。报告还单列过程分。[日常任务影像](docs/everyday/READ-ME.txt)中的 180 条回放仅用作示例。
+
+### 工业 v1.0 历史数据
+
+以下字段对应 15 个工业工位的固定用例与旧版判据。查询当前能力覆盖范围请使用统一矩阵。
 
 `dimensions.csv` 给出 33 项任务与安装、插接、锁紧、松脱、检验的对应关系。1 代表关联，0 代表无关联。`preparation=1` 表示准备步骤。一个任务可关联多个能力维度，每个回合在所属任务组内只计一次。
 
@@ -140,10 +187,10 @@ The five original demonstration videos are in `docs/assets/films/`. The small pr
 
 v1.0 的 `registry.csv` 登记 948 条配置，覆盖 45 个任务与本体组合。仅 934 条可运行。视野不足的 9 条与未找到可用逆解的 5 条均不计分。扩展集由 49 个共享摆位在四种本体上构成的 196 条配置、30 条本体专项、12 条公差以及 8 条故障件配置组成。扩展集按条件分列。
 
-`examples.csv` 记录每项任务的示例覆盖。32 项有 AC-One 严格正例。网线固定指令示例完成插入与回拉保持，但一根夹指在推进中出现九次单步失力，严格判定失败。33 个反例包含 29 条完整记录、2 条中止和 2 条截段重判。此处只报告示例覆盖，无法据此估算策略成功率。
+`examples.csv` 记录每项任务的示例覆盖。32 项有 AC-One 严格正例。网线固定指令示例完成插入与回拉保持，但一根夹指在推进中出现九次单步失力，按原版规则判定失败。最新判据允许这段记录中的短时失力，复现时请核对规则摘要。33 个反例包含 29 条完整记录、2 条中止和 2 条截段重判。此处只报告示例覆盖，无法据此估算策略成功率。
 
 688 条基础配置对应 388 组初态。116 条扰动用例各有一个同种子的测试对照。用例编号的数字前缀对应任务号，工位号见 `station`。端子号、玻片编号等具体目标以对应行的 `instruction` 为准。
 
-本仓库提供展示页面、指标索引、仿真素材及用例配置。完整仿真工程、机器人模型与控制指令档案未随本次公开资料分发。
+本仓库提供展示页面、指标索引、仿真素材及用例配置。仿真工程、机器人模型与控制指令档案见[主仓库](https://github.com/milli-project/MILLI)。
 
 从 v1.3.0 起，686 条可运行的 AC-One 登记用例都向视觉策略提供头部、左腕和右腕。选取观察视角不改变操作臂。`control_hand` 记录自动选择，`available_hands` 记录允许的操作臂。`left right` 表示可任选一臂，`both` 表示双臂协同。初态图与历史过程记录分开显示。旧示范的相机和手臂仅描述那次录制。

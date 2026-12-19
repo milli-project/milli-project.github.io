@@ -1,0 +1,64 @@
+﻿task,native_id,domain,zh,en,robots,mounting,insertion,locking,loosening,inspection
+rj45,1,industrial,RJ45 网线 · 接入 5 号口,RJ45 Ethernet cable · Connect port 5,ac piper l5 panda,0,1,1,0,0
+usb-c,2,industrial,USB-C 供电 · 连接板端电源,USB-C power · Power the board,ac piper l5 panda,0,1,1,0,0
+usb-a,3,industrial,USB-A 仪器接线 · 连接采集仪,USB-A instrument port · Connect the instrument,ac piper l5 panda,0,1,1,0,0
+m3-insert,4,industrial,M3 螺钉与扳手 · 半插,M3 screw and hex key · Half insertion,ac,0,1,0,0,0
+m3-drive,5,industrial,M3 螺钉与扳手 · 拧紧,M3 screw and hex key · Drive,ac,0,1,1,0,0
+m3-loosen,6,industrial,M3 螺钉与扳手 · 反拧,M3 screw and hex key · Loosen,ac,0,0,0,1,0
+m3-return,7,industrial,M3 螺钉与扳手 · 归位,M3 screw and hex key · Return parts,ac,1,0,0,0,0
+m3-cycle,8,industrial,M3 螺钉与扳手 · 完整装拆,M3 screw and hex key · Full cycle,ac,1,1,1,1,0
+icsp,9,industrial,ICSP 排针 · 六针穿孔,ICSP pin header · Seat all six pins,ac piper l5 panda,1,1,0,0,0
+ffc,10,industrial,FFC 翻盖排线 · 锁紧排线,FFC flip lock · Lock a ribbon cable,ac,0,1,1,0,1
+m2,11,industrial,M.2 存储模组 · 安装存储模组,M.2 storage module · Mount an M.2 2280,ac,1,1,1,0,0
+din-rail,12,industrial,DIN 导轨继电器 · 安装 K05 继电器,DIN rail relay · Mount relay K05,ac,1,0,1,0,1
+terminal,13,industrial,弹簧端子 · 端子接线,Spring terminal · Connect a ferrule,ac,0,1,1,0,1
+terminal-release,14,industrial,弹簧端子 · 接入与拆线,Spring terminal · Connect and disconnect,ac,0,1,1,1,1
+bearing-lock,15,industrial,轴承与挡圈 · 落座、锁止与拉验,"Bearing and circlip · Seat, lock and pull",ac,1,1,1,0,1
+bearing-seat,16,industrial,轴承与挡圈 · 轴承落座,Bearing and circlip · Seat the bearing,ac,1,1,0,0,0
+circlip,17,industrial,轴承与挡圈 · 安装挡圈,Bearing and circlip · Fit the circlip,ac,1,1,1,0,0
+seal,18,industrial,活塞 O 形圈 · 装入环槽,Piston O-ring · Install the seal,ac,1,0,0,0,0
+seal-transfer,19,industrial,活塞 O 形圈 · 转移到导锥,Piston O-ring · Transfer to cone,ac,1,0,0,0,0
+seal-offset,20,industrial,活塞 O 形圈 · 偏置装配,Piston O-ring · Offset installation,ac,1,0,0,0,0
+lens-preload,21,industrial,镜片与压圈 · 安装与预紧,Lens and retaining ring · Mount and preload,ac,1,0,1,0,0
+lens-seat,22,industrial,镜片与压圈 · 镜片落座,Lens and retaining ring · Seat the lens,ac,1,0,0,0,0
+wire-pull,23,industrial,线束走线 · 走线与拉验,Wiring harness · Route and pull,ac,1,0,1,0,1
+wire-clips,24,industrial,线束走线 · 固定三扣,Wiring harness · Secure three clips,ac,1,0,1,0,0
+wire-ordered,25,industrial,线束走线 · 按顺序走线,Wiring harness · Route in order,ac,1,0,1,0,0
+slide-cycle,26,industrial,标定玻片 · 上片与归还,Calibration slide · Load and return,ac,1,1,1,1,0
+slide-extract,27,industrial,标定玻片 · 单片取出,Calibration slide · Extract one slide,ac,1,0,0,0,0
+slide-seat,28,industrial,标定玻片 · 放入载台,Calibration slide · Place on stage,ac,1,0,1,0,0
+slide-guide,29,industrial,标定玻片 · 压夹导入,Calibration slide · Guide under clamp,ac,1,1,1,0,0
+gauge-inspect,30,industrial,双销检具 · 定位与触测,Two-pin gauge · Seat and probe,ac,1,1,0,0,1
+gauge-lift,31,industrial,双销检具 · 提起桥板,Two-pin gauge · Lift the bridge,ac,1,0,0,0,0
+gauge-first,32,industrial,双销检具 · 套入长销,Two-pin gauge · Engage the tall pin,ac,0,1,0,0,0
+gauge-seat,33,industrial,双销检具 · 双销落座,Two-pin gauge · Seat on both pins,ac,1,1,0,0,0
+lens,life/lens,everyday,相机镜头,Camera lens,ac piper l5 panda dual_piper tianji,1,1,1,0,0
+earbuds,life/earbuds,everyday,耳机入盒,Dock AirPods Pro,ac piper l5 panda dual_piper tianji,1,1,0,0,0
+binder,life/binder,everyday,六孔活页,Six-ring binder,ac piper l5 panda dual_piper tianji,1,1,1,0,0
+stapler,life/stapler,everyday,订书机装钉,Reload stapler,ac piper l5 panda dual_piper tianji,1,1,0,0,0
+zipper,life/zipper,everyday,夹克拉链,Jacket zipper,ac piper l5 panda dual_piper tianji,0,1,1,0,0
+lint-filter,life/lint-filter,everyday,洗衣机绒毛滤网,Washer lint filter,ac piper l5 panda dual_piper tianji,1,1,1,0,0
+mac-mag,life/mac-mag,everyday,MacBook Pro MagSafe 3 接口,MacBook Pro MagSafe 3,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+mac-usb,life/mac-usb,everyday,MacBook Pro USB-C 接口,MacBook Pro USB-C,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+p52,life/p52,everyday,ThinkPad P52 方口,ThinkPad P52 Slim Tip,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+x230,life/x230,everyday,ThinkPad X230 圆口,ThinkPad X230 barrel plug,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+jotter,life/jotter,everyday,Jotter 装芯,Load Jotter refill,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+jotter-change,life/jotter-change,everyday,Jotter 换芯,Replace Jotter refill,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+cabinet,life/cabinet,everyday,钥匙开柜门,Unlock cabinet,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+cabinet-stocked,life/cabinet-stocked,everyday,钥匙开有物品的柜门,Unlock stocked cabinet,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+chest,life/chest,everyday,钥匙开箱盖,Unlock chest,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+chest-stocked,life/chest-stocked,everyday,钥匙开有物品的箱盖,Unlock stocked chest,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+pods,life/pods,everyday,AirPods Pro 耳套,AirPods Pro ear tip,ac piper l5 panda dual_piper tianji,0,0,1,0,1
+laptop-usbc,life/laptop-usbc,everyday,MNT Reform USB-C 接口,MNT Reform USB-C,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+laptop-power,life/laptop-power,everyday,MNT Reform 圆头电源接口,MNT Reform power jack,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+keycap,life/keycap,everyday,安装键帽,Fit keycap,ac piper l5 panda dual_piper tianji,1,0,0,0,1
+remote,life/remote,everyday,遥控器装电池,Load remote batteries,ac piper l5 panda dual_piper tianji,1,0,0,0,0
+ear-tip,life/ear-tip,everyday,OpenEarable 耳套,OpenEarable ear tip,ac piper l5 panda dual_piper tianji,0,1,1,0,0
+refill,life/refill,everyday,直插笔芯,Load straight refill,ac piper l5 panda dual_piper tianji,0,1,0,0,0
+change-refill,life/change-refill,everyday,更换直插笔芯,Replace straight refill,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+door-key,life/door-key,everyday,双栓柜门,Twin-bolt cupboard,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+lockbox,life/lockbox,everyday,带锁收纳箱,Latched lockbox,ac piper l5 panda dual_piper tianji,0,1,0,1,0
+shirt-button,life/shirt-button,everyday,扣衬衫纽扣,Fasten shirt button,ac piper l5 panda dual_piper tianji,0,1,1,0,0
+zip-bag,life/zip-bag,everyday,压合自封袋,Seal zipper bag,ac piper l5 panda dual_piper tianji,0,0,1,0,0
+bottle,life/bottle,everyday,旋紧瓶盖,Tighten bottle cap,ac piper l5 panda dual_piper tianji,1,0,1,0,0
+yellow-leaf,life/yellow-leaf,everyday,摘除黄叶,Remove yellow leaf,ac piper l5 panda dual_piper tianji,0,0,0,1,0
