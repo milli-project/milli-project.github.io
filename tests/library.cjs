@@ -8,6 +8,13 @@ async function checkCriteria(page, tasks, lang) {
     mounting: ['lens-seat', 'lens'], insertion: ['usb-c', 'mac-usb'], locking: ['ffc', 'bottle'],
     loosening: ['m3-loosen', 'cabinet'], inspection: ['gauge-inspect', 'keycap']
   };
+  // Terminal quality checks feed a specific skill. Other quality and safety checks stay out.
+  const terminal = {'ffc': 'stable', 'cabinet': 'open_hold_s'};
+  const evidence = {
+    lens: ['lifted', 'inserted'],
+    'usb-c': ['depth', 'contacts', 'retained'],
+    'm3-loosen': ['undo.tool_engaged', 'undo.tool_drive', 'undo.pitch']
+  };
   const panel = page.locator('#metric-panel');
   const english = await page.evaluate(() => window.MILLI_RULES_EN);
   const normalize = text => text.normalize('NFKC').replace(/\s/g, '').replace('圈','turns');
@@ -37,16 +44,25 @@ async function checkCriteria(page, tasks, lang) {
       assert(sample.note && sample.fits, key);
       assert.equal(/[\u4e00-\u9fff]/.test(sample.note), lang === 'zh', key);
       assert([2, 3].includes(sample.criteria.length) && sample.criteria.flat().every(Boolean), key);
+      if (terminal[key]) assert(sample.rules.includes(terminal[key]), key + ' lacks its terminal outcome');
       const values = sample.criteria.map(([, v]) => normalize(v));
       for (const [i, value] of values.entries()) {
-        const rule = row.rules.find(r => r.group === axis && r.key === sample.rules[i]);
-        assert(rule && normalize(english[rule.requirement]).includes(value),
-          key + ' / ' + sample.rules[i] + ' has an unexpected threshold or unit ' + value);
+        const rule = row.rules.find(r => r.key === sample.rules[i]);
+        const label = key + ' / ' + sample.rules[i];
+        assert(rule, label);
+        assert.equal(rule.score_axis, axis, label);
+        assert.equal(rule.group, rule.key === terminal[key] ? 'quality' : axis, label);
+        const conditional = key === 'lens' || (key === 'usb-c' && rule.key === 'alignment') ||
+          (key === 'm3-loosen' && ['undo.angle', 'undo.drift'].includes(rule.key));
+        assert.deepEqual(rule.credit_evidence, conditional ? evidence[key] : [], label);
+        assert(normalize(english[rule.requirement]).includes(value),
+          label + ' has an unexpected threshold or unit ' + value);
       }
       if (key === 'lens-seat') assert.deepEqual(values, ['≤50μm', '<12μm', '<0.08°']);
     }
   }
 }
+
 
 async function checkTaskLayout(page) {
   const viewport = page.viewportSize();
@@ -84,7 +100,10 @@ async function check(page, lang) {
   await page.goto(root);
   const { tasks, by_dimension } = await page.evaluate(() => window.MILLI_UNIFIED);
   assert.equal(tasks.length, 63);
-  assert.equal(tasks.reduce((n, task) => n + task.robots.length, 0), 225);
+  assert.equal(tasks.reduce((n, task) => n + task.robots.length, 0), 435);
+  assert.equal(tasks.reduce((n, task) => n + task.replay_robots.length, 0), 225);
+  assert.equal(await count('#robot-coverage a'),13);
+  assert.equal(await count('#robot-filter option'),14);
   assert.deepEqual(Object.values(by_dimension), [31, 43, 28, 13, 9]);
   const missing = await page.evaluate(() => window.MILLI_UNIFIED.tasks
     .flatMap(row => row.rules.flatMap(rule => [rule.requirement, rule.window]))
@@ -114,13 +133,15 @@ async function check(page, lang) {
   })));
   const points = await page.evaluate(() => window.MILLI_UNIFIED.points);
   assert.deepEqual(formulas.map(f => f.name),
-    ['milli','strict','credit','milestone','component','blend','episode','task-skill','task']);
+    ['milli','functional','credit','component','episode','task-skill','task','safety']);
   for (const f of formulas) assert(f.fits, f.name);
   const byName = Object.fromEntries(formulas.map(f => [f.name,f]));
   assert.deepEqual(byName.credit.numbers, [100, 100*points.max_partial, 100, 0]);
-  assert.deepEqual(byName.blend.numbers, [points.skill_weight, +(1-points.skill_weight).toFixed(2)]);
   assert.equal(byName.milli.text.split('∑').length - 1, 2);
-  assert.equal(byName.strict.text.split('∑').length - 1, 1);
+  for (const key of ['functional', 'safety']) {
+    assert.equal(byName[key].text.split('∑').length - 1, 1);
+    assert(byName[key].text.includes('100%'));
+  }
   assert(byName.credit.text.includes(lang === 'zh' ? '通过' : 'Pass'));
   await checkCriteria(page, tasks, lang);
   await click('.hero .actions a[href="#library"]');
@@ -131,7 +152,11 @@ async function check(page, lang) {
     await page.waitForSelector('.grid-frame video', {state: 'attached'});
     await click('[data-key=rj45]');
     await page.waitForSelector('#viewer .task-film');
-    assert.equal(await count('#viewer > .gates h4'), 3);
+    assert.equal(await count('#viewer > .gates h4'), 2);
+    await click('.task-score [data-score=locking]');
+    assert.equal(await count('.measure-card dt'), 3);
+    assert.equal(await count('.measure-card .outcome-label'), 2);
+    await page.keyboard.press('Escape');
     await page.emulateMedia({reducedMotion: 'reduce'});
     await click('[data-layout=grid]');
   }
@@ -157,6 +182,26 @@ async function check(page, lang) {
   await page.fill('#find', 'no-such-task');
   await click('#clear-search');
   assert.equal(await count('.library-item'), 12);
+  await page.fill('#find', 'Kinova Gen3');
+  assert.equal(await page.locator('#matches').textContent(), '30 / 63');
+  await page.fill('#find', '');
+  // A supported arm may have no published footage. Never label a different recording as that arm.
+  const unseen = tasks.find(t => t.task === 'lens').robots.filter(arm => !tasks.some(t => t.replay_robots.includes(arm)));
+  assert.equal(unseen.length,7);
+  for (const arm of unseen) {
+    await page.selectOption('#robot-filter', arm);
+    assert(await page.isVisible('#replay-note'));
+    assert((await page.locator('.grid-frame').first().innerText()).includes('AC-One'));
+  }
+  await click('[data-key=lens]');
+  assert.equal(await page.locator('#robot').inputValue(),'ac');
+  assert.equal(await count('#robot option'),6);
+  await page.selectOption('#robot','piper');
+  await page.reload();
+  assert.equal(await page.locator('#robot-filter').inputValue(),unseen.at(-1));
+  assert.equal(await page.locator('#robot').inputValue(),'piper');
+  await page.selectOption('#robot-filter', 'ac');
+  assert(!(await page.isVisible('#replay-note')));
   await page.goto(root + '#matrix');
   await page.waitForSelector('#matrix .matrix-scroll');
   assert.equal(await count('details#matrix, #matrix summary'), 0);

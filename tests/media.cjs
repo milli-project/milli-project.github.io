@@ -41,7 +41,7 @@ async function run(page) {
       links.map(a => [Number(a.dataset.shot), a.getAttribute('href')]).sort((a,b) => a[0]-b[0]));
     const expected = group.map(([key, arm], shot) => {
       const row = tasks.find(t => t.task === key);
-      assert(row?.robots.includes(arm), 'Unsupported mosaic replay ' + key + '/' + arm);
+      assert(row?.replay_robots.includes(arm), 'Unsupported mosaic replay ' + key + '/' + arm);
       shown.add(key);
       return [shot, taskHash(row, arm)];
     });
@@ -95,12 +95,12 @@ async function run(page) {
   assert.equal(await page.locator('.deck').getAttribute('data-view'), 'detail');
   assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
 
-  // Check every supported route, one video at a time, including the final decoded frame.
+  // Check every recorded route, one video at a time, including the final decoded frame.
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(root+'#workcells');
   const sources = new Set();
   for (const row of tasks) {
-    for (const arm of row.robots) {
+    for (const arm of row.replay_robots) {
       const hash = taskHash(row, arm);
       await page.goto(root+hash);
       await page.waitForFunction(([key,arm]) =>
@@ -114,7 +114,9 @@ async function run(page) {
       assert(!sources.has(info.source), 'Duplicate recording '+hash+' '+info.source);
       sources.add(info.source);
       assert(Math.abs(info.frames/info.fps-info.duration)<.05,'Invalid duration '+hash);
-      assert.equal(await count('.task-score li'),row.milestones.length);
+      assert.equal(await count('.task-score li'),Object.keys(row.criteria).length);
+      assert.equal(await count('.metric-list tbody tr'),row.rules.filter(r => r.score_axis).length);
+      assert.equal(await count('#viewer > .gates dt'),row.rules.filter(r => !r.score_axis).length);
       await page.locator('.deck input').press('End');
       await page.waitForFunction(s=>{
         const v=document.querySelector(s);

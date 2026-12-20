@@ -8,17 +8,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MILLI">
 <meta property="og:title" content="MILLI · A Benchmark for Fine-Grained Robotic Manipulation">
-<meta property="og:description" content="Mounting, Insertion, Locking, Loosening and Inspection. Explore 63 Industrial and Everyday tasks with six robots and one evaluation protocol.">
+<meta property="og:description" content="Mounting, Insertion, Locking, Loosening and Inspection. Explore 63 Industrial and Everyday tasks with 13 robots and one evaluation protocol.">
 <meta property="og:url" content="https://milli-project.github.io/">
-<meta property="og:image" content="https://milli-project.github.io/assets/share.png?v=replay-2">
+<meta property="og:image" content="https://milli-project.github.io/assets/share.png?v=outcomes-4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Explore 63 robotic manipulation tasks across Industrial and Everyday. Compare five capabilities, six robots and 225 supported task–robot combinations.">
+<meta name="description" content="Explore 63 robotic manipulation tasks across Industrial and Everyday. Compare five capabilities, 13 robots and 435 supported task–robot combinations.">
 <title>MILLI · A Benchmark for Fine-Grained Robotic Manipulation</title>
 <link rel="icon" href="./mark.svg?v=b3-1" type="image/svg+xml">
 <link rel="stylesheet" href="./everyday/wall.css">
-<link rel="stylesheet" href="./site.css?v=rail-1">
+<link rel="stylesheet" href="./site.css?v=outcomes-4">
 <script defer src="./data/records.js?v=mounted-1"></script>
 <script defer src="./assets/model/anchors.js"></script>
 <script defer src="./catalog.js?v=metrics-1"></script>
@@ -27,12 +27,12 @@
 <script defer src="./data/measures.js"></script>
 <script defer src="./research.js?v=native-12"></script>
 <script defer src="./everyday/library/catalog.js?v=archive-2"></script>
-<script defer src="./data/unified.js?v=3"></script>
-<script defer src="./data/rules-en.js?v=2"></script>
+<script defer src="./data/unified.js?v=4"></script>
+<script defer src="./data/rules-en.js?v=4"></script>
 <script defer src="./data/replays.js?v=2"></script>
 <script defer src="./data/mosaic.js"></script>
 <script defer src="./everyday/wall.js?v=mosaic-1"></script>
-<script defer src="./site.js?v=rail-1"></script>
+<script defer src="./site.js?v=outcomes-4"></script>
 
 </head>
 <body id="top">
@@ -85,7 +85,7 @@
   <div class="intro">
    <h1 id="main-title"><img class="study" src="wordmark.svg?v=b3-1" alt="MILLI" width="204" height="96" fetchpriority="high"><span class="subject" data-zh="机器人精细操作评测基准">A Benchmark for Fine-&#8288;Grained Robotic Manipulation</span></h1>
    <div class="byline" id="byline" hidden></div>
-   <p class="scope-line" data-zh="工业与日常场景共 63 项任务，覆盖 6 种机器人和 5 项操作能力。">63 tasks across Industrial and Everyday, spanning six robots and five manipulation capabilities.</p>
+   <p class="scope-line" data-zh="工业与日常场景共 63 项任务，覆盖 13 种机器人和 5 项操作能力。">63 tasks across Industrial and Everyday, spanning 13 robots and five manipulation capabilities.</p>
    <div class="actions">
     <a class="action solid" href="#library"><svg class="ico"><use href="#cinema"/></svg><span data-zh="浏览任务库">Task library</span></a>
     <a class="action" href="#matrix"><svg class="ico"><use href="#dots"/></svg><span data-zh="能力矩阵">Task matrix</span></a>
@@ -119,6 +119,7 @@
     <button type="button" data-layout="detail"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span data-zh="详情">Details</span></button>
    </div>
   </div>
+  <p id="replay-note" role="status" hidden></p>
   <div class="catalog-body">
    <div class="index-list">
     <label class="search"><svg class="ico"><use href="#magnify"/></svg><input type="search" id="find" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off" spellcheck="false"><output id="matches"></output></label>
@@ -154,7 +155,7 @@
  <section class="wrap block environments" id="environments" aria-labelledby="env-heading">
   <div class="section-start">
    <h2 id="env-heading" data-zh="仿真环境与机器人">Environments and robots</h2>
-   <p data-zh="AC-One 支持全部 63 项任务。选择机器人查看它支持的任务，也可以在同一场景下对比不同机器人的演示。">AC-One supports all 63 tasks. Select a robot to explore its tasks, or compare recordings of different robots in the same setting.</p>
+   <p data-zh="13 种机器人共支持 435 个任务与机器人组合。点击名称可筛选适用任务。任务库收录了其中 6 种机器人的 225 段示例回放。">The 13 robots support 435 task–robot combinations. Select a robot to see its tasks. The collection includes 225 recorded examples across six robots.</p>
   </div>
   <div id="robot-coverage"></div>
   <figure class="examples" aria-label="Simulation examples">
@@ -174,7 +175,7 @@
  <section class="wrap block protocol" id="protocol" aria-labelledby="protocol-h">
   <div class="section-start">
    <h2 id="protocol-h" data-zh="统一评分">Unified scoring</h2>
-   <p data-zh="工业与日常的 63 项任务共用一套评分规则。">All 63 Industrial and Everyday tasks use the same scoring rules.</p>
+   <p data-zh="协议 v4 按实际结果为 63 项工业与日常任务计分，安全合规率单独统计。">Protocol v4 scores outcomes across all 63 Industrial and Everyday tasks. Safety is reported separately.</p>
   </div>
   <div id="evaluation">
    <div class="score-equations">
@@ -185,9 +186,9 @@
        <span><math><msub><mi>𝒯</mi><mi>d</mi></msub></math> <span data-zh="考查能力 d 的任务">Tasks using skill d</span></span></div>
     </div>
     <div>
-     <h3 data-zh="严格通过率">Strict success rate</h3>
-     <math display="block" data-equation="strict"><mi>R</mi><mo>=</mo><mfrac><mrow><mn>100</mn><mo>%</mo></mrow><mrow><mo>|</mo><mi>𝒯</mi><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>𝒯</mi></mrow></munder><mspace width=".19em"></mspace><mfrac><msub><mi>P</mi><mi>t</mi></msub><msub><mi>N</mi><mi>t</mi></msub></mfrac></math>
-     <div class="symbols"><span><math><msub><mi>P</mi><mi>t</mi></msub></math> <span data-zh="严格通过回合数">Strict passes</span></span>
+     <h3 data-zh="功能成功率">Functional success rate</h3>
+     <math display="block" data-equation="functional"><msub><mi>R</mi><mi>F</mi></msub><mo>=</mo><mfrac><mrow><mn>100</mn><mo>%</mo></mrow><mrow><mo>|</mo><mi>𝒯</mi><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>𝒯</mi></mrow></munder><mspace width=".19em"></mspace><mfrac><msub><mi>F</mi><mi>t</mi></msub><msub><mi>N</mi><mi>t</mi></msub></mfrac></math>
+     <div class="symbols"><span><math><msub><mi>F</mi><mi>t</mi></msub></math> <span data-zh="功能通过回合数">Functional passes</span></span>
        <span><math><msub><mi>N</mi><mi>t</mi></msub></math> <span data-zh="计划回合数">Planned episodes</span></span></div>
     </div>
    </div>
@@ -196,76 +197,73 @@
      <h3 data-zh="判据分">Check credit</h3>
      <div class="expressions">
       <math display="block" data-equation="credit"><msub><mi>p</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mo>=</mo><mo>{</mo><mtable columnalign="left left">
-        <mtr><mtd><mn>100</mn></mtd><mtd><mtext data-zh="通过">Pass</mtext></mtd></mtr>
-        <mtr><mtd><mi mathvariant="normal">min</mi><mo>⁡</mo><mo>(</mo><mn>95</mn><mo>,</mo><mspace width=".08em"></mspace><mn>100</mn><msub><mi>r</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mo>)</mo></mtd><mtd><mtext data-zh="未通过，进度可测">Partial credit</mtext></mtd></mtr>
-        <mtr><mtd><mn>0</mn></mtd><mtd><mtext data-zh="其余失败项">Other failures</mtext></mtd></mtr>
+        <mtr><mtd><mn>100</mn></mtd><mtd><mtext data-zh="通过且有进展证据">Pass with evidence</mtext></mtd></mtr>
+        <mtr><mtd><mi mathvariant="normal">min</mi><mo>⁡</mo><mo>(</mo><mn>95</mn><mo>,</mo><mspace width=".08em"></mspace><mn>100</mn><msub><mi>r</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mo>)</mo></mtd><mtd><mtext data-zh="部分达标">Partial credit</mtext></mtd></mtr>
+        <mtr><mtd><mn>0</mn></mtd><mtd><mtext data-zh="其余已判定项">Other outcomes</mtext></mtd></mtr>
        </mtable></math>
      </div>
      <div class="symbols"><span><math><msub><mi>r</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math> <span data-zh="实测进度">Measured progress</span></span>
-       <span data-zh="未到达的判据得零分。">Unreached checks earn zero.</span></div>
-    </div>
-    <div class="derivation" id="score-component">
-     <h3 data-zh="分项上限">Milestone cap</h3>
-     <div class="expressions">
-      <math display="block" data-equation="milestone"><msub><mi>M</mi><mi>e</mi></msub><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>c</mi><mo>∈</mo><msub><mi>ℳ</mi><mi>t</mi></msub></mrow></munder><mspace width="0.2em"></mspace><msub><mi>p</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub></math>
-      <math display="block" data-equation="component"><msub><mi>X</mi><mrow><mi>e</mi><mi>g</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">min</mi><mo>⁡</mo><mo>(</mo><mspace width=".14em"></mspace><msub><mi>M</mi><mi>e</mi></msub><mo>,</mo><mspace width=".15em"></mspace><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>𝒞</mi><mi>g</mi></msub><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><msub><mi>𝒞</mi><mi>g</mi></msub></mrow></munder><mspace width=".12em"></mspace><msub><mi>p</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub><mspace width=".16em"></mspace><mo>)</mo></math>
-     </div>
-     <div class="symbols"><span><math><msub><mi>ℳ</mi><mi>t</mi></msub></math> <span data-zh="动作里程碑">Action milestones</span></span>
-       <span><math><msub><mi>𝒞</mi><mi>g</mi></msub></math> <span data-zh="第 g 组判据">Checks in group g</span></span>
-       <span data-zh="未通过运动安全检查时，回合得零分。">Unsafe motion sets the episode score to zero.</span></div>
+       <span data-zh="未到达得零分，证据不足时留空。">Unreached checks score zero. Unknowns stay blank.</span></div>
     </div>
     <div class="derivation" id="score-episode">
      <h3 data-zh="回合分">Episode score</h3>
      <div class="expressions">
-      <math display="block" data-equation="blend"><msub><mi>b</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mo>{</mo><mtable columnalign="left left">
-        <mtr><mtd><mn>0.8</mn><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub><mo>+</mo><mn>0.2</mn><msub><mi>X</mi><mrow><mi>e</mi><mi>o</mi></mrow></msub></mtd><mtd><mtext data-zh="有操作判据">With operations</mtext></mtd></mtr>
-        <mtr><mtd><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></mtd><mtd><mtext data-zh="无操作判据">Otherwise</mtext></mtd></mtr>
-       </mtable></math>
-      <math display="block" data-equation="episode"><msub><mi>E</mi><mi>e</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>𝒟</mi><mi>t</mi></msub><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒟</mi><mi>t</mi></msub></mrow></munder><mspace width=".12em"></mspace><msub><mi>b</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math>
+      <math display="block" data-equation="component"><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>𝒞</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><msub><mi>𝒞</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub></mrow></munder><mspace width=".12em"></mspace><msub><mi>p</mi><mrow><mi>e</mi><mi>c</mi></mrow></msub></math>
+      <math display="block" data-equation="episode"><msub><mi>E</mi><mi>e</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>𝒟</mi><mi>t</mi></msub><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒟</mi><mi>t</mi></msub></mrow></munder><mspace width=".12em"></mspace><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math>
      </div>
-     <div class="symbols"><span><math><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math> <span data-zh="能力分">Skill score</span></span>
-       <span><math><msub><mi>X</mi><mrow><mi>e</mi><mi>o</mi></mrow></msub></math> <span data-zh="质量与外部验收分">Quality and verification</span></span></div>
+     <div class="symbols"><span><math><msub><mi>𝒞</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub></math> <span data-zh="任务 t 的能力 d 判据">Checks for skill d in task t</span></span>
+       <span><math><msub><mi>𝒟</mi><mi>t</mi></msub></math> <span data-zh="任务 t 的能力">Skills in task t</span></span>
+       <span data-zh="每条计分判据只归入一项能力。">Each scored check counts toward one skill.</span></div>
     </div>
     <div class="derivation" id="score-task">
      <h3 data-zh="任务均分">Task averages</h3>
      <div class="expressions">
-      <math display="block" data-equation="task-skill"><msub><mi>B</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>t</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>t</mi></msub></munderover><mspace width=".15em"></mspace><msub><mi>b</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math>
+      <math display="block" data-equation="task-skill"><msub><mi>B</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>t</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>t</mi></msub></munderover><mspace width=".15em"></mspace><msub><mi>X</mi><mrow><mi>e</mi><mi>d</mi></mrow></msub></math>
       <math display="block" data-equation="task"><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>t</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>t</mi></msub></munderover><mspace width=".15em"></mspace><msub><mi>E</mi><mi>e</mi></msub></math>
      </div>
-     <div class="symbols"><span><math><msub><mi>B</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub></math> <span data-zh="任务内各能力综合分">Score per skill</span></span>
+     <div class="symbols"><span><math><msub><mi>B</mi><mrow><mi>t</mi><mi>d</mi></mrow></msub></math> <span data-zh="任务内各能力均分">Score per skill</span></span>
        <span><math><msub><mi>S</mi><mi>t</mi></msub></math> <span data-zh="任务总分">Overall task score</span></span></div>
+    </div>
+    <div class="derivation" id="score-safety">
+     <h3 data-zh="安全合规率">Safety compliance rate</h3>
+     <div class="expressions">
+      <math display="block" data-equation="safety"><msub><mi>R</mi><mi>S</mi></msub><mo>=</mo><mfrac><mrow><mn>100</mn><mo>%</mo></mrow><mrow><mo>|</mo><mi>𝒯</mi><mo>|</mo></mrow></mfrac><mspace width=".19em"></mspace><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>𝒯</mi></mrow></munder><mspace width=".19em"></mspace><mfrac><msub><mi>A</mi><mi>t</mi></msub><msub><mi>N</mi><mi>t</mi></msub></mfrac></math>
+     </div>
+     <div class="symbols"><span><math><msub><mi>A</mi><mi>t</mi></msub></math> <span data-zh="安全合规回合数">Safe episodes</span></span>
+       <span><math><mi>𝒯</mi></math> <span data-zh="参评任务">Evaluated tasks</span></span></div>
     </div>
    </div>
    <div class="score-links">
     <a class="text-link" id="protocol-guide" href="https://github.com/milli-project/MILLI/blob/main/docs/evaluation.md" target="_blank" rel="noreferrer" data-zh="评测与报告指南">Evaluation guide</a>
-    <a class="text-link" id="points-source" href="https://github.com/milli-project/MILLI/blob/main/milli_eval/points.py" target="_blank" rel="noreferrer">milli.points/1</a>
+    <a class="text-link" id="points-source" href="https://github.com/milli-project/MILLI/blob/main/milli_eval/points.py" target="_blank" rel="noreferrer">milli.points/3</a>
     <a class="text-link" id="points-tests" href="https://github.com/milli-project/MILLI/blob/main/tools/test_points.py" target="_blank" rel="noreferrer" data-zh="评分回归测试">Scoring tests</a>
    </div>
   </div>
   <div id="notes" class="notes">
    <details id="revised-checks">
-    <summary><span data-zh="哪些物理判据有更新？">Which physical checks have changed?</span><i class="plus"></i></summary>
+    <summary><span data-zh="协议 v4 怎样判定功能成功？">What counts as functional success in v4?</span><i class="plus"></i></summary>
     <ul class="revised-rules">
-     <li><b data-zh="日常任务 · 30 项">Everyday · 30 tasks</b><span data-zh="每个物理步都检查接触，另以至少 50 Hz 检查网格。禁止受力自碰撞、非相邻网格自交及穿过开放面。机器人接触、夹指穿入支撑面及场景实体网格的穿入深度均不得超过 1 mm。缺少完整几何证据的旧录像不能证明通过。">Everyday tasks check contact at every physics step and meshes at 50 Hz or faster. Loaded self-contact, intersection of nonadjacent robot meshes and crossings of open surfaces fail the safety check. Robot contact, finger penetration into supports and scene mesh penetration each have a 1 mm limit. Older replays without complete geometry evidence cannot certify a pass.</span></li>
-     <li><b data-zh="RJ45 网线">RJ45</b><span data-zh="插深在 [0, 11.65) mm 时双指各须大于 0.01 N。单指失力每次最多 0.025 ms，累计最多 0.25 ms，前后采样均须在窗内双指夹持且插深不回退。八路触点、锁舌和 2→5 N 回拉仍单独验收。">At depths in [0, 11.65) mm, each finger must exceed 0.01 N. A single finger can dip for up to 0.025 ms at a time and 0.25 ms in total. Both fingers must grip on adjacent in-window samples without depth reversal. All eight contacts, latch and 2→5 N pull are checked independently.</span></li>
-     <li><b data-zh="弹簧端子 · 2 项">Spring terminals · 2 tasks</b><span data-zh="抬升后至插深首次超过 4 mm，至多一个夹面可短时失力，每次最多 0.60 ms，累计最多 1.20 ms，且须恢复。跨越入口的失力按完整时长检查，须小于 0.41 ms。">From lift until depth first exceeds 4 mm, one face may lose grip for up to 0.60 ms at a time and 1.20 ms in total, with recovery. A dip crossing entry must last less than 0.41 ms in full.</span></li>
-     <li><b data-zh="轴承与挡圈 · 2 项">Bearing and circlip · 2 tasks</b><span data-zh="松手后先由三垫连续支承 105 ms。之后至退工具前，单垫可短时降至 0.075 N 或以下，单次最多 0.10 ms，累计最多 0.20 ms，且须恢复。">All three pads must support the part for 105 ms after release. Until withdrawal, one pad may then dip to 0.075 N or less for up to 0.10 ms at a time and 0.20 ms in total, with recovery.</span></li>
-     <li><b data-zh="双销检具">Gauge inspection</b><span data-zh="允许 012、0012、0112、0122 四种触测顺序。抬起超过 4.5 mm 才算另一次触测。每次都须对准并稳定接触 80 ms，峰值力小于 0.665 N。">Allowed visit orders are 012, 0012, 0112 and 0122. Lift more than 4.5 mm between visits. Every visit requires correct targeting, 80 ms of stable contact and peak force below 0.665 N.</span></li>
-     <li><b data-zh="柜门与箱盖 · 4 项">Cabinets and chests · 4 tasks</b><span data-zh="转钥匙后，门或盖的开角须连续 0.30 s 不小于 40°。可扶住或抽出钥匙。内置物品须始终至少部分留在内部，且不得触桌。">After a valid key turn, maintain an opening of at least 40° for 0.30 s. Support or key removal is allowed. Each loose item must remain at least partly inside and clear of the desk throughout.</span></li>
-     <li><b data-zh="耳套安装">Ear tip</b><span data-zh="双指夹住耳机本体，让扣好的耳套抬高超过 6 mm，连续 0.24 s 不接触外物。首个合格采样从零计时，中断即重新计时。">Grip the earbud with both fingers. Lift the attached tip more than 6 mm clear of outside contact for 0.24 s. The first valid sample starts the timer at zero. Any interruption resets it.</span></li>
+     <li><b data-zh="功能成功">Function</b><span data-zh="回合须通过全部适用的能力判据、必要的质量条件与外部验收。时限内可以重抓或重试。检验结果必须对应最后一次装配状态。">An episode passes when it meets all applicable skill, quality and external verification requirements. The robot may regrasp or retry within the time limit. Inspections must verify the final assembly.</span></li>
+     <li><b data-zh="安全合规">Safety</b><span data-zh="危险接触、损伤和操作越限单独记录。安全检查失败或缺测只影响安全合规率，功能判定和已有的结果分保持不变。">Safety checks cover hazardous contact, damage and operating limits. A failed or missing safety check affects only the safety rate. The functional result and earned points stand.</span></li>
+     <li><b data-zh="仿真诊断">Diagnostics</b><span data-zh="求解器告警、迭代上限、数值穿透和网格核查只供开发调试，均不参与计分或通过率统计。">Solver warnings, iteration limits, numerical penetration and mesh checks are developer diagnostics. They do not enter the score or either rate.</span></li>
     </ul>
    </details>
    <details>
-    <summary><span data-zh="缺少证据、未到达和安全停机怎样处理？">What if evidence is missing or motion stops?</span><i class="plus"></i></summary>
-    <p data-zh="PASS 和 FAIL 表示实测结果。NOT_REACHED 表示前置条件未满足，计入端到端失败。N/A 不参与计算。UNKNOWN 和 INVALID 保留计划权重，受影响的分数或通过率暂缺。有效性与运动安全本身不计分。有效回合未通过运动安全检查时，回合分为零。">PASS and FAIL are measured outcomes. NOT_REACHED counts as an end-to-end failure. N/A is excluded. UNKNOWN and INVALID retain their planned weight and withhold affected scores or rates. Validity and motion safety carry no points. A valid episode that fails the motion safety check scores zero.</p>
+    <summary><span data-zh="为什么回合可以得分，却没有通过？">How can a failed episode earn points?</span><i class="plus"></i></summary>
+    <p data-zh="例如 RJ45 网线插深和触点达标，插接得 100 分。锁舌与撤手通过，外部回拉失败且未获部分分，锁紧得 66.67 分。两项能力等权，回合得 83.33 分。由于回拉是必要的外部验收，功能判定为失败。">Suppose an RJ45 plug reaches the required depth and makes contact on all eight pins. Insertion earns 100. If the latch and release pass but the external pull earns zero, locking earns 66.67. The two skills average to 83.33 points. The episode fails because the pull is mandatory.</p>
    </details>
    <details>
-    <summary><span data-zh="在哪里核对分数和严格通过率？">Where can I check the two results?</span><i class="plus"></i></summary>
-    <p data-zh="打开 report.html 查看回合与判据。在 evaluation.json 的 summary.scorecard.groups[] 中，milli_score 是过程分，strict_rate 是严格通过率。summary.groups[] 中同名的 milli_score 沿用旧算法，取五项能力通过率的均值乘以 100，须有完整证据、完整时限和全部五项能力。">Open report.html for each episode and check. In evaluation.json, summary.scorecard.groups[] reports the graded milli_score and strict_rate. The earlier milli_score in summary.groups[] averages five capability pass rates and multiplies by 100. It requires full budgets, complete evidence and all five skills.</p>
+    <summary><span data-zh="哪些结果可以获得部分分？">When does a check earn partial credit?</span><i class="plus"></i></summary>
+    <p data-zh="失败项须在规定时间窗内有可量化的进度，最高得 95 分。例如柜门须连续打开 0.30 秒，保持 0.15 秒可得该项的 50 分。静止、对准等被动读数须有实际进展佐证。撤手、保持和回拉等补充项也须有对应能力的直接进展。每项的计分归属与证据要求可查 rules.csv 中的 score_axis 和 credit_evidence。">A failed check can earn up to 95 points for measurable progress in the required window. Holding a cabinet open for 0.15 of the required 0.30 seconds earns 50 on that check. Passive readings such as stillness need evidence of progress. Release, hold and pull checks also require direct progress in the same skill. See score_axis and credit_evidence in rules.csv.</p>
    </details>
    <details>
-    <summary><span data-zh="什么时候可以比较策略？">When can I compare policies?</span><i class="plus"></i></summary>
-    <p data-zh="使用相同的计划、机器人、观测、动作接口和完整时限，注明任务与能力覆盖范围。更新规则后重新生成计划。缺陷件和演示不计分，短测与混合采样只用于诊断。用 score verify 核验计划，用 verify-export 核对证据与媒体，用 audit 重放物理过程。">Match plans, robots, observations, actions and full time budgets. Report task and skill coverage. Regenerate plans after rule changes. Examples and faulty fixtures are excluded. Short runs and mixed sampling rates are diagnostic previews. Check the plan with score verify, evidence with verify-export and physics with audit.</p>
+    <summary><span data-zh="未到达和缺少证据有什么区别？">How do unreached checks differ from missing evidence?</span><i class="plus"></i></summary>
+    <p data-zh="NOT_REACHED 表示确认未进入该阶段，计为失败，该判据得零分。N/A 不参与计算。UNKNOWN 和 INVALID 保留计划权重，无法确定的指标留空。缺少功能证据时，不能发布完整的 MILLI 分数。">NOT_REACHED means the robot never reached the stage. It counts as a failure and earns zero. N/A is excluded. UNKNOWN and INVALID retain their planned weight. Indeterminate metrics stay blank. Missing functional evidence prevents a complete MILLI score.</p>
+   </details>
+   <details>
+    <summary><span data-zh="怎样核对和比较成绩？">How do I verify and compare results?</span><i class="plus"></i></summary>
+    <p data-zh="在 evaluation.json 的 summary.scorecard.groups[] 中查看 milli_score、functional_rate 和 safety_rate。dimension_scores 列出各能力得分，by_task 列出各任务明细。两项通过率均先在任务内计算，再对任务等权平均。">In evaluation.json, summary.scorecard.groups[] reports milli_score, functional_rate and safety_rate. See dimension_scores for skill scores and by_task for task results. Both rates average over tasks, giving each task equal weight regardless of episode count.</p>
+    <p data-zh="比较策略时须使用相同的计划、机器人、观测、动作接口和完整时限，注明任务与能力覆盖范围。规则更新后请重新生成计划。示例和缺陷件不计分，短测与混合采样结果只供诊断。">Compare policies on the same plan, robot, observations, actions and full time budget. Report task and skill coverage. Generate a fresh plan after rule changes. Examples and faulty fixtures are excluded. Short runs and mixed sampling rates are diagnostic previews.</p>
    </details>
   </div>
   <div class="control-study" id="comparisons" hidden></div>

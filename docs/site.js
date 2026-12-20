@@ -11,7 +11,7 @@ for(const [n,group] of Object.entries(release.shared)){
   }
 }
 const repo='https://github.com/milli-project/milli-project.github.io';
-const robots={ac:'AC-One',piper:'PiPER',l5:'L5',panda:'Panda',dual_piper:'Dual PiPER',tianji:'Tianji'};
+const robots=window.MILLI_UNIFIED.robot_names;
 const starts={feed:['From feeder','从料架取件'],handoff:['In-hand start','已夹持起步']};
 const camerasText={head:['Head','头部'],left_wrist:['Left wrist','左腕'],right_wrist:['Right wrist','右腕'],hand_camera:['Wrist','腕部'],wrist_cam:['Wrist','腕部'],robotwin_wrist:['Wrist','腕部']};
 const state={grid:false,page:0,key:'rj45',domain:'',arm:'',cell:1,robot:'ac',task:0,camera:'head',drive:'auto',base:false,search:'',axis:''};
@@ -119,7 +119,7 @@ function optionalResearch(){
   const panel=$('#comparisons');
   panel.hidden=!meta.comparisons.length;
   if(!panel.hidden){
-    const fields=[['method','Method','方法'],['task','Task','任务'],['robot','Robot','机器人'],['profile','Inputs','输入'],['split','Split','划分'],['seeds','Seeds','种子数'],['score','Strict success','严格成功率']];
+    const fields=[['method','Method','方法'],['task','Task','任务'],['robot','Robot','机器人'],['profile','Inputs','输入'],['split','Split','划分'],['seeds','Seeds','种子数'],['score','Functional success','功能成功率']];
     panel.innerHTML='<h3>'+t('Policy comparisons','策略对比')+'</h3><div class="table-wrap"><table class="results"><thead><tr>'+fields.map(([,en,cn])=>'<th scope="col">'+t(en,cn)+'</th>').join('')+'</tr></thead><tbody>'+
      meta.comparisons.map(row=>{
       const score=row.passed+' / '+row.trials+' ('+(100*row.passed/row.trials).toFixed(1)+'%)';
@@ -200,8 +200,8 @@ function playPreviews(){
   previewToggle.innerHTML=icon(galleryPaused?'play':'stop');
 }
 function showPreviews(){
-  const entries=group==='robots'?byKey.get('rj45').robots.map(arm=>['rj45',arm]):
-    group==='lens'?byKey.get('lens').robots.map(arm=>['lens',arm]):
+  const entries=group==='robots'?byKey.get('rj45').replay_robots.map(arm=>['rj45',arm]):
+    group==='lens'?byKey.get('lens').replay_robots.map(arm=>['lens',arm]):
     [['usb-c','ac'],['lens','ac'],['slide-cycle','ac'],['zipper','ac']];
   $('.examples').setAttribute('aria-label',t('Simulation examples','仿真演示'));
   $('.switcher').setAttribute('aria-label',t('Simulation gallery','仿真示例分组'));
@@ -220,10 +220,14 @@ function showPreviews(){
     const [key,arm]=entries[i],row=byKey.get(key);
     film(row,arm,button);
   }));
-  $('#robot-coverage').innerHTML=Object.entries(robots).map(([id,name])=>{
+  const coverage=new Map();
+  for(const [id,name] of Object.entries(robots)){
     const count=inventory.filter(row=>row.robots.includes(id)).length;
-    return `<a href="#robots/${id}"><strong>${name}</strong><span>${t(count+' tasks',count+' 项任务')}</span></a>`;
-  }).join('');
+    if(!coverage.has(count))coverage.set(count,[]);
+    coverage.get(count).push(`<a href="#robots/${id}">${escape(name)}</a>`);
+  }
+  $('#robot-coverage').innerHTML=[...coverage].sort(([a],[b])=>b-a).map(([count,links])=>
+    `<div><strong>${t(count+' tasks',count+' 项任务')}</strong><div>${links.join('')}</div></div>`).join('');
   playPreviews();
 }
 previewToggle.addEventListener('click',()=>{
@@ -272,7 +276,11 @@ const wall=window.MilliWall($('#mosaic'),{
   open:(key,arm,mode,element)=>film(byKey.get(key),arm,element)
 });
 // All media consumers resolve a task and robot through the same recording index.
+function replayArm(row,arm){
+  return row.replay_robots.includes(arm)?arm:row.replay_robots[0];
+}
 function recording(row,arm='ac'){
+  arm=replayArm(row,arm);
   const scene=scenes[row.task],run=scene?.runs[arm];
   if(run){
     const folder='everyday/library/';
@@ -323,7 +331,7 @@ function film(row,arm,element){
   const reel=recording(row,arm);
   show('film',element,`<section class="theater"><div class="media-heading">
     <h3 id="dialog-title">${escape(taskName(row))}</h3>${closeButton()}</div>
-    <nav aria-label="${t('Robot','机器人')}">${row.robots.map(id=>
+    <nav aria-label="${t('Robot','机器人')}">${row.replay_robots.map(id=>
       `<button data-reel="${id}" aria-pressed="${id===reel.arm}">${robots[id]}</button>`).join('')}</nav>
     <div class="player-host"></div>
     <a class="text-link task-link">${t('View task','查看任务')}${icon('next')}</a></section>`);
@@ -484,7 +492,7 @@ function compare(row,arm,button,allRobots=false){
   const alternate=inventory.find(r=>r.domain!==row.domain&&Object.keys(row.criteria).some(key=>covers(r,key)));
   const other=comparisonDefaults.find(entry=>entry.includes(row.task))?.find(key=>key!==row.task);
   const selected=other||alternate?.task||row.task;
-  const available=row.robots;
+  const available=row.replay_robots;
   show('compare',button,`<section class="comparison">
     <div class="media-heading"><h3 id="dialog-title">${t('Compare replays','对比回放')}</h3>${closeButton()}</div>
     <div class="compare-tools">
@@ -551,7 +559,7 @@ function compare(row,arm,button,allRobots=false){
     const all=partner.value==='all',right=byKey.get(partner.value);
     robot.parentElement.hidden=all;
     if(!all&&resetRobot){
-      const choices=right.robots;
+      const choices=right.replay_robots;
       robot.innerHTML=options(choices.map(id=>[id,robots[id]]),choices.find(id=>id!==arm&&row===right)||choices[0]);
     }
     const entries=all?available.map(id=>[row,id]):[[row,arm],[right,robot.value]];
@@ -597,28 +605,28 @@ function stageName(label){
 }
 
 const ruleText=value=>escape(zh()?value:window.MILLI_RULES_EN?.[value]||value);
-const axisRules=(row,key)=>row.rules.filter(r=>r.group===key);
-// Selected rows from milli-63-v2. A single rule can constrain several quantities.
-// Keep the rule key with each display value so the catalog test can verify it.
+const axisRules=(row,key)=>row.rules.filter(r=>r.score_axis===key);
+// Selected outcomes from milli-63-v4. A single rule can constrain several quantities.
+// Each row keeps its rule key so tests can check the threshold and scoring axis.
 const examples={
   mounting:[
     {task:'lens-seat',fields:[
       ['final_seat','Radial offset','径向偏心','≤ 50','µm'],
       ['final_seat','Absolute height error','高度绝对误差','< 12','µm'],
       ['final_seat','Lens tilt','镜片倾角','< 0.08','°']
-    ]},
+    ],note:['In the final 150 ms, each of the three supports must carry more than 6% of the lens weight.','最后 150 ms 内，三个支点各自承受的载荷都须超过镜片自重的 6%。']},
     {task:'lens',fields:[
       ['lateral_mm','Lateral offset','横向偏差','< 0.88','mm'],
       ['height_mm','Absolute height error','高度绝对误差','< 0.42','mm'],
       ['tilt_deg','Lens tilt','镜头倾角','< 1.2','°']
-    ],note:['Lift the lens more than 7 mm above the camera body. The evaluator checks alignment at the end of the task.','先将镜头提至机身上方超过 7 mm。任务结束时检查镜头的位置和倾角。']}
+    ],note:['Final alignment requires credit for lifting or inserting the lens. A lift must clear the camera body by more than 7 mm.','提起或插入镜头至少有一项得分，终态对位才可得分。提起时镜头相对机身的高度须超过 7 mm。']}
   ],
   insertion:[
     {task:'usb-c',fields:[
       ['depth','Absolute depth error','插入深度绝对误差','< 0.040','mm'],
       ['alignment','Lateral offset','横向偏移','< 0.18','mm'],
       ['alignment','Angular error','姿态角误差','< 1.5','°']
-    ],note:['The evaluator accounts for backing plate movement and checks the fit over the final 200 ms.','扣除背托位移后计算插深误差，在最后 200 ms 内检查配合状态。']},
+    ],note:['Depth accounts for backing plate motion. Alignment in the final 200 ms requires credit for depth, contact or retention.','插深误差已扣除背托位移。插深、触点接触或卡扣保持至少有一项得分，末段 200 ms 的对位才可得分。']},
     {task:'mac-usb',fields:[
       ['insertion_depth','Depth error','插深偏差','[−0.5, +0.36]','mm'],
       ['lateral_mm','Radial offset','径向偏移','< 0.18','mm'],
@@ -627,9 +635,10 @@ const examples={
   ],
   locking:[
     {task:'ffc',fields:[
-      ['locked','Residual lid angle','翻盖闭合残角','< 3','°'],
-      ['locked','Minimum cam force','最小凸轮接触力','> 0.005','N']
-    ],note:['The cam must hold the cable over the final 100 ms. A separate pull test checks retention under load.','最后 100 ms 内，凸轮须持续压紧排线。另通过回拉检验带载保持。']},
+      ['locked','Absolute lid angle','翻盖角度绝对值','< 3','°'],
+      ['locked','Minimum cam force','最小凸轮接触力','> 0.005','N'],
+      ['stable','Axial cable drift','排线端轴向漂移','< 15','µm']
+    ],note:['The cam must hold the cable for the final 100 ms. Drift can score only if the lock earns credit.','最后 100 ms 内，凸轮须持续压紧排线。只有锁紧判据得分，排线漂移这一项才可得分。']},
     {task:'bottle',fields:[
       ['clockwise_deg','Net tightening angle','净旋紧角度','≥ 450','°'],
       ['gap_mm','Cap clearance','瓶盖与瓶口间隙','[−0.08, 0.14)','mm'],
@@ -638,14 +647,15 @@ const examples={
   ],
   loosening:[
     {task:'m3-loosen',fields:[
-      ['undo.angle','Reverse turns','反拧圈数','11.6–12.4','rev'],
+      ['undo.angle','Net reverse turns','反拧净圈数','11.6–12.4','rev'],
       ['undo.depth','Remaining depth','剩余插深','6.00 ± 0.15','mm'],
       ['undo.drift','Depth variation','末段深度极差','< 10','µm']
-    ]},
+    ],note:['Turns and drift require credit for hex key engagement, rotation under load or thread pitch.','扳手入孔、承力转动或螺距至少有一项得分，反拧圈数和插深极差才可得分。']},
     {task:'cabinet',fields:[
       ['turned','Lock rotation','锁芯转角','≥ 80','°'],
-      ['open_deg','Door opening angle','柜门开角','≥ 40','°']
-    ],note:['Turn the lock with the key seated. Keep the door open for at least 0.3 s after unlocking.','钥匙到位后转动锁芯。开锁后柜门须保持规定开角至少 0.3 s。']}
+      ['open_deg','Door opening angle','柜门开角','≥ 40','°'],
+      ['open_hold_s','Continuous hold','连续保持时间','≥ 0.3','s']
+    ],note:['Turn the lock with the key seated. After unlocking, keep the door at or above 40° with the key in or out.','钥匙到位后转动锁芯。开锁后柜门须持续保持至少 40° 的开角，钥匙可保留或抽出。']}
   ],
   inspection:[
     {task:'gauge-inspect',fields:[
@@ -738,19 +748,25 @@ function showAxis(key,update){
     try{history.replaceState(null,'','#capabilities/'+key)}catch(_){}
   }
 }
+function outcomeLabel(rule){
+  if(!rule.score_axis||rule.group===rule.score_axis)return '';
+  const label=rule.group==='verification'?t('Verification','外部验收'):t('Final state','终态');
+  return `<small class="outcome-label">${label}</small>`;
+}
 function ruleLine(rule){
   const unit=zh()&&rule.unit&&rule.unit!=='bool'?' · '+ruleText(rule.unit):'';
-  return `<div><dt>${ruleText(rule.requirement)}</dt><dd>${ruleText(rule.window)}${unit}</dd></div>`;
+  return `<div><dt>${outcomeLabel(rule)}${ruleText(rule.requirement)}</dt><dd>${ruleText(rule.window)}${unit}</dd></div>`;
 }
 function inspectCriterion(opener,row,key){
   const a=axisByKey(key),checks=axisRules(row,key);
   const fields=checks.map(r=>`<li><code>${escape(r.key)}</code><code>${escape(r.source)}</code>
-    <code>${escape(r.requires.join(', ')||'—')}</code></li>`).join('');
+    <code>${escape(r.requires.join(', ')||'—')}</code>
+    ${r.credit_evidence.length?`<span class="evidence">${t('Credit requires a positive score on at least one of','以下至少一项得分须大于零')} <code>${escape(r.credit_evidence.join(', '))}</code></span>`:''}</li>`).join('');
   show('measures',opener,`<section class="cases measure-card" data-axis="${key}">
     <div class="media-heading"><div><p class="dimension-name">${escape(colLabel(a))}<span>${domainName(row.domain)}</span></p>
     <h3 id="dialog-title">${escape(taskName(row))}</h3></div>${closeButton()}</div>
     <p class="mono measure-id">${unified.version} · ${escape(row.task)}</p><dl>${checks.map(ruleLine).join('')}</dl>
-    <p class="note">${t('These checks cover this capability only. A strict pass requires all applicable conditions for the task.','此处仅列出这项能力的判据。严格通过还需满足任务的全部适用条件。')}</p>
+    <p class="note">${t('Each check contributes once to this skill. Final state and verification checks need positive evidence from the skill’s direct checks. Safety is reported separately.','每条判据仅计入本能力一次。终态和外部验收计分前，本能力至少一条直接判据须有正分。安全合规率单独报告。')}</p>
     <details><summary>${t('Evidence and prerequisites','证据与前置条件')}<i class="plus"></i></summary>
     <ul><li class="field-label"><span>${t('Check','判据')}</span><span>${t('Source','来源')}</span><span>${t('Requires','前置条件')}</span></li>${fields}</ul></details>
     <a class="text-link" href="${stationHash(row)}">${t('View task','查看任务')}${icon('next')}</a></section>`);
@@ -791,25 +807,24 @@ $('#matrix-content').addEventListener('click',e=>{
 });
 function acceptanceGates(row){
   const groups=[
-    ['quality',t('Quality','质量')],
-    ['verification',t('External verification','外部验证')],
-    ['validity',t('Validity','有效性')]
+    ['quality',t('Required for functional success','功能成功的必要条件')],
+    ['verification',t('Required verification','必要的外部验收')],
+    ['safety',t('Safety compliance','安全合规')]
   ];
   const sections=groups.map(([key,label])=>{
-    const rules=axisRules(row,key);
+    const rules=row.rules.filter(r=>!r.score_axis&&r.group===key);
     if(!rules.length)return '';
     return `<h4>${label}</h4><dl>${rules.map(ruleLine).join('')}</dl>`;
   }).join('');
   if(!sections)return '';
-  return `<details class="gates"><summary>${t('Other required checks','其他必选判据')}<i class="plus"></i></summary>${sections}</details>`;
+  return `<details class="gates"><summary>${t('Additional checks and safety','其他判据与安全合规')}<i class="plus"></i></summary>${sections}</details>`;
 }
 function taskIndicators(row){
   const tags=axes.filter(a=>covers(row,a.key));
-  const top=tags.map(a=>`<a data-axis="${a.key}" href="#capabilities/${a.key}">${colLabel(a)}</a>`).join('');
-  const table=tags.flatMap(a=>axisRules(row,a.key).map(r=>`<tr data-axis="${a.key}"><td>${colLabel(a)}</td><th scope="row">${ruleText(r.requirement)}</th><td>${ruleText(r.window)}${zh()&&r.unit&&r.unit!=='bool'?'<br>'+ruleText(r.unit):''}</td></tr>`)).join('');
-  return `<div class="task-axes">${top}</div><div class="metric-list"><table><caption class="sr">${escape(taskName(row))}</caption>
+  const table=tags.flatMap(a=>axisRules(row,a.key).map(r=>`<tr data-axis="${a.key}"><td><a href="#capabilities/${a.key}">${colLabel(a)}</a></td><th scope="row">${outcomeLabel(r)}${ruleText(r.requirement)}</th><td>${ruleText(r.window)}${zh()&&r.unit&&r.unit!=='bool'?'<br>'+ruleText(r.unit):''}</td></tr>`)).join('');
+  return `<div class="metric-list"><table><caption class="sr">${escape(taskName(row))}</caption>
     <thead><tr><th scope="col">${t('Skill','能力')}</th><th scope="col">${t('Physical check','物理判据')}</th><th scope="col">${t('Window','时段及单位')}</th></tr></thead><tbody>${table}</tbody></table>
-    <p>${t('Protocol v2 · Capability checks. A strict pass also requires all applicable quality, validity and verification checks.','评测协议 v2 · 以上为能力判据。严格通过还需满足适用的质量、有效性和外部验证条件。')}</p></div>${acceptanceGates(row)}`;
+    <p>${t('Functional success requires every applicable skill, quality and verification check. Safety is reported separately.','功能成功须通过所有适用的能力判据、质量条件和外部验收。安全合规率单独统计。')}</p></div>${acceptanceGates(row)}`;
 }
 
 function options(entries,selected){
@@ -818,7 +833,7 @@ function options(entries,selected){
 const normalized=s=>s.toLowerCase().replace(/[\s._-]/g,'');
 const searchIndex=new Map(inventory.map(row=>[row.task,normalized([
   row.task,row.native_id,row.siteId,row.en,row.zh,row.domain,
-  covers(row,'mounting')?'安装定位':'',covers(row,'inspection')?'主动检验':'',...row.robots.map(r=>robots[r]),
+  covers(row,'mounting')?'安装定位':'',covers(row,'inspection')?'主动检验':'',...row.robots.flatMap(r=>[r,robots[r]]),
   ...row.rules.flatMap(r=>[r.key,r.requirement,window.MILLI_RULES_EN[r.requirement]]),
   ...axes.filter(a=>covers(row,a.key)).flatMap(a=>a.name)
 ].join(' '))]));
@@ -842,7 +857,7 @@ function gridPage(rows){
   return rows.slice(start,start+pageSize).map(row=>{
     return `<button type="button" data-key="${row.task}" class="library-item">
       <span class="grid-frame"><img src="${still(row,state.arm||'ac')}" alt="" loading="lazy">
-        <span>${icon('play')}${t('Replay','回放')}</span></span>
+        <span>${icon('play')}${t('Replay','回放')}${state.arm?' · '+robots[replayArm(row,state.arm)]:''}</span></span>
       <small>${domainName(row.domain)}</small><strong>${escape(taskName(row))}</strong>
     </button>`;
   }).join('');
@@ -919,6 +934,11 @@ function list(){
   $('#domains').innerHTML=domainButtons(state.domain);
   $('#axis-filter').value=state.axis;
   $('#robot-filter').value=state.arm;
+  const note=$('#replay-note');
+  note.hidden=!state.arm||!match.some(row=>!row.replay_robots.includes(state.arm));
+  note.textContent=note.hidden?'':t(
+    `${robots[state.arm]} supports these tasks. No recordings are available for this robot. Previews show AC-One.`,
+    `${robots[state.arm]} 支持这些任务，暂未收录该机型的回放。预览使用 AC-One 的录像。`);
   $('#coverage').textContent=t(match.length+(match.length===1?' task':' tasks'),match.length+' 项任务');
   $('#matches').textContent=match.length+' / '+inventory.length;
   // Changing the active task keeps the existing rail, thumbnails and scroll position.
@@ -952,7 +972,7 @@ function applyAxis(key){
   resetFilters();state.axis=key;applyFilters();
 }
 function choose(row,arm='ac',push=false){
-  if(!row.robots.includes(arm))arm='ac';
+  arm=replayArm(row,arm);
   if(row.station)select(row.station,row.sub,arm,'head',false,push);
   else{
     Object.assign(state,{key:row.task,cell:null,task:0,robot:arm,camera:'split',drive:'auto',base:false});
@@ -1004,13 +1024,13 @@ function taskHeader(row){
     <h3>${escape(taskName(row))}</h3></header>`;
 }
 function robotSelector(row,arm){
-  if(row.robots.length===1)return '<span class="solo">'+robots[arm]+'</span>';
-  return `<label class="selector"><select id="robot" aria-label="${t('Robot','机器人')}">${options(row.robots.map(k=>[k,robots[k]]),arm)}</select></label>`;
+  if(row.replay_robots.length===1)return '<span class="solo">'+robots[arm]+'</span>';
+  return `<label class="selector"><select id="robot" aria-label="${t('Robot','机器人')}">${options(row.replay_robots.map(k=>[k,robots[k]]),arm)}</select></label>`;
 }
 function bindRobot(row){
   $('#robot')?.addEventListener('change',e=>{
     const next=e.target.value;
-    if(state.arm)state.arm=next;
+    if(state.arm&&row.replay_robots.includes(state.arm))state.arm=next;
     if(row.station){
       const {views}=viewFor(row.station,next,false);
       select(row.station,row.sub,next,views.includes(state.camera)?state.camera:views.find(x=>x!=='head')||'head');
@@ -1118,17 +1138,15 @@ function caseSheet(element,task,arm){
   filter(selected?selected[1]:(base?'dev':splits[0]),selected||undefined);
 }
 function scoreGuide(row){
-  const milestones=row.milestones.map(key=>row.rules.find(r=>r.key===key));
-  const operations=row.rules.filter(r=>['quality','verification'].includes(r.group)&&r.key!=='motion_safe');
-  const skillWeight=operations.length?Math.round(unified.points.skill_weight*100):100;
-  const title=t('Scoring this task','本任务如何计分');
-  const rules=milestones.map(r=>`<li><code>${escape(r.key)}</code> ${ruleText(r.requirement)}</li>`).join('');
-  const count=Object.keys(row.criteria).length;
-  const mix=t(`${count} applicable skill${count>1?'s':''} · ${skillWeight}%`,`${count} 项适用能力 · ${skillWeight}%`)+
-    (operations.length?t(`　${operations.length} operation check${operations.length===1?'':'s'} · ${100-skillWeight}%`,`　${operations.length} 条操作判据 · ${100-skillWeight}%`):'');
-  return `<section class="task-score"><div><h4>${title}</h4><a href="#evaluation">${t('Scoring formulas','评分公式')}${icon('next')}</a></div>
-    <p>${mix}</p><p>${milestones.length>1?t('The highest milestone score caps each component.','取以下里程碑的最高分作为各项得分上限。'):t('This milestone caps each component.','以下里程碑的得分决定各项得分上限。')}</p>
-    <ul>${rules}</ul></section>`;
+  const skills=axes.filter(a=>covers(row,a.key));
+  const terminal=row.rules.some(r=>r.score_axis&&r.score_axis!==r.group);
+  const summary=skills.map(a=>{
+    const n=axisRules(row,a.key).length;
+    return `<li><button type="button" data-axis="${a.key}" data-score="${a.key}" aria-haspopup="dialog">${colLabel(a)} <span>${t(n+(n===1?' check':' checks'),n+' 条判据')}</span>${icon('next')}</button></li>`;
+  }).join('');
+  return `<section class="task-score"><div><h4>${t('Scoring this task','本任务如何计分')}</h4><a href="#evaluation">${t('Scoring formulas','评分公式')}${icon('next')}</a></div>
+    <ul>${summary}</ul><p>${skills.length>1?t('Average the checks for each skill, then average the skills equally.','先计算每项能力的判据均分，再对各项能力等权平均。'):t('The episode score is the mean of these checks.','本回合得分为这些判据的平均分。')}
+    ${terminal?t('Final state and verification checks need evidence of progress in the same skill.','终态与外部验收计分须有同一能力的实际进展为证。'):''}</p></section>`;
 }
 let disposePlayer=()=>{};
 let requestedView='';
@@ -1151,6 +1169,7 @@ function viewer(){
     <div class="player-host"></div>${instruction}${scoreGuide(row)}${taskIndicators(row)}
     <div class="record-details"></div>`;
   bindRobot(row);
+  for(const b of $$('.task-score [data-score]'))b.onclick=()=>inspectCriterion(b,row,b.dataset.score);
   const compareButton=$('.compare-link');
   compareButton.onclick=()=>compare(row,reel.arm,compareButton);
   disposePlayer=player(container.querySelector('.player-host'),row,reel,false,requestedView);
@@ -1293,7 +1312,7 @@ function fromUrl(init=false){
   if(state.axis)showAxis(state.axis,false);
   requestedView=params.get('view')||'';
   if(target&&u)select(+u[1],+u[2],state.arm||u[3],u[4],false,false,!!u[5],u[6]);
-  else if(target)choose(target,state.arm||daily[2]);
+  else if(target)choose(target,target.replay_robots.includes(state.arm)?state.arm:daily[2]);
   else if(query)applyFilters();
   else{list();viewer();jump($('#workcells'));return}
   requestAnimationFrame(()=>goCell(init));

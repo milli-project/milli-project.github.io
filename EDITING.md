@@ -12,7 +12,7 @@ Edit [docs/research.js](docs/research.js) to populate these sections. Empty arra
 | `affiliations` | List of `name` entries with optional `url` and `indices`. |
 | `paper` | Published paper or preprint URL. The Industrial v1.0 metric guide is in the archives. |
 | `simulator` | Public simulator repository URL. The header, resources and install command point to the public benchmark. Keep them consistent with this URL. When updating installer links, keep package links and checksums in docs/site.js on the same published release. The primary source ZIP uses the catalog revision. The v1.0 task registry is versioned separately. |
-| `comparisons` | Rows with `method` including version, `task`, `robot`, `profile`, `split`, `seeds`, integer `passed`, positive integer `trials` and a public `source` URL. The page derives the strict success percentage. |
+| `comparisons` | Rows with `method` including version, `task`, `robot`, `profile`, `split`, `seeds`, integer `passed`, positive integer `trials` and a public `source` URL. The page derives the functional success percentage. |
 | `matchedMedia` | Each pair has a `title` and video URLs in `simulation` and `robot`. Supply only matched views approved for public release. |
 
 ## Capability and task data
@@ -23,6 +23,8 @@ Regenerate both `docs/data/unified.js` and `docs/data/unified.csv` from the same
 python3 tools/export_catalog.py ../MILLI
 python3 tools/export_catalog.py ../MILLI --check
 ```
+
+Use `robots` for the task filter and `replay_robots` for the player and comparison dialog. Keep the recorded robot visible when previewing a task supported by a robot without footage. Use `score_axis` for points, `group` for functional and safety reporting, and `credit_evidence` for the conditions on passive readings. Keep the source ZIP, formulas and scoring links pinned to the exported revision.
 
 Review changed rule descriptions and time windows in `docs/data/rules-en.js`. The keys must match the original Chinese exactly. Keep units, thresholds and inclusive versus exclusive bounds consistent. Review the default partners for the replay comparison dialog in `docs/site.js` when capability applicability changes. If the task set changes, update the static metadata, share card and documentation alongside the catalog.
 
@@ -70,11 +72,11 @@ node tests/media.cjs http://127.0.0.1:8000/
 python3 tests/score.py ../MILLI
 ```
 
-The decoder test needs H.264 support. It verifies all 225 task/robot routes have distinct recordings and that their last frames decode. The scoring test compares the displayed scoring rules with the pinned benchmark. Keep the MathML in #evaluation and the formula checks in tests/library.cjs in sync with the scorer. Recheck the illustrative thresholds and affected tasks after changes to the protocol.
+The decoder test needs H.264 support. It verifies all 225 recorded task/robot routes have distinct recordings and that their last frames decode. The scoring test compares the displayed scoring rules with the pinned benchmark. Keep the MathML in #evaluation and the formula checks in tests/library.cjs in sync with the scorer. Recheck the illustrative thresholds and affected tasks after changes to the protocol.
 
 - Use the preview command in [README.md](README.md). Test English and Chinese on both narrow and wide screens. Check the five tabs, arrow keys, matrix links, task filters and workcell search.
 - Select a case and its matched perturbation. Check the robot cameras, recordings, keyframes and interactive bearing assembly. Verify the CSV downloads, citation and English and Chinese guide links.
-- Compare the matrix with the 63 unique task IDs in the unified catalog. Check that every active task and capability pair opens its v2 rules. Verify filter round trips, empty results, gallery pagination, and both new and archived links.
+- Compare the matrix with the 63 unique task IDs in the unified catalog. Check that every active task and capability pair opens its v4 checks, including terminal evidence assigned to the skill. Verify filter round trips, empty results, gallery pagination, and both new and archived links.
 - Only add results with a public protocol and supporting evidence for the complete comparison group. Illustrative recordings cannot establish a success rate.
 
 Newsreader and the local Noto Serif SC subset are served as self-hosted WOFF2 files. The CJK subset is renamed MILLI Han. New characters fall back to the reader’s local serif font.
