@@ -4,35 +4,43 @@
 
 ## Unified task catalog
 
-The website uses `milli-63-v4` for 63 tasks on 13 robots. Industrial and Everyday label the two domains in the same catalog. All 435 supported task–robot combinations can be selected in the task filter. The player offers the 225 combinations with published recordings.
+The catalog covers 93 tasks across 13 robots. All 465 task–robot combinations can be selected in the task filter. The player offers 255 recordings. `scorecard_tasks` counts the 63 Industrial and Everyday tasks evaluated under `milli-63-v4`. The 30 Scientific tasks have separate acceptance tests.
 
 [unified.csv](docs/data/unified.csv) is UTF-8 with a byte order mark. Read it with `encoding="utf-8-sig"` in Python. Each row represents one task.
 
 | Field | Meaning |
 | --- | --- |
-| `task` | Unique task slug used in evaluation reports, for example `usb-c` or `lens` |
+| `task` | Unique site key, for example `usb-c`, `lens` or `s17` |
 | `native_id` | Execution ID, for example `2` or `life/lens`. Preserve this column as text when reading the CSV. |
-| `domain` | `industrial` (33 tasks) or `everyday` (30 tasks) |
+| `domain` | `industrial` (33 tasks), `everyday` (30 tasks) or `scientific` (30 tasks) |
 | `zh`, `en` | Chinese and English task labels |
-| `robots` | Space-separated IDs of supported robots. Together the rows contain 435 pairs. |
-| `replay_robots` | The subset of robot IDs with a published recording for this task. Together the rows contain 225 pairs. |
-| `mounting`, `insertion`, `locking`, `loosening`, `inspection` | A value of 1 means the skill is tested. The column totals are 31, 43, 28, 13 and 9. A task can test multiple skills. |
+| `robots` | Space-separated IDs of supported robots. Together the rows contain 465 pairs. |
+| `replay_robots` | The subset of robot IDs with a published recording for this task. Together the rows contain 255 pairs. |
+| `mounting`, `insertion`, `locking`, `loosening`, `inspection` | A value of 1 means the skill is tested. The column totals are 61, 47, 40, 21 and 34. A task can test multiple skills. |
 
-The same rows in `window.MILLI_UNIFIED.tasks` include `criteria` and `rules`. A criterion groups check keys under a capability. Each rule declares its group, source, requirement, unit, time window and prerequisites. The `group` identifies the measurement owner. The `score_axis` assigns a scored check to one capability. Of 812 public checks, 472 carry points, including 114 terminal checks from quality and verification. An empty axis leaves a check outside the point average. When `credit_evidence` lists keys, a positive score on at least one of them is required for credit. Terminal checks also need a positive direct check on the same skill.
+For scored tasks, the rows in `window.MILLI_UNIFIED.tasks` include `criteria` and `rules`. A criterion groups check keys under a capability. Each rule declares its group, source, requirement, unit, time window and prerequisites. The `group` identifies the measurement owner. The `score_axis` assigns a scored check to one capability. Of 812 public checks, 472 carry points, including 114 terminal checks from quality and verification. An empty axis leaves a check outside the point average. When `credit_evidence` lists keys, a positive score on at least one of them is required for credit. Terminal checks also need a positive direct check on the same skill.
 
 For Industrial tasks, join `siteId` to `task_id` in `dimensions.csv` and `metrics.csv`, or to `task` in `cases.csv`. The URL uses the workcell number (`station`) and zero-based task position (`sub`). Everyday uses the task slug as `siteId`. For example, [USB-C](https://milli-project.github.io/?lang=en#workcells/2/0/ac/head) and [camera lens](https://milli-project.github.io/?lang=en#workcells/everyday/lens/ac) both test insertion and locking.
 
 The catalog records its source commit in `revision`, protocol in `version` and rule digest in `rules_sha256`. Use [tools/export_catalog.py](tools/export_catalog.py) with the matching simulator checkout. Regenerate plans whenever the rule digest changes. Keep the source revision and digest with results, since physical checks can change within a protocol version.
 
+## Scientific acceptance records
+
+The `scientific_revision` identifies the instrument suite. Each `science` object holds the workcell ID, field, instrument, instructions, acceptance conditions and primary measurement. The keys of `criteria` identify capabilities in the suite’s task definitions. Their values are workcell IDs. `rules` is empty because these tasks do not enter the v4 scorecard. Video chapters use zero-based frame indices at 50 fps.
+
+Join [scientific.csv](docs/data/scientific.csv) to the matrix on `task`. The 316 simulated trials include 30 filmed `primary` trials, 30 designated `negative` trials and 256 `other` trials. `episode` identifies a trial. `metric` and `metric_zh` name the primary measurement. Compare `value` with `inclusive_limit` in `unit`. Missing readings leave `value` and `within_limit` blank. `passed` reflects all acceptance conditions. `failed_checks` and `failed_checks_zh` list unmet conditions.
+
+213 trials passed, 49 met the numerical limit but failed other checks, 30 exceeded the limit and 24 lacked a valid reading. The series includes deliberately constructed failures. These counts describe verification cases and do not estimate policy performance.
+
 ## Reading a unified result
 
-Open `report.html` or inspect `evaluation.json` under `summary.scorecard.groups[]`. The [report guide](https://github.com/milli-project/MILLI/blob/a67fcc328b5d0ee8ea2ffec2e40b5485667cd101/docs/evaluation.md#reading-evaluationjson) describes three complementary results.
+Open `report.html` or inspect `evaluation.json` under `summary.scorecard.groups[]`. The [report guide](https://github.com/milli-project/MILLI/blob/fb765d3af18dc556b8a6cc06725be84c4993388c/docs/evaluation.md#reading-evaluationjson) describes three complementary results.
 
-- `milli_score` measures the outcomes on a 0–100 scale. [milli.points/3](https://github.com/milli-project/MILLI/blob/a67fcc328b5d0ee8ea2ffec2e40b5485667cd101/milli_eval/points.py) gives a passing check 100, measurable shortfalls at most 95 and unreached checks zero. Evidence requirements apply before averaging. Average the checks for each skill, then average the applicable skills for the episode. Average episode scores within a task for `task_score`. For the group score, average each skill across episodes per task, then across its applicable tasks, then across covered skills.
+- `milli_score` measures the outcomes on a 0–100 scale. [milli.points/3](https://github.com/milli-project/MILLI/blob/fb765d3af18dc556b8a6cc06725be84c4993388c/milli_eval/points.py) gives a passing check 100, measurable shortfalls at most 95 and unreached checks zero. Evidence requirements apply before averaging. Average the checks for each skill, then average the applicable skills for the episode. Average episode scores within a task for `task_score`. For the group score, average each skill across episodes per task, then across its applicable tasks, then across covered skills.
 - `functional_rate` gives each task equal weight. Functional success requires the applicable skills, required quality conditions and external verification. A retry within budget is allowed. The final assembly must satisfy the required outcome checks.
 - `safety_rate` averages safety compliance across tasks independently. A safety failure or missing safety measurement leaves the functional verdict and earned points unchanged.
 
-Unresolved outcome evidence can withhold the affected results. Simulator diagnostics stay outside the public scorecard. Use matching full-budget plans for comparisons and regenerate plans after rule changes. The [evidence mapping](https://github.com/milli-project/MILLI/blob/a67fcc328b5d0ee8ea2ffec2e40b5485667cd101/milli_eval/outcomes.py) and [regression tests](https://github.com/milli-project/MILLI/blob/a67fcc328b5d0ee8ea2ffec2e40b5485667cd101/tools/test_points.py) document the scoring conditions.
+Unresolved outcome evidence can withhold the affected results. Simulator diagnostics stay outside the public scorecard. Use matching full-budget plans for comparisons and regenerate plans after rule changes. The [evidence mapping](https://github.com/milli-project/MILLI/blob/fb765d3af18dc556b8a6cc06725be84c4993388c/milli_eval/outcomes.py) and [regression tests](https://github.com/milli-project/MILLI/blob/fb765d3af18dc556b8a6cc06725be84c4993388c/tools/test_points.py) document the scoring conditions.
 
 ## Replay sources
 
@@ -176,7 +184,9 @@ The five original demonstration videos are in `docs/assets/films/`. The small pr
 
 ## 中文说明
 
-[统一任务矩阵](docs/data/unified.csv)以任务为单位，共 63 行。工业 33 项，日常 30 项，13 种机器人共支持 435 个任务与机器人组合，其中 225 个组合有回放。`task` 是评测报告中的唯一标识，`native_id` 用于运行任务，`robots` 列出适用机型，`replay_robots` 列出实际收录的回放机型，两列均按空格分隔。安装定位、插接、锁紧、松脱、主动检验分别覆盖 31、43、28、13、9 项任务。
+[统一任务矩阵](docs/data/unified.csv)以任务为单位，共 93 行。工业 33 项、日常 30 项、科学 30 项，13 种机器人共支持 465 个任务与机器人组合，其中 255 个组合有回放。`task` 是网页目录中的唯一标识，`native_id` 用于运行任务，`robots` 列出适用机型，`replay_robots` 列出实际收录的回放机型，两列均按空格分隔。安装定位、插接、锁紧、松脱、主动检验分别覆盖 61、47、40、21、34 项任务。
+
+[科学仪器验收记录](docs/data/scientific.csv)通过 `task` 与矩阵关联，包含 316 个回合。`primary` 对应视频。`value` 和 `within_limit` 留空表示没有有效读数。`passed` 综合所有条件，`failed_checks_zh` 给出具体未通过的条件。科学任务独立验收，不参与 v4 计分。
 
 [网页目录](docs/data/unified.js)记录主仓提交、协议版本、规则摘要和各项物理判据。`milli-63-v4` 的 812 条公开判据中，472 条计分。`score_axis` 表示唯一计分归属，`credit_evidence` 列出取分所需的进展证据。`milli.points/3` 在每项能力内先按任务等权汇总回合均分，再按能力等权计算 MILLI 分数。功能成功须通过全部适用的能力判据、必要质量条件和外部验收。功能成功率与安全合规率均按任务等权统计，安全合规与功能判定彼此独立。[日常任务影像](docs/everyday/READ-ME.txt)中的 180 条回放仅用作示例。
 

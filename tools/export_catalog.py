@@ -70,7 +70,65 @@ def attach_routes(source, tasks):
         raise ValueError(f"Unmapped entries: {list(ids)}, {list(routes)}, {list(replays)}, {list(scenes)}")
 
 
-def export(source):
+def instruments(root):
+    """Join each instrument to its actual recorded trial and all verification trials."""
+    if root is None:
+        # The instrument delivery is independent of the public simulator checkout.
+        catalog = read_literal("data/unified.js", "window.MILLI_UNIFIED =")
+        return [r for r in catalog["tasks"] if r["domain"] == "scientific"]
+
+    from scientific import export_scientific
+    from scientific_checks import failed_checks
+
+    rows = export_scientific(root)
+    index = {row["science"]["id"]: row for row in rows}
+    with (root / "reports/episodes.csv").open(encoding="utf-8-sig", newline="") as f:
+        for trial in csv.DictReader(f):
+            row = index[trial["任务"]]
+            details = row["science"]
+            value = float(trial["数值"]) if trial["数值"] else None
+            within = None if value is None else value <= details["limit"]
+            if (trial["机器人模型"] not in row["robots"]
+                    or float(trial["上限（含）"]) != details["limit"]
+                    or trial["主值在限内"] != {None: "", False: "0", True: "1"}[within]):
+                raise ValueError(f"Inconsistent measurement {trial['回合']}")
+            details.setdefault("episodes", []).append({
+                "id": trial["回合"], "role": trial["角色"], "value": value, "within": within,
+                "passed": trial["是否通过"] == "1", "failed": failed_checks(trial),
+            })
+    return rows
+
+
+def verification_table(rows):
+    table = io.StringIO(newline="")
+    writer = csv.writer(table, lineterminator="\n")
+    writer.writerow(["task", "episode", "role", "robot", "metric", "metric_zh", "value",
+                     "inclusive_limit", "unit", "within_limit", "passed", "failed_checks", "failed_checks_zh"])
+    seen = set()
+    if [r["task"] for r in rows] != [f"s{i:02}" for i in range(1, 31)]:
+        raise ValueError("Expected Scientific tasks S01–S30 in order")
+    for row in rows:
+        d = row["science"]
+        primary = [e for e in d["episodes"] if e["role"] == "primary"]
+        if (row["rules"] or row["robots"] != row["replay_robots"] or len(row["robots"]) != 1
+                or len(primary) != 1 or not primary[0]["passed"] or primary[0]["value"] != d["value"]):
+            raise ValueError(f"Inconsistent recording for {row['task']}")
+        for e in d["episodes"]:
+            value = e["value"]
+            within = None if value is None else value <= d["limit"]
+            if (e["id"] in seen or not e["id"].startswith(d["id"] + ".") or within != e["within"]
+                    or (e["passed"] and (not within or any(e["failed"])))
+                    or (not e["passed"] and not all(e["failed"]))):
+                raise ValueError(f"Inconsistent acceptance for {e['id']}")
+            seen.add(e["id"])
+            writer.writerow([row["task"], e["id"], e["role"], *row["robots"], *d["metric"], value,
+                             d["limit"], d["unit"], within, e["passed"], *e["failed"]])
+    if len(seen) != 316:
+        raise ValueError("Incomplete verification records")
+    return table.getvalue().encode("utf-8-sig")
+
+
+def export(source, scientific=None):
     def git(*args):
         return subprocess.check_output(["git", "-C", source, *args], text=True).strip()
 
@@ -92,6 +150,17 @@ def export(source):
         raise ValueError("Inconsistent number of robot and task combinations")
     attach_routes(source, tasks)
 
+    science = instruments(scientific)
+    records = verification_table(science)
+    data["scorecard_tasks"] = len(tasks)
+    data["scientific_revision"] = "0bba3869676efbb7d24f6325e56dd7e0c4ed3d7f"
+    data["by_domain"]["scientific"] = len(science)
+    tasks.extend(science)
+    if len({row["task"] for row in tasks}) != len(tasks):
+        raise ValueError("Task slug collision across domains")
+    data["robot_tasks"] = sum(len(row["robots"]) for row in tasks)
+    data["by_dimension"] = {k: sum(k in row["criteria"] for row in tasks) for k in data["by_dimension"]}
+
     columns = ("task", "native_id", "domain", "zh", "en")
     axes = data["by_dimension"]
     table = io.StringIO(newline="")
@@ -104,7 +173,7 @@ def export(source):
             raise ValueError(f"Unknown robot for {row['task']}")
         rules = row["rules"]
         keys = {r["key"] for r in rules}
-        if {r["score_axis"] for r in rules if r["score_axis"]} != set(row["criteria"]):
+        if row["domain"] != "scientific" and {r["score_axis"] for r in rules if r["score_axis"]} != set(row["criteria"]):
             raise ValueError(f"Scored skills disagree with the catalog for {row['task']}")
         for rule in rules:
             references = set(rule["requires"]) | set(rule["credit_evidence"])
@@ -123,6 +192,7 @@ def export(source):
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     return {
         "unified.js": f"window.MILLI_UNIFIED = {body};\n".encode("utf-8"),
+        "scientific.csv": records,
         "unified.csv": table.getvalue().encode("utf-8-sig"),
     }
 
@@ -131,8 +201,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("benchmark", type=Path, help="Path to the MILLI Git checkout")
     parser.add_argument("--check", action="store_true", help="Fail if the exports differ")
+    parser.add_argument("--scientific", type=Path, help="Reimport the Scientific delivery instead of using its published snapshot")
     args = parser.parse_args()
-    for name, contents in export(args.benchmark.resolve()).items():
+    for name, contents in export(args.benchmark.resolve(), args.scientific).items():
         path = DOCS / "data" / name
         if args.check:
             if not path.exists() or path.read_bytes() != contents:

@@ -52,8 +52,10 @@ class ScoreFormulas(unittest.TestCase):
         self.assertEqual((protocol_v2.VERSION, points.VERSION, points.MAX_PARTIAL),
                          ("milli-63-v4", "milli.points/3", 0.95))
         contract = protocol_v2.catalog()
-        self.assertCountEqual([t["task"] for t in catalog["tasks"]], list(contract))
-        for task in catalog["tasks"]:
+        scored = [t for t in catalog["tasks"] if t["domain"] != "scientific"]
+        self.assertEqual(len(scored), catalog["scorecard_tasks"])
+        self.assertCountEqual([t["task"] for t in scored], list(contract))
+        for task in scored:
             name = task["task"]
             with self.subTest(task=name):
                 self.assertEqual(task["rules"], contract[name]["rules"])

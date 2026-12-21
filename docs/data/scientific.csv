@@ -1,0 +1,317 @@
+﻿task,episode,role,robot,metric,metric_zh,value,inclusive_limit,unit,within_limit,passed,failed_checks,failed_checks_zh
+s01,S01.01,primary,panda,Aperture center offset,孔心偏差,0.06573088420620625,0.3,mm,True,True,,
+s01,S01.02,other,panda,Aperture center offset,孔心偏差,3.1031676915590914e-14,0.3,mm,True,True,,
+s01,S01.03,other,panda,Aperture center offset,孔心偏差,0.1314630508423148,0.3,mm,True,True,,
+s01,S01.04,other,panda,Aperture center offset,孔心偏差,0.11385034222682397,0.3,mm,True,True,,
+s01,S01.05,other,panda,Aperture center offset,孔心偏差,3.1031676915590914e-14,0.3,mm,True,True,,
+s01,S01.06,other,panda,Aperture center offset,孔心偏差,0.13146305084230092,0.3,mm,True,True,,
+s01,S01.07,other,panda,Aperture center offset,孔心偏差,0.13146305084227317,0.3,mm,True,True,,
+s01,S01.08,other,panda,Aperture center offset,孔心偏差,0.11385063823771815,0.3,mm,True,True,,
+s01,S01.09,other,panda,Aperture center offset,孔心偏差,0.06572976705891957,0.3,mm,True,True,,
+s01,S01.10,other,panda,Aperture center offset,孔心偏差,9.309503074677274e-14,0.3,mm,True,True,,
+s01,S01.11,other,panda,Aperture center offset,孔心偏差,0.06573088420625246,0.3,mm,True,True,,
+s01,S01.12,other,panda,Aperture center offset,孔心偏差,0.11385034222682397,0.3,mm,True,True,,
+s01,S01.13,other,panda,Aperture center offset,孔心偏差,0.1314630508423148,0.3,mm,True,True,,
+s01,S01.14,other,panda,Aperture center offset,孔心偏差,0.11385063823763537,0.3,mm,True,True,,
+s01,S01.15,other,panda,Aperture center offset,孔心偏差,0.06572976705894362,0.3,mm,True,True,,
+s01,S01.16,other,panda,Aperture center offset,孔心偏差,3.1031676915590914e-14,0.3,mm,True,True,,
+s01,S01.17,other,panda,Aperture center offset,孔心偏差,0.06573088420622336,0.3,mm,True,True,,
+s01,S01.18,other,panda,Aperture center offset,孔心偏差,0.11385034222682767,0.3,mm,True,True,,
+s01,S01.19,other,panda,Aperture center offset,孔心偏差,0.1138506382376474,0.3,mm,True,True,,
+s01,S01.20,other,panda,Aperture center offset,孔心偏差,0.06572976705894362,0.3,mm,True,True,,
+s01,S01.21,other,panda,Aperture center offset,孔心偏差,3.1031676915590914e-14,0.3,mm,True,True,,
+s01,S01.22,other,panda,Aperture center offset,孔心偏差,0.06573088420624738,0.3,mm,True,True,,
+s01,S01.23,other,panda,Aperture center offset,孔心偏差,0.11385034222681888,0.3,mm,True,True,,
+s01,S01.24,other,panda,Aperture center offset,孔心偏差,0.11385034222682397,0.3,mm,True,True,,
+s01,S01.25,other,panda,Aperture center offset,孔心偏差,0.1314630508423148,0.3,mm,True,True,,
+s01,S01.26,other,panda,Aperture center offset,孔心偏差,0.11385063823771815,0.3,mm,True,True,,
+s01,S01.27,other,panda,Aperture center offset,孔心偏差,0.06572976705891957,0.3,mm,True,True,,
+s01,S01.28,other,panda,Aperture center offset,孔心偏差,0.06573088420622336,0.3,mm,True,True,,
+s01,S01.29,other,panda,Aperture center offset,孔心偏差,0.11385034222681888,0.3,mm,True,True,,
+s01,S01.30,other,panda,Aperture center offset,孔心偏差,0.1138506382375956,0.3,mm,True,True,,
+s01,S01.31,other,panda,Aperture center offset,孔心偏差,0.0657297670589746,0.3,mm,True,True,,
+s01,S01.32,other,panda,Aperture center offset,孔心偏差,1.3877787807814457e-14,0.3,mm,True,True,,
+s01,S01.33,other,panda,Aperture center offset,孔心偏差,0.06572976705894362,0.3,mm,True,True,,
+s01,S01.34,other,panda,Aperture center offset,孔心偏差,0.0657308842062303,0.3,mm,True,True,,
+s01,S01.35,other,panda,Aperture center offset,孔心偏差,0.13146305084228704,0.3,mm,True,True,,
+s01,S01.36,other,panda,Aperture center offset,孔心偏差,0.11385063823771815,0.3,mm,True,True,,
+s01,S01.37,other,panda,Aperture center offset,孔心偏差,26.27901760997513,0.3,mm,False,False,"Crossing the shoulder under load · detent count · filter alignment, clear aperture and hold",带载越过槽肩、分度卡位次数、片位、通光与保持
+s01,S01.38,negative,panda,Aperture center offset,孔心偏差,0.06685853714842337,0.3,mm,True,False,"Rim travel · two-sided grip over the detent shoulder · crossing the shoulder under load · detent count · filter alignment, clear aperture and hold",轮缘转动行程、越肩期间的双面夹持、带载越过槽肩、分度卡位次数、片位、通光与保持
+s01,S01.39,other,panda,Aperture center offset,孔心偏差,0.06573088420620625,0.3,mm,True,True,,
+s02,S02.01,primary,panda,Frame seating gap,框边落座缝隙,4.372167797303478e-05,0.2,mm,True,True,,
+s02,S02.02,other,panda,Frame seating gap,框边落座缝隙,4.3721597672425443e-05,0.2,mm,True,True,,
+s02,S02.03,other,panda,Frame seating gap,框边落座缝隙,4.372167797303478e-05,0.2,mm,True,False,Sample alignment and clearance · reference alignment and clearance · final stability,样片光轴与净空、参照片光轴与净空、终态稳定保持
+s02,S02.04,negative,panda,Frame seating gap,框边落座缝隙,4.3721597625082184e-05,0.2,mm,True,False,Sample alignment and clearance · sample support and clamping at both ends · reference contact sequence · reference alignment and clearance · reference support and clamping at both ends · reference spring opening · final stability,样片光轴与净空、样片双端支承与压紧、参照片双侧接触次序、参照片光轴与净空、参照片双端支承与压紧、参照片弹簧张开、终态稳定保持
+s03,S03.01,primary,dual_piper,Optical axis height error,光轴高度误差,0.004085470386471002,0.25,mm,True,True,,
+s03,S03.02,other,dual_piper,Optical axis height error,光轴高度误差,0.002517580751511872,0.25,mm,True,True,,
+s03,S03.03,other,dual_piper,Optical axis height error,光轴高度误差,0.006293002444908602,0.25,mm,True,True,,
+s03,S03.04,other,dual_piper,Optical axis height error,光轴高度误差,0.0023748302631716456,0.25,mm,True,True,,
+s03,S03.05,other,dual_piper,Optical axis height error,光轴高度误差,0.008951210060658354,0.25,mm,True,False,Active verification,主动复核
+s03,S03.06,negative,dual_piper,Optical axis height error,光轴高度误差,0.31153002630460946,0.25,mm,False,False,Lock retention · retightening · final stability,锁紧保持、再次锁紧、终态稳定保持
+s03,S03.07,other,dual_piper,Optical axis height error,光轴高度误差,0.007050754194395381,0.25,mm,True,False,Load test after locking,锁紧后试载
+s04,S04.01,primary,panda,Crossing angle error,偏振轴交叉角误差,0.0008872724911554997,1.0,°,True,True,,
+s04,S04.02,other,panda,Crossing angle error,偏振轴交叉角误差,0.0048641093881229835,1.0,°,True,True,,
+s04,S04.03,other,panda,Crossing angle error,偏振轴交叉角误差,0.0007873320495406233,1.0,°,True,True,,
+s04,S04.04,other,panda,Crossing angle error,偏振轴交叉角误差,0.0066299740891793135,1.0,°,True,True,,
+s04,S04.05,negative,panda,Crossing angle error,偏振轴交叉角误差,2.462230444881598,1.0,°,False,False,Reverse adjustment · final stability,回调动作、终态稳定保持
+s04,S04.06,other,panda,Crossing angle error,偏振轴交叉角误差,1.2836801922019276,1.0,°,False,False,Final stability,终态稳定保持
+s05,S05.01,primary,panda,Maximum beam offset,两孔最大偏心,0.10973577500932351,0.3,mm,True,True,,
+s05,S05.02,other,panda,Maximum beam offset,两孔最大偏心,0.1024398239102657,0.3,mm,True,True,,
+s05,S05.03,other,panda,Maximum beam offset,两孔最大偏心,0.10871576705039272,0.3,mm,True,True,,
+s05,S05.04,other,panda,Maximum beam offset,两孔最大偏心,0.09607502679028043,0.3,mm,True,True,,
+s05,S05.05,other,panda,Maximum beam offset,两孔最大偏心,0.11157311480632134,0.3,mm,True,True,,
+s05,S05.06,other,panda,Maximum beam offset,两孔最大偏心,0.09890878058187669,0.3,mm,True,True,,
+s05,S05.07,other,panda,Maximum beam offset,两孔最大偏心,0.11000528145418907,0.3,mm,True,True,,
+s05,S05.08,other,panda,Maximum beam offset,两孔最大偏心,0.11538650711130376,0.3,mm,True,True,,
+s05,S05.09,other,panda,Maximum beam offset,两孔最大偏心,0.10875334665745208,0.3,mm,True,True,,
+s05,S05.10,other,panda,Maximum beam offset,两孔最大偏心,0.11145453733686267,0.3,mm,True,True,,
+s05,S05.11,other,panda,Maximum beam offset,两孔最大偏心,0.11203575616872356,0.3,mm,True,True,,
+s05,S05.12,other,panda,Maximum beam offset,两孔最大偏心,0.11413908342465198,0.3,mm,True,True,,
+s05,S05.13,other,panda,Maximum beam offset,两孔最大偏心,0.1108778309537963,0.3,mm,True,True,,
+s05,S05.14,other,panda,Maximum beam offset,两孔最大偏心,0.11062777212317702,0.3,mm,True,True,,
+s05,S05.15,other,panda,Maximum beam offset,两孔最大偏心,0.11485212925600159,0.3,mm,True,True,,
+s05,S05.16,other,panda,Maximum beam offset,两孔最大偏心,0.10686795329115091,0.3,mm,True,True,,
+s05,S05.17,other,panda,Maximum beam offset,两孔最大偏心,0.11491403813935955,0.3,mm,True,True,,
+s05,S05.18,negative,panda,Maximum beam offset,两孔最大偏心,0.3982576590497758,0.3,mm,False,False,Beam exit position and alignment · reflection order,出射位置与光路对准、双镜反射顺序
+s06,S06.01,primary,panda,Image plane error,像面偏差,0.07234976669795401,1.0,mm,True,True,,
+s06,S06.02,other,panda,Image plane error,像面偏差,0.025657268065685912,1.0,mm,True,True,,
+s06,S06.03,other,panda,Image plane error,像面偏差,0.1675498884935962,1.0,mm,True,True,,
+s06,S06.04,negative,panda,Image plane error,像面偏差,1.4993218685893055,1.0,mm,False,False,Return to best focus · stripe contrast · final stability,回到最佳焦点、线栅对比度、终态稳定保持
+s06,S06.05,other,panda,Image plane error,像面偏差,0.07234976669795401,1.0,mm,True,False,Final stability,终态稳定保持
+s07,S07.01,primary,panda,Objective indexing error,物镜档位角误差,8.100187187665142e-13,0.3,°,True,True,,
+s07,S07.02,other,panda,Objective indexing error,物镜档位角误差,7.389644451905042e-13,0.3,°,True,True,,
+s07,S07.03,other,panda,Objective indexing error,物镜档位角误差,7.389644451905042e-13,0.3,°,True,True,,
+s07,S07.04,other,panda,Objective indexing error,物镜档位角误差,8.100187187665142e-13,0.3,°,True,False,Second grasp · final stability,第二次抓取、终态稳定保持
+s07,S07.05,other,panda,Objective indexing error,物镜档位角误差,8.100187187665142e-13,0.3,°,True,False,Final stability,终态稳定保持
+s07,S07.06,negative,panda,Objective indexing error,物镜档位角误差,6.626587125907918,0.3,°,False,False,Nosepiece detent · second grasp · final stability,转换器卡位、第二次抓取、终态稳定保持
+s08,S08.01,primary,panda,Anchor position error,锚点位置误差,0.03296862691301444,3.0,µm,True,True,,
+s08,S08.02,other,panda,Anchor position error,锚点位置误差,0.0351163599638319,3.0,µm,True,True,,
+s08,S08.03,other,panda,Anchor position error,锚点位置误差,0.02879273772752137,3.0,µm,True,True,,
+s08,S08.04,other,panda,Anchor position error,锚点位置误差,2.7610832892293793,3.0,µm,True,True,,
+s08,S08.05,negative,panda,Anchor position error,锚点位置误差,3.0964862999033946,3.0,µm,False,False,Reference line position · final stability,基准线定位、终态稳定保持
+s08,S08.06,other,panda,Anchor position error,锚点位置误差,1.0292667043630899,3.0,µm,True,False,Reticle angle · final stability,刻线角度、终态稳定保持
+s08,S08.07,other,panda,Anchor position error,锚点位置误差,3.5037115201037485,3.0,µm,False,False,Reference line position · final stability,基准线定位、终态稳定保持
+s09,S09.01,primary,panda,Peak radial drift,最大径向漂移,1.2182408250701768,15.0,µm,True,True,,
+s09,S09.02,other,panda,Peak radial drift,最大径向漂移,1.2807719490406262,15.0,µm,True,True,,
+s09,S09.03,other,panda,Peak radial drift,最大径向漂移,0.9126699255301266,15.0,µm,True,True,,
+s09,S09.04,other,panda,Peak radial drift,最大径向漂移,,15.0,µm,,False,Full rotation · quadrant coverage,完整旋转行程、象限覆盖
+s09,S09.05,negative,panda,Peak radial drift,最大径向漂移,16.85443310320633,15.0,µm,False,False,Radial drift · final stability,径向漂移、终态稳定保持
+s09,S09.06,other,panda,Peak radial drift,最大径向漂移,,15.0,µm,,False,Centering adjustment · final stability,调心动作、终态稳定保持
+s10,S10.01,primary,panda,Offset as a share of field diameter,像心相对视场直径,0.010074197830284386,1.0,%,True,True,,
+s10,S10.02,other,panda,Offset as a share of field diameter,像心相对视场直径,0.006952082340984895,1.0,%,True,True,,
+s10,S10.03,other,panda,Offset as a share of field diameter,像心相对视场直径,0.004390488786121944,1.0,%,True,True,,
+s10,S10.04,other,panda,Offset as a share of field diameter,像心相对视场直径,0.010074197830284386,1.0,%,True,False,Field diaphragm diameter · final stability,视场光阑直径、终态稳定保持
+s10,S10.05,negative,panda,Offset as a share of field diameter,像心相对视场直径,0.009016282072325537,1.0,%,True,False,Linkage travel limits · linkage engagement · observation with diaphragm narrowed · final stability,联动机构限位、机构啮合、收小光阑后的观测、终态稳定保持
+s10,S10.06,other,panda,Offset as a share of field diameter,像心相对视场直径,7.25,1.0,%,False,False,Linkage engagement · observation with diaphragm narrowed · adjustment order · field edge clearance · final stability,机构啮合、收小光阑后的观测、调节顺序、视野边缘裁切、终态稳定保持
+s11,S11.01,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.02,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.03,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.04,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.05,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.06,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.07,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.08,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.09,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.10,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.11,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.12,other,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s11,S11.13,negative,dual_piper,Travel difference between contacts,两次落点行程差,,0.01,mm,,False,Two separate contacts,两次落座
+s11,S11.14,other,dual_piper,Travel difference between contacts,两次落点行程差,,0.01,mm,,False,Repeatability and zero · first reading · zero adjustment · plunger preload,重复性与零点、首次读数、调零动作、测杆预压
+s11,S11.15,primary,dual_piper,Travel difference between contacts,两次落点行程差,0.0,0.01,mm,True,True,,
+s12,S12.01,primary,dual_piper,Diameter error,直径误差,0.002050774310532688,0.03,mm,True,True,,
+s12,S12.02,other,dual_piper,Diameter error,直径误差,0.002059725708996041,0.03,mm,True,True,,
+s12,S12.03,other,dual_piper,Diameter error,直径误差,0.0020579776415630135,0.03,mm,True,True,,
+s12,S12.04,negative,dual_piper,Diameter error,直径误差,0.0010046961160163903,0.03,mm,True,False,Reset before measurement · reading under measurement conditions · measuring force,测前复位、测量状态下读数、测量力
+s12,S12.05,other,dual_piper,Diameter error,直径误差,0.0014883150374771503,0.03,mm,True,False,Reset before measurement · reading under measurement conditions · measuring force,测前复位、测量状态下读数、测量力
+s13,S13.01,primary,dual_piper,Thickness error,测厚误差,0.0021133851394457004,0.03,mm,True,True,,
+s13,S13.02,other,dual_piper,Thickness error,测厚误差,0.002117382104146026,0.03,mm,True,True,,
+s13,S13.03,other,dual_piper,Thickness error,测厚误差,0.0019536023608039965,0.03,mm,True,True,,
+s13,S13.04,other,dual_piper,Thickness error,测厚误差,0.0021991169147803635,0.03,mm,True,True,,
+s13,S13.05,negative,dual_piper,Thickness error,测厚误差,,0.03,mm,,False,Contact point · clearance from nearby holes,测头落点、邻孔净空
+s13,S13.06,other,dual_piper,Thickness error,测厚误差,,0.03,mm,,False,Contact point,测头落点
+s13,S13.07,other,dual_piper,Thickness error,测厚误差,0.0021133851394457004,0.03,mm,True,False,Second lift · sheet removal · zero recheck,第二次提起、退出动作、零位复测
+s14,S14.01,primary,piper,Probe face tilt,端面倾角,0.03947416855997145,2.0,°,True,True,,
+s14,S14.02,other,piper,Probe face tilt,端面倾角,0.036796443867208324,2.0,°,True,True,,
+s14,S14.03,other,piper,Probe face tilt,端面倾角,0.030680382182314225,2.0,°,True,True,,
+s14,S14.04,negative,piper,Probe face tilt,端面倾角,2.5393314907143303,2.0,°,False,False,Contact across quadrants · probe tilt,接触象限、探头倾角
+s14,S14.05,other,piper,Probe face tilt,端面倾角,0.03947416855997145,2.0,°,True,False,Calibration mark,校验标记
+s14,S14.06,other,piper,Probe face tilt,端面倾角,,2.0,°,,False,Valid contact count · target zone · calibration mark · probe drag,有效落点数、定位区域、校验标记、探头拖移
+s15,S15.01,primary,panda,Step height error,阶差误差,0.005033177146259504,0.05,mm,True,True,,
+s15,S15.02,other,panda,Step height error,阶差误差,0.005507898930579458,0.05,mm,True,True,,
+s15,S15.03,other,panda,Step height error,阶差误差,0.0048373715799243655,0.05,mm,True,True,,
+s15,S15.04,negative,panda,Step height error,阶差误差,0.0004449232194545516,0.05,mm,True,False,Zeroing on the datum,基准面校零
+s15,S15.05,other,panda,Step height error,阶差误差,,0.05,mm,,False,Measurement order · final stability,测量顺序、终态稳定保持
+s15,S15.06,other,panda,Step height error,阶差误差,0.002662790777005597,0.05,mm,True,False,Zeroing on the datum,基准面校零
+s16,S16.01,primary,dual_piper,Maximum radial error across both tips,双针最大径向误差,0.0846586029799547,0.65,mm,True,True,,
+s16,S16.02,other,dual_piper,Maximum radial error across both tips,双针最大径向误差,0.08397742981682309,0.65,mm,True,True,,
+s16,S16.03,other,dual_piper,Maximum radial error across both tips,双针最大径向误差,0.08553683829780857,0.65,mm,True,True,,
+s16,S16.04,negative,dual_piper,Maximum radial error across both tips,双针最大径向误差,,0.65,mm,,False,Second probe contact point · simultaneous probe contact,第二支表笔接触点、两支表笔同时有效接触
+s16,S16.05,other,dual_piper,Maximum radial error across both tips,双针最大径向误差,0.08445925983832965,0.65,mm,True,False,Simultaneous probe contact,两支表笔同时有效接触
+s16,S16.06,other,dual_piper,Maximum radial error across both tips,双针最大径向误差,0.8000504001294602,0.65,mm,False,False,First probe radial position · simultaneous probe contact,第一支表笔落点半径、两支表笔同时有效接触
+s17,S17.01,primary,dual_piper,Wire slip in hook,线桥相对钩喉滑移,7.408434264995727e-05,0.3,mm,True,True,,
+s17,S17.02,other,dual_piper,Wire slip in hook,线桥相对钩喉滑移,7.410210793621661e-05,0.3,mm,True,True,,
+s17,S17.03,other,dual_piper,Wire slip in hook,线桥相对钩喉滑移,7.409047936232643e-05,0.3,mm,True,True,,
+s17,S17.04,other,dual_piper,Wire slip in hook,线桥相对钩喉滑移,,0.3,mm,,False,Pull test after release,脱手试拉
+s17,S17.05,negative,dual_piper,Wire slip in hook,线桥相对钩喉滑移,6.268789368390141,0.3,mm,False,False,Hook path and sequence · wire retention · slip during pull test · final stability,穿钩路径与次序、线桥保持、试拉滑移、终态稳定保持
+s17,S17.06,other,dual_piper,Wire slip in hook,线桥相对钩喉滑移,0.0002558585892091868,0.3,mm,True,False,Hook path and sequence · wire retention · final stability,穿钩路径与次序、线桥保持、终态稳定保持
+s18,S18.01,primary,panda,Clip slip,夹体滑移,0.02821374100561401,0.3,mm,True,True,,
+s18,S18.02,other,panda,Clip slip,夹体滑移,0.028379247619438913,0.3,mm,True,True,,
+s18,S18.03,other,panda,Clip slip,夹体滑移,0.028498382922410276,0.3,mm,True,True,,
+s18,S18.04,negative,panda,Clip slip,夹体滑移,,0.3,mm,,False,Low clip opening · low clip seating · four independent contacts,低端夹张开动作、低端夹落座、四个独立接触点
+s18,S18.05,other,panda,Clip slip,夹体滑移,,0.3,mm,,False,Low clip seating · four independent contacts,低端夹落座、四个独立接触点
+s18,S18.06,other,panda,Clip slip,夹体滑移,,0.3,mm,,False,High clip seating · four independent contacts,高端夹落座、四个独立接触点
+s18,S18.07,other,panda,Clip slip,夹体滑移,,0.3,mm,,False,High clip seating · four independent contacts,高端夹落座、四个独立接触点
+s18,S18.08,other,panda,Clip slip,夹体滑移,,0.3,mm,,False,Low clip seating · four independent contacts,低端夹落座、四个独立接触点
+s18,S18.09,other,panda,Clip slip,夹体滑移,,0.3,mm,,False,Low clip seating · four independent contacts,低端夹落座、四个独立接触点
+s19,S19.01,primary,piper,Axial position error,轴向误差,0.0044006501418962785,1.0,mm,True,True,,
+s19,S19.02,other,piper,Axial position error,轴向误差,0.11002958809381624,1.0,mm,True,True,,
+s19,S19.03,other,piper,Axial position error,轴向误差,0.07678781080286967,1.0,mm,True,True,,
+s19,S19.04,other,piper,Axial position error,轴向误差,0.02799834427688097,1.0,mm,True,True,,
+s19,S19.05,other,piper,Axial position error,轴向误差,0.009730457204000231,1.0,mm,True,True,,
+s19,S19.06,other,piper,Axial position error,轴向误差,0.021865155086771892,1.0,mm,True,True,,
+s19,S19.07,other,piper,Axial position error,轴向误差,0.013362924181478775,1.0,mm,True,False,Circuit continuity · bridge balance,电路接通、电桥平衡
+s19,S19.08,other,piper,Axial position error,轴向误差,149.40542807592286,1.0,mm,False,False,Sampling on both sides of zero · sliding contact position · bridge balance,零点两侧取样、滑片位置、电桥平衡
+s19,S19.09,negative,piper,Axial position error,轴向误差,1.095389614209033,1.0,mm,False,False,Sliding contact position · bridge balance,滑片位置、电桥平衡
+s19,S19.10,other,piper,Axial position error,轴向误差,1.107787566401207,1.0,mm,False,False,Sliding contact position · bridge balance,滑片位置、电桥平衡
+s20,S20.01,primary,panda,Tool tip offset,刀头偏轴,0.026791259368491895,0.15,mm,True,True,,
+s20,S20.02,other,panda,Tool tip offset,刀头偏轴,0.024956528156966147,0.15,mm,True,True,,
+s20,S20.03,other,panda,Tool tip offset,刀头偏轴,0.023343314230963315,0.15,mm,True,True,,
+s20,S20.04,other,panda,Tool tip offset,刀头偏轴,0.022803120337045724,0.15,mm,True,True,,
+s20,S20.05,other,panda,Tool tip offset,刀头偏轴,0.024731988070525384,0.15,mm,True,False,Tool insertion depth,工具插入深度
+s20,S20.06,other,panda,Tool tip offset,刀头偏轴,,0.15,mm,,False,Trimmer drive · waveform quality and cycle count,调节传动、波形质量与周期数
+s20,S20.07,other,panda,Tool tip offset,刀头偏轴,0.02395327792788293,0.15,mm,True,False,Signal amplitude,信号幅值
+s20,S20.08,other,panda,Tool tip offset,刀头偏轴,,0.15,mm,,False,Tool pickup · trimmer drive · signal amplitude · tool withdrawal · waveform quality and cycle count,取出调节工具、调节传动、信号幅值、工具退出、波形质量与周期数
+s20,S20.09,negative,panda,Tool tip offset,刀头偏轴,0.03097624328744553,0.15,mm,True,False,Waveform quality and cycle count,波形质量与周期数
+s21,S21.01,primary,piper,Midspan offset,跨中偏心,0.0028370528386858496,0.25,mm,True,True,,
+s21,S21.02,other,piper,Midspan offset,跨中偏心,0.0029393662454708647,0.25,mm,True,True,,
+s21,S21.03,other,piper,Midspan offset,跨中偏心,0.0026697055930071656,0.25,mm,True,True,,
+s21,S21.04,negative,piper,Midspan offset,跨中偏心,0.2627780979796057,0.25,mm,False,False,Load point centering · support on both sides,加载点居中、两侧支承
+s21,S21.05,other,piper,Midspan offset,跨中偏心,0.002811257582493454,0.25,mm,True,False,Support span · support on both sides,支承跨距、两侧支承
+s21,S21.06,other,piper,Midspan offset,跨中偏心,0.004275669431137885,0.25,mm,True,False,Far support lock · far support preload · support on both sides,远侧锁紧、远侧预压、两侧支承
+s21,S21.07,other,piper,Midspan offset,跨中偏心,0.00292005836070075,0.25,mm,True,False,Roller rotation,支承转动
+s21,S21.08,other,piper,Midspan offset,跨中偏心,0.002836999608007318,0.25,mm,True,False,End overhang · support on both sides,端部伸出量、两侧支承
+s22,S22.01,primary,dual_piper,Grip center error,夹区中心误差,0.005698401006314877,0.3,mm,True,True,,
+s22,S22.02,other,dual_piper,Grip center error,夹区中心误差,0.005675879318669794,0.3,mm,True,True,,
+s22,S22.03,other,dual_piper,Grip center error,夹区中心误差,0.005751262864329973,0.3,mm,True,True,,
+s22,S22.04,other,dual_piper,Grip center error,夹区中心误差,0.0053508028265710755,0.3,mm,True,False,Upper guide · lower guide,上端导向、下端导向
+s22,S22.05,other,dual_piper,Grip center error,夹区中心误差,0.40564074263473004,0.3,mm,False,False,Lateral centering · seating at both ends · final stability,横向居中、双端落座、终态稳定保持
+s22,S22.06,other,dual_piper,Grip center error,夹区中心误差,0.005481246914572819,0.3,mm,True,False,Load test after clamping,装夹后试载
+s22,S22.07,negative,dual_piper,Grip center error,夹区中心误差,0.02429318514909993,0.3,mm,True,False,Lower end seating · seating at both ends · slip under test load · final stability,下端落座、双端落座、试载滑移、终态稳定保持
+s22,S22.08,other,dual_piper,Grip center error,夹区中心误差,0.005663732804665817,0.3,mm,True,False,Insertion depth · seating at both ends · final stability,插入深度、双端落座、终态稳定保持
+s22,S22.09,other,dual_piper,Grip center error,夹区中心误差,0.3935446605653852,0.3,mm,False,False,Lateral centering · specimen tilt · seating at both ends · final stability,横向居中、试片倾角、双端落座、终态稳定保持
+s23,S23.01,primary,piper,Lateral scan error,扫查横向偏差,0.09740513175552223,0.5,mm,True,True,,
+s23,S23.02,other,piper,Lateral scan error,扫查横向偏差,0.09707139175156954,0.5,mm,True,True,,
+s23,S23.03,other,piper,Lateral scan error,扫查横向偏差,0.09760247896400642,0.5,mm,True,True,,
+s23,S23.04,other,piper,Lateral scan error,扫查横向偏差,0.09730782567891083,0.5,mm,True,True,,
+s23,S23.05,other,piper,Lateral scan error,扫查横向偏差,0.09655020667298686,0.5,mm,True,True,,
+s23,S23.06,other,piper,Lateral scan error,扫查横向偏差,0.5273804645345308,0.5,mm,False,False,Lateral scan error · valid scan coverage · scan window 1 · scan window 2 · scan window 3 · scan window 4 · scan window 5 · scan window 6 · scan window 7,扫查轨迹横向偏差、有效扫查覆盖率、第 1 个扫查窗口、第 2 个扫查窗口、第 3 个扫查窗口、第 4 个扫查窗口、第 5 个扫查窗口、第 6 个扫查窗口、第 7 个扫查窗口
+s23,S23.07,other,piper,Lateral scan error,扫查横向偏差,0.18427085815415012,0.5,mm,True,False,Probe tilt · valid scan coverage · scan window 1 · scan window 2 · scan window 3 · scan window 4 · scan window 5 · scan window 6 · scan window 7 · contact at exit,探头倾斜、有效扫查覆盖率、第 1 个扫查窗口、第 2 个扫查窗口、第 3 个扫查窗口、第 4 个扫查窗口、第 5 个扫查窗口、第 6 个扫查窗口、第 7 个扫查窗口、出口处有效接触
+s23,S23.08,negative,piper,Lateral scan error,扫查横向偏差,0.09759575212575555,0.5,mm,True,False,Loss of contact during scan · valid scan coverage · scan window 5,中途离面时长、有效扫查覆盖率、第 5 个扫查窗口
+s23,S23.09,other,piper,Lateral scan error,扫查横向偏差,,0.5,mm,,False,Scan length · loss of contact during scan · lateral scan error · valid scan coverage · scan window 7 · contact at exit · lift at end of scan,扫查行程、中途离面时长、扫查轨迹横向偏差、有效扫查覆盖率、第 7 个扫查窗口、出口处有效接触、终点抬起
+s23,S23.10,other,piper,Lateral scan error,扫查横向偏差,0.09740513175552223,0.5,mm,True,False,Lift at end of scan,终点抬起
+s24,S24.01,primary,piper,Slip angle overshoot,起滑角超调,0.03735854567942276,0.3,°,True,True,,
+s24,S24.02,other,piper,Slip angle overshoot,起滑角超调,0.04017138638367257,0.3,°,True,True,,
+s24,S24.03,other,piper,Slip angle overshoot,起滑角超调,0.03195039023880497,0.3,°,True,True,,
+s24,S24.04,other,piper,Slip angle overshoot,起滑角超调,0.04029404129864389,0.3,°,True,True,,
+s24,S24.05,other,piper,Slip angle overshoot,起滑角超调,0.05066191632469241,0.3,°,True,True,,
+s24,S24.06,other,piper,Slip angle overshoot,起滑角超调,0.04558623029859454,0.3,°,True,True,,
+s24,S24.07,other,piper,Slip angle overshoot,起滑角超调,0.04470565896677137,0.3,°,True,True,,
+s24,S24.08,other,piper,Slip angle overshoot,起滑角超调,0.0415984858439451,0.3,°,True,True,,
+s24,S24.09,other,piper,Slip angle overshoot,起滑角超调,0.02937935508590428,0.3,°,True,False,Position and orientation,位置与方向
+s24,S24.10,other,piper,Slip angle overshoot,起滑角超调,0.14209938174761128,0.3,°,True,False,Feed control,进给控制
+s24,S24.11,negative,piper,Slip angle overshoot,起滑角超调,0.4472414833904672,0.3,°,False,False,Overshoot,超程
+s24,S24.12,other,piper,Slip angle overshoot,起滑角超调,,0.3,°,,False,Slip onset detection · feed control,起滑识别、进给控制
+s25,S25.01,primary,piper,Absolute load error,档位载荷绝对误差,0.020459315157213,0.15,N,True,True,,
+s25,S25.02,other,piper,Absolute load error,档位载荷绝对误差,0.019380697270658054,0.15,N,True,True,,
+s25,S25.03,other,piper,Absolute load error,档位载荷绝对误差,0.01886186282698965,0.15,N,True,True,,
+s25,S25.04,negative,piper,Absolute load error,档位载荷绝对误差,0.02010130715329117,0.15,N,True,False,First load overshoot,首段载荷过冲
+s25,S25.05,other,piper,Absolute load error,档位载荷绝对误差,,0.15,N,,False,Spring center offset · 2 N hold · 4 N hold,弹簧中心偏差、2 N 稳定段、4 N 稳定段
+s25,S25.06,other,piper,Absolute load error,档位载荷绝对误差,0.020459315157213,0.15,N,True,False,Unloading,卸载
+s25,S25.07,other,piper,Absolute load error,档位载荷绝对误差,,0.15,N,,False,4 N hold · unloading,4 N 稳定段、卸载
+s26,S26.01,other,piper,Maximum placement error,五点最大落点误差,0.04938921906511675,0.75,mm,True,True,,
+s26,S26.02,other,piper,Maximum placement error,五点最大落点误差,0.09219543726557619,0.75,mm,True,True,,
+s26,S26.03,other,piper,Maximum placement error,五点最大落点误差,0.0918330028754728,0.75,mm,True,True,,
+s26,S26.04,other,piper,Maximum placement error,五点最大落点误差,0.1139130791760274,0.75,mm,True,True,,
+s26,S26.05,other,piper,Maximum placement error,五点最大落点误差,0.08097494502610567,0.75,mm,True,True,,
+s26,S26.06,other,piper,Maximum placement error,五点最大落点误差,0.06951943660622514,0.75,mm,True,True,,
+s26,S26.07,other,piper,Maximum placement error,五点最大落点误差,0.05684145151444478,0.75,mm,True,True,,
+s26,S26.08,other,piper,Maximum placement error,五点最大落点误差,0.038674724429038465,0.75,mm,True,True,,
+s26,S26.09,other,piper,Maximum placement error,五点最大落点误差,0.05686087405520882,0.75,mm,True,True,,
+s26,S26.10,other,piper,Maximum placement error,五点最大落点误差,0.03821337013263799,0.75,mm,True,True,,
+s26,S26.11,other,piper,Maximum placement error,五点最大落点误差,0.05672213699183205,0.75,mm,True,True,,
+s26,S26.12,other,piper,Maximum placement error,五点最大落点误差,0.03315671742750701,0.75,mm,True,True,,
+s26,S26.13,other,piper,Maximum placement error,五点最大落点误差,0.05343192557874772,0.75,mm,True,True,,
+s26,S26.14,other,piper,Maximum placement error,五点最大落点误差,0.035437566767194416,0.75,mm,True,True,,
+s26,S26.15,other,piper,Maximum placement error,五点最大落点误差,0.04430421845892691,0.75,mm,True,True,,
+s26,S26.16,other,piper,Maximum placement error,五点最大落点误差,0.02784045569148198,0.75,mm,True,True,,
+s26,S26.17,other,piper,Maximum placement error,五点最大落点误差,0.07189921617333002,0.75,mm,True,True,,
+s26,S26.18,other,piper,Maximum placement error,五点最大落点误差,0.045116267196940486,0.75,mm,True,True,,
+s26,S26.19,other,piper,Maximum placement error,五点最大落点误差,0.04531107136781938,0.75,mm,True,True,,
+s26,S26.20,other,piper,Maximum placement error,五点最大落点误差,0.04478705490066829,0.75,mm,True,True,,
+s26,S26.21,other,piper,Maximum placement error,五点最大落点误差,0.059225370452713755,0.75,mm,True,True,,
+s26,S26.22,other,piper,Maximum placement error,五点最大落点误差,0.045678164218582604,0.75,mm,True,True,,
+s26,S26.23,other,piper,Maximum placement error,五点最大落点误差,0.061121075863809965,0.75,mm,True,True,,
+s26,S26.24,other,piper,Maximum placement error,五点最大落点误差,0.04328281409029734,0.75,mm,True,True,,
+s26,S26.25,negative,piper,Maximum placement error,五点最大落点误差,0.04938921906511675,0.75,mm,True,False,Contact outside the base of the weight · seating depth · five distinct placements · contact after final release,砝码底面以外的接触、落座压入量、五处独立落点、最终释放后的接触
+s26,S26.26,other,piper,Maximum placement error,五点最大落点误差,,0.75,mm,,False,Five distinct placements,五处独立落点
+s26,S26.27,primary,piper,Maximum placement error,五点最大落点误差,0.1690151796930736,0.75,mm,True,True,,
+s26,S26.28,other,piper,Maximum placement error,五点最大落点误差,0.07308551335417357,0.75,mm,True,True,,
+s26,S26.29,other,piper,Maximum placement error,五点最大落点误差,0.12138830618451765,0.75,mm,True,True,,
+s27,S27.01,primary,panda,Pointer distance from zero,指针距零线,0.009736168717341674,0.5,mm,True,True,,
+s27,S27.02,other,panda,Pointer distance from zero,指针距零线,0.0033832821761633812,0.5,mm,True,True,,
+s27,S27.03,other,panda,Pointer distance from zero,指针距零线,0.0017322808943867325,0.5,mm,True,True,,
+s27,S27.04,other,panda,Pointer distance from zero,指针距零线,0.004402660714787862,0.5,mm,True,True,,
+s27,S27.05,other,panda,Pointer distance from zero,指针距零线,0.002536238899509098,0.5,mm,True,True,,
+s27,S27.06,other,panda,Pointer distance from zero,指针距零线,0.0036942481385822163,0.5,mm,True,True,,
+s27,S27.07,other,panda,Pointer distance from zero,指针距零线,0.01898504225501042,0.5,mm,True,True,,
+s27,S27.08,other,panda,Pointer distance from zero,指针距零线,0.0006163056727887243,0.5,mm,True,True,,
+s27,S27.09,other,panda,Pointer distance from zero,指针距零线,0.010152769904383201,0.5,mm,True,True,,
+s27,S27.10,other,panda,Pointer distance from zero,指针距零线,0.009874168992630473,0.5,mm,True,True,,
+s27,S27.11,other,panda,Pointer distance from zero,指针距零线,0.0014814895972869715,0.5,mm,True,True,,
+s27,S27.12,other,panda,Pointer distance from zero,指针距零线,0.002079523031053742,0.5,mm,True,True,,
+s27,S27.13,other,panda,Pointer distance from zero,指针距零线,0.0007973296612441605,0.5,mm,True,True,,
+s27,S27.14,other,panda,Pointer distance from zero,指针距零线,0.0027885846657909985,0.5,mm,True,True,,
+s27,S27.15,other,panda,Pointer distance from zero,指针距零线,0.003500632458066752,0.5,mm,True,True,,
+s27,S27.16,other,panda,Pointer distance from zero,指针距零线,0.12391949201989742,0.5,mm,True,False,Reading error · beam balance,示值偏差、横梁平衡
+s27,S27.17,negative,panda,Pointer distance from zero,指针距零线,0.009500534825031612,0.5,mm,True,False,100 g rider seating · beam balance,百克游码卡位、横梁平衡
+s27,S27.18,other,panda,Pointer distance from zero,指针距零线,0.009806859140003113,0.5,mm,True,False,10 g rider seating · beam balance,十克游码卡位、横梁平衡
+s27,S27.19,other,panda,Pointer distance from zero,指针距零线,5.680057715487062,0.5,mm,False,False,Fine rider stability · fine rider position · reading error · beam balance,微调游码保持、微调位置、示值偏差、横梁平衡
+s28,S28.01,primary,panda,Offset at gate crossing,过门偏心,0.07395690217125715,1.0,mm,True,True,,
+s28,S28.02,other,panda,Offset at gate crossing,过门偏心,0.12587467617391074,1.0,mm,True,True,,
+s28,S28.03,other,panda,Offset at gate crossing,过门偏心,0.09277208448274277,1.0,mm,True,True,,
+s28,S28.04,other,panda,Offset at gate crossing,过门偏心,0.15652687039285892,1.0,mm,True,True,,
+s28,S28.05,other,panda,Offset at gate crossing,过门偏心,0.12579080516765312,1.0,mm,True,True,,
+s28,S28.06,other,panda,Offset at gate crossing,过门偏心,0.15708469342352926,1.0,mm,True,True,,
+s28,S28.07,other,panda,Offset at gate crossing,过门偏心,0.18976244291600725,1.0,mm,True,True,,
+s28,S28.08,other,panda,Offset at gate crossing,过门偏心,0.2364030187383906,1.0,mm,True,True,,
+s28,S28.09,other,panda,Offset at gate crossing,过门偏心,0.21018585775315707,1.0,mm,True,True,,
+s28,S28.10,other,panda,Offset at gate crossing,过门偏心,0.1868057380351129,1.0,mm,True,True,,
+s28,S28.11,negative,panda,Offset at gate crossing,过门偏心,1.1651926742403127,1.0,mm,False,False,Photogate height,光电门高度
+s28,S28.12,other,panda,Offset at gate crossing,过门偏心,0.4366997107202494,1.0,mm,True,False,Gate lock · position drift,锁定、位置漂移
+s28,S28.13,other,panda,Offset at gate crossing,过门偏心,0.07083392861389065,1.0,mm,True,False,Pendulum angle,摆角
+s28,S28.14,other,panda,Offset at gate crossing,过门偏心,0.07883952463781278,1.0,mm,True,False,Crossing speed,过门速度
+s28,S28.15,other,panda,Offset at gate crossing,过门偏心,,1.0,mm,,False,Crossing count · alternating directions · collision-free passage,过门次数、交替经过、无碰通过
+s29,S29.01,primary,dual_piper,Difference in radii,半径差,0.006155109515489698,0.3,mm,True,True,,
+s29,S29.02,other,dual_piper,Difference in radii,半径差,0.006585101720375519,0.3,mm,True,True,,
+s29,S29.03,other,dual_piper,Difference in radii,半径差,0.006328544074861497,0.3,mm,True,True,,
+s29,S29.04,other,dual_piper,Difference in radii,半径差,0.006468156382794632,0.3,mm,True,True,,
+s29,S29.05,other,dual_piper,Difference in radii,半径差,0.005978710328975012,0.3,mm,True,True,,
+s29,S29.06,negative,dual_piper,Difference in radii,半径差,0.3361721448724069,0.3,mm,False,False,Difference in radii,对向半径差
+s29,S29.07,other,dual_piper,Difference in radii,半径差,0.006175842052584812,0.3,mm,True,False,Target radius,目标半径
+s29,S29.08,other,dual_piper,Difference in radii,半径差,62.01667654272545,0.3,mm,False,False,South locking screw · preload during rotation · difference in radii · target radius · weight slip · spin and release,南侧锁紧螺钉、旋转期间预紧、对向半径差、目标半径、配重滑移、拨动释放
+s29,S29.09,other,dual_piper,Difference in radii,半径差,62.02397388112627,0.3,mm,False,False,North locking screw · preload during rotation · difference in radii · target radius · weight slip · spin and release,北侧锁紧螺钉、旋转期间预紧、对向半径差、目标半径、配重滑移、拨动释放
+s29,S29.10,other,dual_piper,Difference in radii,半径差,0.006156116699159497,0.3,mm,True,False,Unidirectional half-turn,同向扫过半圈
+s29,S29.11,other,dual_piper,Difference in radii,半径差,0.006156280923150348,0.3,mm,True,False,Unidirectional half-turn · spin and release,同向扫过半圈、拨动释放
+s30,S30.01,primary,piper,Maximum base tilt,机座最大倾角,0.0034114212457702505,0.05,°,True,True,,
+s30,S30.02,other,piper,Maximum base tilt,机座最大倾角,0.00016166119371932293,0.05,°,True,True,,
+s30,S30.03,other,piper,Maximum base tilt,机座最大倾角,0.0004234031292008981,0.05,°,True,True,,
+s30,S30.04,other,piper,Maximum base tilt,机座最大倾角,0.0003999493872476914,0.05,°,True,True,,
+s30,S30.05,other,piper,Maximum base tilt,机座最大倾角,0.000355036347539195,0.05,°,True,True,,
+s30,S30.06,other,piper,Maximum base tilt,机座最大倾角,0.00040647493065577845,0.05,°,True,True,,
+s30,S30.07,other,piper,Maximum base tilt,机座最大倾角,0.0006262997729888507,0.05,°,True,True,,
+s30,S30.08,other,piper,Maximum base tilt,机座最大倾角,0.00041947997388328754,0.05,°,True,True,,
+s30,S30.09,other,piper,Maximum base tilt,机座最大倾角,0.00027167132220604165,0.05,°,True,True,,
+s30,S30.10,other,piper,Maximum base tilt,机座最大倾角,0.06098467258969827,0.05,°,False,False,Platform orientation · bubble position · final stability,台面姿态、气泡位置、终态稳定保持
+s30,S30.11,negative,piper,Maximum base tilt,机座最大倾角,0.04210923924297444,0.05,°,True,False,Bubble position · final stability,气泡位置、终态稳定保持
+s30,S30.12,other,piper,Maximum base tilt,机座最大倾角,0.07981707310582303,0.05,°,False,False,Right foot rotation · platform orientation · bubble position · final stability,右侧调平脚转动、台面姿态、气泡位置、终态稳定保持
+s30,S30.13,other,piper,Maximum base tilt,机座最大倾角,0.07834267282055142,0.05,°,False,False,Platform orientation · bubble position · final stability,台面姿态、气泡位置、终态稳定保持

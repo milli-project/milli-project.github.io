@@ -202,7 +202,7 @@ function playPreviews(){
 function showPreviews(){
   const entries=group==='robots'?byKey.get('rj45').replay_robots.map(arm=>['rj45',arm]):
     group==='lens'?byKey.get('lens').replay_robots.map(arm=>['lens',arm]):
-    [['usb-c','ac'],['lens','ac'],['slide-cycle','ac'],['zipper','ac']];
+    ['usb-c','lens','s01','slide-cycle','zipper','s17'].map(key=>[key,byKey.get(key).replay_robots[0]]);
   $('.examples').setAttribute('aria-label',t('Simulation examples','仿真演示'));
   $('.switcher').setAttribute('aria-label',t('Simulation gallery','仿真示例分组'));
   $$('.switcher button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===group)));
@@ -258,19 +258,20 @@ const {axes}=window.MILLI_MEASURES;
 const axisByKey=key=>axes.find(a=>a.key===key);
 const colLabel=a=>t(...a.name);
 const taskName=row=>row[lang];
-const domainName=key=>key==='industrial'?t('Industrial','工业'):t('Everyday','日常');
+const domainLabels={industrial:['Industrial','工业'],everyday:['Everyday','日常'],scientific:['Scientific','科学']};
+const domainName=key=>t(...domainLabels[key]);
 const byKey=new Map(unified.tasks.map(row=>[row.task,row]));
-const industrial=unified.tasks.filter(row=>row.domain==='industrial');
-const everyday=unified.tasks.filter(row=>row.domain==='everyday');
-// Interleave domains for browsing without changing native task IDs or CSV order.
-const inventory=Array.from({length:Math.max(industrial.length,everyday.length)},(_,i)=>
-  [industrial[i],everyday[i]]).flat().filter(Boolean);
+const collections=Object.keys(domainLabels).map(key=>unified.tasks.filter(row=>row.domain===key));
+const industrial=collections[0];
+// Interleave the three domains without changing native IDs or CSV order.
+const inventory=Array.from({length:Math.max(...collections.map(rows=>rows.length))},(_,i)=>
+  collections.map(rows=>rows[i])).flat().filter(Boolean);
 const covers=(row,key)=>!key||Object.hasOwn(row.criteria,key);
 const members=key=>inventory.filter(row=>covers(row,key));
 const stationHash=(row,arm='ac')=>row.station?
-  `#workcells/${row.station}/${row.sub}/${arm}/head`:`#workcells/everyday/${row.task}/${arm}`;
+  `#workcells/${row.station}/${row.sub}/${arm}/head`:`#workcells/${row.domain}/${row.task}/${replayArm(row,arm)}`;
 const wall=window.MilliWall($('#mosaic'),{
-  base:'assets/mosaic/',sequence:window.MILLI_MOSAIC,zh:zh(),
+  base:'assets/mosaic/',version:'scientific-1',sequence:window.MILLI_MOSAIC,zh:zh(),
   name:key=>taskName(byKey.get(key)),robot:arm=>robots[arm],
   href:(key,arm)=>stationHash(byKey.get(key),arm),
   open:(key,arm,mode,element)=>film(byKey.get(key),arm,element)
@@ -281,6 +282,12 @@ function replayArm(row,arm){
 }
 function recording(row,arm='ac'){
   arm=replayArm(row,arm);
+  if(row.science){
+    const path='assets/scientific/'+row.task;
+    const {frames,chapters}=row.science;
+    return {arm,src:path+'.mp4',thumb:path+'.webp',poster:path+'.webp',layout:'single',
+      fps:50,frames,speed:1,marks:chapters.map(([frame,en,cn])=>[frame,t(en,cn)])};
+  }
   const scene=scenes[row.task],run=scene?.runs[arm];
   if(run){
     const folder='everyday/library/';
@@ -370,7 +377,11 @@ function player(host,row,reel,inDialog=false,initial='all'){
   const viewPicker=views.length>1?`<label class="selector view-selector"><select aria-label="${t('Camera view','画面视角')}" data-views>
     ${options(views.map(v=>[v,names[v]]),views.includes(initial)?initial:'all')}</select></label>`:'';
   const marks=reel.marks||[];
-  const markers=marks.map(([frame,name])=>`<button type="button" data-frame="${frame}"><span>${(frame/fps).toFixed(2)}s</span>${escape(stageName(name))}</button>`).join('');
+  const chapterPicker=marks.length>7;
+  const markers=chapterPicker?`<label class="chapter-menu selector">
+    <select data-chapters aria-label="${t('Jump to a chapter','跳转至动作节点')}">
+      ${options(marks.map(([frame,name])=>[frame,formatTime(frame/fps)+'  ·  '+stageName(name)]),0)}
+    </select></label>`:marks.map(([frame,name])=>`<button type="button" data-frame="${frame}"><span>${(frame/fps).toFixed(2)}s</span>${escape(stageName(name))}</button>`).join('');
   host.innerHTML=`<div class="deck" data-layout="${layout}" tabindex="0" role="group" aria-label="${title}">
     <div class="projector">
       <video class="task-film" playsinline muted preload="metadata" aria-label="${title}"${reel.poster?' poster="'+reel.poster+'"':''}></video>
@@ -396,6 +407,8 @@ function player(host,row,reel,inDialog=false,initial='all'){
   const view=toolbar.querySelector('[data-views]');
   const deck=find('.deck'),video=find('video'),range=find('input'),play=find('[data-action="play"]');
   const output=find('.clock'),frameNo=find('.frame-no'),speed=find('[data-speed]');
+  const menu=find('[data-chapters]');
+  menu?.addEventListener('change',()=>seek(+menu.value));
   const chapters=[...host.querySelectorAll('[data-frame]')];
   let last=-1,userPaused=false,disposed=false;
   function setView(){
@@ -412,6 +425,7 @@ function player(host,row,reel,inDialog=false,initial='all'){
     output.textContent=formatTime(n/fps);
     frameNo.textContent=t('Frame ','帧 ')+(n+1)+' / '+reel.frames+' · '+fps+' fps';
     range.setAttribute('aria-valuetext',frameNo.textContent);
+    if(menu)menu.selectedIndex=Math.max(0,marks.findLastIndex(([frame])=>frame<=n));
     const current=chapters.filter(b=>+b.dataset.frame<=n).at(-1);
     for(const btn of chapters)btn.classList.toggle('passed',btn===current);
   }
@@ -669,6 +683,15 @@ const examples={
     ],note:['Press the seated keycap while holding it, then release it and check that the key springs back.','夹持已就位的键帽向下按压，松开后检查按键是否回弹。']}
   ]
 };
+// Scientific limits apply to the full task. They do not award per-skill points.
+const scienceExamples={mounting:'s02',insertion:'s17',locking:'s03',loosening:'s13',inspection:'s08'};
+for(const [key,task] of Object.entries(scienceExamples)){
+  const d=byKey.get(task).science;
+  examples[key].push({task,fields:[
+    ['limit',...d.metric,'≤ '+d.limit,d.unit],
+    ['reading','Recorded value','回放实测值',reading(d.value),d.unit]
+  ],note:d.acceptance});
+}
 let exampleDomain='';
 function selectExample(axis,domain){
   const sample=examples[axis.key].find(s=>byKey.get(s.task).domain===domain);
@@ -687,7 +710,7 @@ $('#metric-panel').addEventListener('click',e=>{
   exampleDomain=button.dataset.exampleDomain;
   selectExample(axisByKey(currentAxis),exampleDomain);
 });
-const tabImages={insertion:'mac-usb',loosening:'cabinet'};
+const tabImages={insertion:'mac-usb',locking:'s03',loosening:'cabinet',inspection:'s08'};
 let currentAxis=axes[0].key, matrixDomain='';
 function renderAxes(){
   const strip=$('#axis-tabs');
@@ -743,7 +766,7 @@ function showAxis(key,update){
     <a class="text-link" href="#tasks/${key}">${counts}${icon('next')}</a></div>
     <div class="metric-example" id="example-criteria" aria-live="polite"></div>`;
   // Start with the domain pictured on the tab. Keep the reader's explicit choice.
-  selectExample(axis,exampleDomain||(tabImages[key]?'everyday':'industrial'));
+  selectExample(axis,exampleDomain||(byKey.get(tabImages[key])?.domain||'industrial'));
   if(update){
     try{history.replaceState(null,'','#capabilities/'+key)}catch(_){}
   }
@@ -757,25 +780,64 @@ function ruleLine(rule){
   const unit=zh()&&rule.unit&&rule.unit!=='bool'?' · '+ruleText(rule.unit):'';
   return `<div><dt>${outcomeLabel(rule)}${ruleText(rule.requirement)}</dt><dd>${ruleText(rule.window)}${unit}</dd></div>`;
 }
+function reading(value){
+  if(value==null)return '—';
+  return Number(value.toPrecision(4)).toString().replace('e-','e−');
+}
+function measurement(d,value){
+  return value==null?'—':reading(value)+(['°','%'].includes(d.unit)?'':' ')+d.unit;
+}
+function scienceReading(d){
+  const trial=d.episodes.find(e=>e.role==='primary');
+  return `<dl class="instrument-reading">
+    <div><dt>${escape(t(...d.metric))}</dt><dd>≤ ${measurement(d,d.limit)}</dd></div>
+    <div><dt>${t('Recorded value','回放实测值')} · ${trial.id}</dt><dd>${measurement(d,trial.value)}</dd></div>
+    </dl><p class="note">${escape(t(...d.acceptance))}</p>`;
+}
+function scienceTrials(d){
+  const lines=d.episodes.map(e=>{
+    const status=e.passed?t('Pass','通过'):t('Fail','未通过');
+    const failure=e.passed?'':`<small>${e.within==null?t('No valid reading. ','无有效读数。'):''}${escape(t(...e.failed))}</small>`;
+    const id=e.role==='primary'?`<button type="button" data-primary aria-label="${t('Play trial ','播放回合 ')}${e.id}">${e.id}${icon('play')}</button>`:e.id;
+    return `<tr data-episode="${e.id}"><th scope="row">${id}</th>
+      <td>${measurement(d,e.value)}</td><td><strong class="${e.passed?'accepted':'rejected'}">${status}</strong>${failure}</td></tr>`;
+  }).join('');
+  return `<details class="gates trials"><summary>${t('Acceptance records · '+d.episodes.length+' trials','逐回合验收 · '+d.episodes.length+' 条记录')}<i class="plus"></i></summary>
+    <table><thead><tr><th scope="col">${t('Trial','回合')}</th><th scope="col">${t('Reading','实测值')}</th>
+    <th scope="col">${t('Result and failed checks','结果与未满足条件')}</th></tr></thead><tbody>${lines}</tbody></table>
+    <p class="note">${t('Select the play symbol to watch the recorded trial. The CSV preserves full precision.','点击播放图标查看对应回合。CSV 保留原始数值精度。')}</p>
+    <a class="text-link" href="data/scientific.csv" download>${t('All 316 trials · CSV','全部 316 条记录 · CSV')}</a></details>`;
+}
+function scienceGuide(row){
+  const skills=axes.filter(a=>covers(row,a.key));
+  return `<section class="task-score instrument"><div><h4>${t('Acceptance criteria','验收条件')}</h4>
+    <a href="#acceptance">${t('How trials are verified','验收方法')}${icon('next')}</a></div>
+    <ul>${skills.map(a=>`<li data-axis="${a.key}">${colLabel(a)}</li>`).join('')}</ul>
+    ${scienceReading(row.science)}</section>${scienceTrials(row.science)}`;
+}
 function inspectCriterion(opener,row,key){
   const a=axisByKey(key),checks=axisRules(row,key);
   const fields=checks.map(r=>`<li><code>${escape(r.key)}</code><code>${escape(r.source)}</code>
     <code>${escape(r.requires.join(', ')||'—')}</code>
     ${r.credit_evidence.length?`<span class="evidence">${t('Credit requires a positive score on at least one of','以下至少一项得分须大于零')} <code>${escape(r.credit_evidence.join(', '))}</code></span>`:''}</li>`).join('');
+  const d=row.science;
+  const content=d?`<p class="mono measure-id">${d.id} · ${escape(d.instrument)}</p>
+    <p>${escape(t(...d.instruction))}</p>${scienceReading(d)}`:
+    `<p class="mono measure-id">${unified.version} · ${escape(row.task)}</p><dl>${checks.map(ruleLine).join('')}</dl>
+    <p class="note">${t('Each check contributes once to this skill. Final state and verification checks need positive evidence from the skill’s direct checks. Safety is reported separately.','每条判据仅计入本能力一次。终态和外部验收计分前，本能力至少一条直接判据须有正分。安全合规率单独报告。')}</p>
+    <details><summary>${t('Evidence and prerequisites','证据与前置条件')}<i class="plus"></i></summary>
+    <ul><li class="field-label"><span>${t('Check','判据')}</span><span>${t('Source','来源')}</span><span>${t('Requires','前置条件')}</span></li>${fields}</ul></details>`;
   show('measures',opener,`<section class="cases measure-card" data-axis="${key}">
     <div class="media-heading"><div><p class="dimension-name">${escape(colLabel(a))}<span>${domainName(row.domain)}</span></p>
     <h3 id="dialog-title">${escape(taskName(row))}</h3></div>${closeButton()}</div>
-    <p class="mono measure-id">${unified.version} · ${escape(row.task)}</p><dl>${checks.map(ruleLine).join('')}</dl>
-    <p class="note">${t('Each check contributes once to this skill. Final state and verification checks need positive evidence from the skill’s direct checks. Safety is reported separately.','每条判据仅计入本能力一次。终态和外部验收计分前，本能力至少一条直接判据须有正分。安全合规率单独报告。')}</p>
-    <details><summary>${t('Evidence and prerequisites','证据与前置条件')}<i class="plus"></i></summary>
-    <ul><li class="field-label"><span>${t('Check','判据')}</span><span>${t('Source','来源')}</span><span>${t('Requires','前置条件')}</span></li>${fields}</ul></details>
+    ${content}
     <a class="text-link" href="${stationHash(row)}">${t('View task','查看任务')}${icon('next')}</a></section>`);
   body.querySelector('.measure-card a').addEventListener('click',e=>{
     if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)hide();
   });
 }
 function domainButtons(selected){
-  return ['', 'industrial','everyday'].map(key=>`<button type="button" data-domain="${key}" aria-pressed="${key===selected}">${key?domainName(key):t('All','全部')} <span>${key?unified.by_domain[key]:inventory.length}</span></button>`).join('');
+  return ['',...Object.keys(domainLabels)].map(key=>`<button type="button" data-domain="${key}" aria-pressed="${key===selected}">${key?domainName(key):t('All','全部')} <span>${key?unified.by_domain[key]:inventory.length}</span></button>`).join('');
 }
 function matrix(){
   const rows=inventory.filter(row=>!matrixDomain||row.domain===matrixDomain);
@@ -792,7 +854,7 @@ function matrix(){
     return `<tr><th scope="row"><a href="${stationHash(row)}"><small>${domainName(row.domain)}</small><span>${escape(taskName(row))}</span></a></th>${cells}</tr>`;
   }).join('');
   $('#matrix-content').innerHTML=`<div class="matrix-head"><div class="segments" role="group" aria-label="${t('Matrix domain','矩阵领域')}">${domainButtons(matrixDomain)}</div>
-    <a class="text-link" href="data/unified.csv" download>${icon('crop')}${t('All 63 tasks · CSV','全部 63 项 · CSV')}</a></div>
+    <a class="text-link" href="data/unified.csv" download>${icon('crop')}${t('All '+inventory.length+' tasks · CSV','全部 '+inventory.length+' 项 · CSV')}</a></div>
     <p class="matrix-note">${note}</p><div class="matrix-scroll" tabindex="0"><table><caption class="sr">${t('Tasks by capability','任务与能力维度对应关系')}</caption>
     <thead><tr><th scope="col">${t('Domain and task','领域与任务')}</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -832,7 +894,9 @@ function options(entries,selected){
 }
 const normalized=s=>s.toLowerCase().replace(/[\s._-]/g,'');
 const searchIndex=new Map(inventory.map(row=>[row.task,normalized([
-  row.task,row.native_id,row.siteId,row.en,row.zh,row.domain,
+  row.task,row.native_id,row.siteId,row.en,row.zh,row.domain,...domainLabels[row.domain],
+  ...(row.science?[row.science.instrument,...row.science.field,...row.science.metric,...row.science.instruction,
+    ...row.science.acceptance,...row.science.episodes.map(e=>e.id)]:[]),
   covers(row,'mounting')?'安装定位':'',covers(row,'inspection')?'主动检验':'',...row.robots.flatMap(r=>[r,robots[r]]),
   ...row.rules.flatMap(r=>[r.key,r.requirement,window.MILLI_RULES_EN[r.requirement]]),
   ...axes.filter(a=>covers(row,a.key)).flatMap(a=>a.name)
@@ -1020,7 +1084,7 @@ $('#find').addEventListener('keydown',e=>{if(e.key==='Escape'){resetSearch();app
 
 const baseTask=n=>cat[n][4];
 function taskHeader(row){
-  return `<header class="task-header"><small>${domainName(row.domain)} · ${escape(row.native_id)}</small>
+  return `<header class="task-header"><small>${domainName(row.domain)} · ${row.science?row.science.id+' · '+escape(t(...row.science.field)):escape(row.native_id)}</small>
     <h3>${escape(taskName(row))}</h3></header>`;
 }
 function robotSelector(row,arm){
@@ -1161,12 +1225,13 @@ function viewer(){
   if(empty){container.replaceChildren();return}
   container.dataset.selection=row.task+'/'+a;
   const reel=recording(row,a);
-  const instruction=n?pickTask(n,state.task):
+  const instruction=n?pickTask(n,state.task):row.science?
+    `<h4 class="task-instructions">${escape(t(...row.science.instruction))}</h4><p class="task-tag">${row.science.id} · ${escape(row.science.instrument)}</p>`:
     `<h4 class="task-instructions">${escape(scenes[row.task].description[zh()?0:1])}</h4><p class="task-tag">${escape(row.native_id)}</p>`;
   container.innerHTML=taskHeader(row)+`<div class="controls replay-controls">
     <div class="player-tools">${robotSelector(row,a)}</div>
     <button class="compare-link" type="button" aria-haspopup="dialog">${icon('compare')}${t('Compare','对比')}</button></div>
-    <div class="player-host"></div>${instruction}${scoreGuide(row)}${taskIndicators(row)}
+    <div class="player-host"></div>${instruction}${row.science?scienceGuide(row):scoreGuide(row)+taskIndicators(row)}
     <div class="record-details"></div>`;
   bindRobot(row);
   for(const b of $$('.task-score [data-score]'))b.onclick=()=>inspectCriterion(b,row,b.dataset.score);
@@ -1175,6 +1240,7 @@ function viewer(){
   disposePlayer=player(container.querySelector('.player-host'),row,reel,false,requestedView);
   if(requestedView==='compare')compare(row,reel.arm,compareButton,true);
   requestedView='';
+  container.querySelector('[data-primary]')?.addEventListener('click',e=>film(row,a,e.currentTarget));
   if(n)resetViews(row);
   else if(reel.metrics){
     const details=container.querySelector('.record-details');
@@ -1295,7 +1361,7 @@ function fromUrl(init=false){
   if(hash!=='#library'&&!/^#workcells(?:$|\/)/.test(hash))return;
   resetFilters();
   const params=new URLSearchParams(query);
-  if(['industrial','everyday'].includes(params.get('domain')))state.domain=params.get('domain');
+  if(Object.hasOwn(domainLabels,params.get('domain')))state.domain=params.get('domain');
   if(Object.hasOwn(robots,params.get('robot')))state.arm=params.get('robot');
   if(axisByKey(params.get('capability')))state.axis=params.get('capability');
   state.search=params.get('q')||'';
@@ -1304,17 +1370,27 @@ function fromUrl(init=false){
     openGrid(Math.max(0,parseInt(params.get('page'),10)-1||0));jump($('#workcells'));return;
   }
   const u=hash.match(/^#workcells\/(\d+)\/(\d+)\/(\w+)\/(\w+)(?:\/(base))?(?:\/(left|right))?(?:\/([a-z]+))?$/);
-  const daily=hash.match(/^#workcells\/everyday\/([\w-]+)(?:\/(\w+))?$/);
+  const named=hash.match(/^#workcells\/(everyday|scientific)\/([\w-]+)(?:\/(\w+))?$/);
   if(u&&axisByKey(u[7]))state.axis=u[7];
   const target=u&&cameras[+u[1]]?industrial.find(r=>r.station===+u[1]&&r.sub===+u[2]):
-    daily&&everyday.find(r=>r.task===daily[1]);
+    named&&inventory.find(r=>r.domain===named[1]&&r.task===named[2]);
   if(target&&!filterMatches().includes(target))resetFilters();
   if(state.axis)showAxis(state.axis,false);
   requestedView=params.get('view')||'';
   if(target&&u)select(+u[1],+u[2],state.arm||u[3],u[4],false,false,!!u[5],u[6]);
-  else if(target)choose(target,target.replay_robots.includes(state.arm)?state.arm:daily[2]);
+  else if(target)choose(target,target.replay_robots.includes(state.arm)?state.arm:named[3]);
   else if(query)applyFilters();
   else{list();viewer();jump($('#workcells'));return}
+  const trial=params.get('trial');
+  if(target?.science&&target.science.episodes.some(e=>e.id===trial)){
+    const details=$('#viewer .trials');
+    details.open=true;
+    const highlight=[...details.querySelectorAll('[data-episode]')].find(tr=>tr.dataset.episode===trial);
+    highlight.classList.add('highlight');
+    history.replaceState(null,'',location.hash+(location.hash.includes('?')?'&':'?')+'trial='+encodeURIComponent(trial));
+    requestAnimationFrame(()=>highlight.scrollIntoView({block:'center',behavior:'instant'}));
+    return;
+  }
   requestAnimationFrame(()=>goCell(init));
 }
 window.addEventListener('hashchange',()=>fromUrl());
@@ -1359,6 +1435,7 @@ function protocol(){
   }
   files('#unified-files',[
     ['dots','Task–capability matrix','任务与能力矩阵','CSV · '+unified.tasks.length+' × '+Object.keys(unified.by_dimension).length,'data/unified.csv'],
+    ['file','Scientific acceptance records','科学任务验收记录','CSV · 316','data/scientific.csv'],
     ['github','Evaluation plans and scorecards','评测计划与计分说明',version,docs('evaluation')],
     ['github','MILLI source and setup guide','仿真源码与安装指南','GitHub · main',base+(zh()?'/blob/main/README.zh-CN.md':'')],
     ['github','Website source','网站源码','GitHub',repo],
@@ -1422,9 +1499,15 @@ function translate(){
     line.innerHTML=line.textContent.split(/(?<=，)/).map(s=>'<span>'+escape(s)+'</span>').join('');
   }
   const open=$$('#notes details').map(d=>d.open);
+  const openTrials=$('.trials')?.open;
+  const currentTrial=$('.trials .highlight')?.dataset.episode;
   const matrixTop=$('.matrix-scroll')?.scrollTop||0;
   wall.setLanguage(zh());
   renderAxes();matrix();optionalResearch();showPreviews();list();viewer();protocol();
+  if(openTrials&&$('.trials')){
+    $('.trials').open=true;
+    $$('.trials tr').find(tr=>tr.dataset.episode===currentTrial&&currentTrial)?.classList.add('highlight');
+  }
   $$('.matrix-scroll').forEach(el=>el.scrollTop=matrixTop);
   $$('#notes details').forEach((d,i)=>d.open=!!open[i]);
   window.dispatchEvent(new Event('language'));

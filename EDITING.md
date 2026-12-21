@@ -17,12 +17,22 @@ Edit [docs/research.js](docs/research.js) to populate these sections. Empty arra
 
 ## Capability and task data
 
-Regenerate both `docs/data/unified.js` and `docs/data/unified.csv` from the same clean [benchmark](https://github.com/milli-project/MILLI) checkout. The site reads these files directly. The generator matches the versioned Industrial IDs to the workcell and subtask routes, and Everyday slugs to the replay catalog.
+Regenerate the 63 scored rows in `docs/data/unified.js` and `docs/data/unified.csv` from a clean [benchmark](https://github.com/milli-project/MILLI) checkout. The site reads these files directly. The generator matches the versioned Industrial IDs to the workcell and subtask routes, and Everyday slugs to the replay catalog.
 
 ```sh
 python3 tools/export_catalog.py ../MILLI
 python3 tools/export_catalog.py ../MILLI --check
 ```
+
+With no `--scientific` option the exporter reuses the 30 instrument records in the checked-in `unified.js` and regenerates `scientific.csv`. To refresh them from an instrument delivery, use the steps below. The two inputs have separate revisions. Keep `scientific_revision` in the exporter aligned with the independent suite.
+
+```sh
+python3 tools/export_catalog.py ../MILLI --scientific /path/to/delivery
+python3 tools/export_catalog.py ../MILLI --scientific /path/to/delivery --check
+python3 tools/build_scientific_media.py /path/to/delivery
+```
+
+`tools/scientific.py` maps each task to its filmed primary trial, capability axes and bilingual chapters. `tools/scientific_checks.py` maps failed conditions to public labels. Preserve the exported measurement units and the distinction between an absent reading and a zero. Review both languages and all primary records whenever the delivery changes. Only the site data, encoded clips and posters belong in `docs/`.
 
 Use `robots` for the task filter and `replay_robots` for the player and comparison dialog. Keep the recorded robot visible when previewing a task supported by a robot without footage. Use `score_axis` for points, `group` for functional and safety reporting, and `credit_evidence` for the conditions on passive readings. Keep the source ZIP, formulas and scoring links pinned to the exported revision.
 
@@ -61,7 +71,7 @@ manifest.write_bytes("".join(rows).encode("utf-8"))
 
 ## Homepage mosaic
 
-Run `python tools/build_mosaic.py` with Node, PyAV (libx264) and Pillow installed after changing the selection or source clips. Keep `docs/data/mosaic.js` and `docs/assets/mosaic/` together. Each group uses two large slots followed by sixteen small ones in reading order. Each domain occupies half the area. The original Everyday cut list supplies the start frame and camera for each Everyday shot. Verify the full loop, links and both screen layouts before publishing.
+Run `python tools/build_mosaic.py /path/to/delivery` with Node, PyAV (libx264) and Pillow installed after changing the selection or source clips. Keep `docs/data/mosaic.js` and `docs/assets/mosaic/` together. Each group uses two large slots followed by sixteen small ones in reading order. Each domain occupies one third of each group. Update the wall cache version in `docs/site.js` and the changed asset versions in `docs/index.html`. The original Everyday cut list supplies the start frame and camera for each Everyday shot. Verify the full loop, links and both screen layouts before publishing.
 
 ## Publication checks
 
@@ -72,11 +82,11 @@ node tests/media.cjs http://127.0.0.1:8000/
 python3 tests/score.py ../MILLI
 ```
 
-The decoder test needs H.264 support. It verifies all 225 recorded task/robot routes have distinct recordings and that their last frames decode. The scoring test compares the displayed scoring rules with the pinned benchmark. Keep the MathML in #evaluation and the formula checks in tests/library.cjs in sync with the scorer. Recheck the illustrative thresholds and affected tasks after changes to the protocol.
+The decoder test needs H.264 support. It verifies all 255 recorded task/robot routes have distinct recordings and that their last frames decode. The scoring test compares the displayed scoring rules with the pinned benchmark. Keep the MathML in #evaluation and the formula checks in tests/library.cjs in sync with the scorer. Recheck the illustrative thresholds and affected tasks after changes to the protocol.
 
 - Use the preview command in [README.md](README.md). Test English and Chinese on both narrow and wide screens. Check the five tabs, arrow keys, matrix links, task filters and workcell search.
 - Select a case and its matched perturbation. Check the robot cameras, recordings, keyframes and interactive bearing assembly. Verify the CSV downloads, citation and English and Chinese guide links.
-- Compare the matrix with the 63 unique task IDs in the unified catalog. Check that every active task and capability pair opens its v4 checks, including terminal evidence assigned to the skill. Verify filter round trips, empty results, gallery pagination, and both new and archived links.
+- Compare the matrix with the 93 unique task IDs in the unified catalog. Check that every active task and capability pair opens its v4 checks or instrument acceptance criteria. Test a rejected trial with a valid measurement such as S25.04. Verify filter round trips, empty results, gallery pagination, and both new and archived links.
 - Only add results with a public protocol and supporting evidence for the complete comparison group. Illustrative recordings cannot establish a success rate.
 
 Newsreader and the local Noto Serif SC subset are served as self-hosted WOFF2 files. The CJK subset is renamed MILLI Han. New characters fall back to the reader’s local serif font.

@@ -62,3 +62,33 @@ shirt-button,life/shirt-button,everyday,扣衬衫纽扣,Fasten shirt button,ac p
 zip-bag,life/zip-bag,everyday,压合自封袋,Seal zipper bag,ac piper l5 panda dual_piper tianji ur5e aloha2 widowx dual_ur5e kinova_gen3 yumi dual_panda,ac piper l5 panda dual_piper tianji,0,0,1,0,0
 bottle,life/bottle,everyday,旋紧瓶盖,Tighten bottle cap,ac piper l5 panda dual_piper tianji ur5e aloha2 widowx dual_ur5e kinova_gen3 yumi dual_panda,ac piper l5 panda dual_piper tianji,1,0,1,0,0
 yellow-leaf,life/yellow-leaf,everyday,摘除黄叶,Remove yellow leaf,ac piper l5 panda dual_piper tianji ur5e aloha2 widowx dual_ur5e kinova_gen3 yumi dual_panda,ac piper l5 panda dual_piper tianji,0,0,0,1,0
+s01,scientific/index-filter-wheel,scientific,六位滤光轮换片,Index a filter wheel,panda,panda,1,0,1,0,1
+s02,scientific/seat-reference-pair,scientific,双光束分光仪装片,Load a dual-beam spectrophotometer,panda,panda,1,1,1,0,0
+s03,scientific/lock-optical-post,scientific,光学立柱定高锁紧,Set and lock an optical post,dual_piper,dual_piper,1,0,1,1,1
+s04,scientific/null-polarizer,scientific,偏振片消光调整,Find polarizer extinction,panda,panda,1,0,0,0,1
+s05,scientific/walk-two-mirrors,scientific,双反射镜光路对准,Align two steering mirrors,panda,panda,1,0,0,0,1
+s06,scientific/focus-optical-bench,scientific,光具座透镜成像,Focus a lens on an optical bench,panda,panda,1,0,0,0,1
+s07,scientific/refocus-objective,scientific,显微镜换倍复焦,Switch objectives and refocus,panda,panda,1,0,1,0,1
+s08,scientific/align-reticle,scientific,目镜测微尺对线,Align an eyepiece reticle,panda,panda,1,0,0,0,1
+s09,scientific/center-polar-stage,scientific,偏光显微镜旋转调心,Center a rotating microscope stage,panda,panda,1,0,0,0,1
+s10,scientific/align-kohler,scientific,柯勒照明调校,Set up Köhler illumination,panda,panda,1,0,0,0,1
+s11,scientific/dial-zero,scientific,百分表校零与复测,Zero a dial indicator,dual_piper,dual_piper,1,0,0,1,1
+s12,scientific/micrometer-od,scientific,外径千分尺测量,Measure a bearing with a micrometer,dual_piper,dual_piper,1,0,1,0,1
+s13,scientific/thickness-gauge,scientific,机械测厚规测片,Measure sheet thickness,dual_piper,dual_piper,1,1,0,1,1
+s14,scientific/coating-probe,scientific,涂层测厚探头校验,Check a coating thickness probe,piper,piper,1,0,0,0,1
+s15,scientific/height-step,scientific,高度尺测台阶,Measure a step with a height gauge,panda,panda,1,0,0,0,1
+s16,scientific/dual-probe,scientific,万用表双表笔测量,Place two multimeter probes,dual_piper,dual_piper,1,0,0,0,1
+s17,scientific/probe-hook,scientific,示波器探钩挂接,Attach an oscilloscope probe hook,dual_piper,dual_piper,1,1,1,1,0
+s18,scientific/kelvin-clip,scientific,开尔文夹四线接合,Connect four-wire Kelvin clips,panda,panda,1,0,1,1,0
+s19,scientific/bridge-null,scientific,滑线电桥寻零,Balance a slide-wire bridge,piper,piper,1,0,0,0,1
+s20,scientific/probe-compensation,scientific,示波器探头补偿,Compensate an oscilloscope probe,panda,panda,1,1,0,1,1
+s21,scientific/flexure-span,scientific,三点弯曲装样,Load a three-point bend fixture,piper,piper,1,0,1,1,0
+s22,scientific/tensile-grip,scientific,拉伸试片双端装夹,Clamp a tensile specimen,dual_piper,dual_piper,1,0,1,0,0
+s23,scientific/eddy-slide,scientific,涡流探头沿排扫查,Scan a fastener row with an eddy current probe,piper,piper,1,0,0,0,1
+s24,scientific/tilt-onset,scientific,倾斜摩擦起滑检测,Detect the onset of sliding,piper,piper,1,0,0,0,1
+s25,scientific/spring-load,scientific,弹簧定载压缩,Compress a spring at two loads,piper,piper,1,0,0,1,1
+s26,scientific/balance-corners,scientific,天平五点偏载检验,Check a balance at five positions,piper,piper,1,0,0,0,1
+s27,scientific/triple-beam,scientific,三梁天平调衡,Balance a triple-beam scale,panda,panda,1,0,1,0,1
+s28,scientific/pendulum-gate,scientific,单摆光电门对准,Align a pendulum photogate,panda,panda,1,0,1,0,1
+s29,scientific/inertia-radii,scientific,转动惯量仪配重,Balance a rotor with two weights,dual_piper,dual_piper,1,0,1,0,1
+s30,scientific/balance-level,scientific,分析天平调平,Level an analytical balance,piper,piper,1,0,0,0,1

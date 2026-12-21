@@ -21,6 +21,7 @@
 
   window.MilliWall = function(root, options) {
     const base = options.base || 'library/';
+    const version = options.version ? '?v=' + encodeURIComponent(options.version) : '';
     const sequence = options.sequence;
     const duration = sequence ? sequence.frames / sequence.fps : 80 / 25;
     const cuts = sequence ? sequence.groups.length : data.wall.length / slots.length;
@@ -106,7 +107,7 @@
     function still(index) {
       ready = false;
       root.classList.remove('mw-ready');
-      cover.src = base + (index === 0 ? 'wall.webp' : 'cuts/' + index + '.webp');
+      cover.src = base + (index === 0 ? 'wall.webp' : 'cuts/' + index + '.webp') + version;
       select(index);
     }
     function paint(seconds) {
@@ -147,7 +148,7 @@
         if (!movie.src || failed) {
           failed = false;
           pending = current;
-          movie.src = base + 'wall.mp4';
+          movie.src = base + 'wall.mp4' + version;
         }
         movie.play().catch(() => {
           if (!dead && serial===id) {run = false; labels();}

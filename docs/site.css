@@ -413,7 +413,7 @@ h1,.subject,h2{font-family:var(--serif);font-weight:500;text-wrap:balance}
 .action.solid:hover{background:#244387;color:white}
 .examples{margin:clamp(34px,3.45vw,53px) auto 0}
 .examples-grid,.paired{display:grid;gap:clamp(12px,1.18vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
-.examples-grid:is([data-set=robots],[data-set=tasks]){grid-template-columns:repeat(4,minmax(0,1fr))}
+.examples-grid[data-set=robots]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .preview{display:block;position:relative;min-width:0;align-self:start;text-align:center}
 .image-window{display:block;overflow:hidden;background:#e9eff7;isolation:isolate;position:relative;aspect-ratio:1.51;border-radius:13px}
 .image-window>video,.image-window>img{position:absolute;width:100%;height:auto;max-width:none;top:50%;left:0;transform:translateY(-50%);pointer-events:none}
@@ -1165,7 +1165,7 @@ dialog[data-mode="measures"]::backdrop{background:rgb(15 35 71 / .36);backdrop-f
  #layout{margin-left:auto}
  .is-grid #stations{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:900px){
+@media(max-width:1010px){
  #layout button span{display:none}
  #layout button{width:35px;padding:0}
 }
@@ -1211,7 +1211,7 @@ dialog[data-mode="measures"]::backdrop{background:rgb(15 35 71 / .36);backdrop-f
 .matrix tbody th small{letter-spacing:.006em}
 .matrix tbody tr:focus-within{background:#f6f9fe}
 .matrix thead th{box-shadow:0 1px 0 var(--line)}
-/* The same crop is used in both domains. Keep the primary camera centered. */
+/* Keep the primary camera centered when cropping a tile. */
 .image-window>video,.image-window .tile-single,.image-window .tile-dual,.image-window .tile-triple{width:100%;height:100%;object-fit:cover;top:0;left:0;transform:none}
 .image-window .tile-triple.playing,.grid-frame .tile-triple.playing,.compare-shot[data-layout=triple] video{width:150%;max-width:none;object-position:left center}
 .image-window .tile-dual.playing,.grid-frame .tile-dual.playing,.compare-shot[data-layout=dual] video{width:200%;max-width:none;left:-100%;object-position:right center}
@@ -1339,4 +1339,79 @@ dialog[data-mode="measures"]::backdrop{background:rgb(15 35 71 / .36);backdrop-f
 .comparison .transport{position:sticky;bottom:0}
 @media(max-width:600px){
  .comparison:has(.compare-grid[data-count="6"]){width:min(92vw,max(300px,(94dvh - 248px)*.86))}
+}
+
+/* Three domains share the same filters, recording controls and capability table. */
+.example-domains{flex-wrap:wrap;gap:3px clamp(10px,1.4vw,20px)}
+.example-domains button{gap:4px}
+.compare-shot[data-layout=single] video{object-fit:contain;background:#16263d}
+.chapters:has(.chapter-menu){padding-block:5px}
+.chapter-menu{color:var(--link);max-width:100%}
+.chapter-menu select{font-size:.9rem;font-variant-numeric:tabular-nums;min-height:34px}
+.theater .chapter-menu{color:#e3edfe}
+.theater .chapter-menu option{color:var(--ink);background:#fff}
+.instrument ul{gap:4px 18px}
+.instrument li{color:var(--axis);font-size:.91rem;font-weight:560}
+.instrument li:before{content:'';display:inline-block;background:currentColor;width:7px;height:7px;border-radius:50%;margin:0 7px 2px 0}
+.instrument .instrument-reading{margin:13px 0 9px;border-block:1px solid var(--line)}
+.instrument-reading>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;font-size:.97rem}
+.instrument-reading>div+div{border-top:1px solid var(--line)}
+.instrument-reading dd{font-variant-numeric:tabular-nums;font-weight:615;color:var(--link);margin:0;white-space:nowrap}
+.instrument-reading>div+div dd,.accepted{color:var(--teal)}
+.instrument p,.trials p{line-height:1.62}
+.trials{border-top:0;margin:0}
+.trials summary{padding-right:7px}
+.trials button{display:inline-flex;align-items:center;color:var(--link);font-weight:610}
+.trials button:hover{text-decoration:underline}
+.trials table{font-size:.91rem;line-height:1.4;text-align:left;table-layout:fixed;width:100%;border-spacing:0;font-variant-numeric:tabular-nums}
+.trials th,.trials td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.trials th{font-weight:550}
+.trials thead{background:var(--soft);color:var(--quiet)}
+.trials thead th:first-child{width:23%}
+.trials thead th:nth-child(2){width:27%}
+.trials .highlight{background:#fff4dd}
+.trials .ico{margin-left:5px;width:14px;height:14px;vertical-align:-2px;color:var(--link)}
+.trials small{display:block;color:var(--quiet);font-size:.95em;margin-top:3px}
+.rejected{color:#944526}
+.trials strong{font-weight:600}
+.trials .text-link{margin:8px 0 18px;font-size:.91rem}
+#acceptance{scroll-margin-top:70px;margin-top:clamp(32px,4vw,60px)}
+#acceptance h3{font:560 clamp(1.45rem,2.3vw,1.93rem)/1.18 var(--serif);letter-spacing:-.018em;color:var(--ink);margin-bottom:12px}
+#acceptance p{line-height:1.7;color:var(--quiet);max-width:none}
+#acceptance p .text-link{margin-right:6px}
+#acceptance>.text-link{margin-top:12px}
+.verdicts{display:grid;grid-template-columns:1fr 1.5fr .85fr .9fr;margin:20px 0;border-block:1px solid var(--line);padding:17px 0}
+.verdicts div{display:flex;flex-direction:column-reverse;justify-content:end;gap:4px}
+.verdicts div+div{border-left:1px solid var(--line);padding-left:clamp(14px,2.4vw,36px)}
+.verdicts dt{color:var(--quiet);font-size:.92rem}
+.verdicts dd{font:510 2.12rem/1.12 var(--serif);margin:0;color:var(--ink)}
+.verdicts div:first-child dd{color:var(--teal)}
+@media (max-width:1080px){
+ .example-domains button{font-size:.84rem}
+ .example-domains{gap:8px}
+}
+@media (min-width:761px) and (max-width:819px){
+ #filters .segments button[data-domain]{padding-inline:6px}
+ #filters .selector select{padding-left:9px;min-width:92px}
+}
+@media (max-width:760px){
+ .verdicts{grid-template-columns:1fr 1fr;row-gap:18px}
+ .verdicts div{justify-content:flex-end}
+ .verdicts div:nth-child(odd){padding-inline:0 8px;border:0}
+ .verdicts dd{font-size:1.86rem}
+ .verdicts dt{font-size:.84rem;line-height:1.35}
+ .trials th,.trials td{padding:9px 5px;font-size:.82rem}
+ .trials thead th:nth-child(2){width:31%}
+ .trials .ico{margin-left:2px;width:11px}
+ .trials button{font-size:clamp(.7rem,3.2vw,.81rem)}
+ .instrument-reading>div{font-size:.905rem}
+}
+@media (max-width:540px){
+ .example-domains{justify-content:space-between;max-width:360px}
+ .example-domains button{font-size:clamp(.76rem,3.35vw,.895rem)}
+ .segments button[data-domain]{flex:auto;gap:3px;padding-inline:4px}
+}
+@media (max-width:417px){
+ :lang(en) :is(#domains,.matrix-head .segments){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ :lang(en) .segments button[data-domain]{font-size:.85rem}
 }

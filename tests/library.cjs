@@ -5,8 +5,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8000/';
 
 async function checkCriteria(page, tasks, lang) {
   const examples = {
-    mounting: ['lens-seat', 'lens'], insertion: ['usb-c', 'mac-usb'], locking: ['ffc', 'bottle'],
-    loosening: ['m3-loosen', 'cabinet'], inspection: ['gauge-inspect', 'keycap']
+    mounting: ['lens-seat', 'lens', 's02'], insertion: ['usb-c', 'mac-usb', 's17'], locking: ['ffc', 'bottle', 's03'],
+    loosening: ['m3-loosen', 'cabinet', 's13'], inspection: ['gauge-inspect', 'keycap', 's08']
   };
   // Terminal quality checks feed a specific skill. Other quality and safety checks stay out.
   const terminal = {'ffc': 'stable', 'cabinet': 'open_hold_s'};
@@ -39,11 +39,17 @@ async function checkCriteria(page, tasks, lang) {
         };
       });
       assert.equal(sample.domain, row.domain, key);
-      const route = row.station ? [row.station, row.sub, 'ac', 'head'] : ['everyday', key, 'ac'];
+      const route = row.station ? [row.station, row.sub, 'ac', 'head'] : [row.domain, key, row.replay_robots[0]];
       assert.equal(sample.hash, '#workcells/' + route.join('/'), key);
       assert(sample.note && sample.fits, key);
       assert.equal(/[\u4e00-\u9fff]/.test(sample.note), lang === 'zh', key);
       assert([2, 3].includes(sample.criteria.length) && sample.criteria.flat().every(Boolean), key);
+      if (row.science) {
+        assert.deepEqual(sample.rules, ['limit', 'reading']);
+        assert.equal(sample.note, row.science.acceptance[lang === 'zh' ? 1 : 0]);
+        assert.equal(normalize(sample.criteria[0][1]), normalize('≤'+row.science.limit+row.science.unit));
+        continue;
+      }
       if (terminal[key]) assert(sample.rules.includes(terminal[key]), key + ' lacks its terminal outcome');
       const values = sample.criteria.map(([, v]) => normalize(v));
       for (const [i, value] of values.entries()) {
@@ -99,12 +105,21 @@ async function check(page, lang) {
   const active = () => page.locator('#phone-stations').inputValue();
   await page.goto(root);
   const { tasks, by_dimension } = await page.evaluate(() => window.MILLI_UNIFIED);
-  assert.equal(tasks.length, 63);
-  assert.equal(tasks.reduce((n, task) => n + task.robots.length, 0), 435);
-  assert.equal(tasks.reduce((n, task) => n + task.replay_robots.length, 0), 225);
+  assert.equal(tasks.length, 93);
+  const scientific = tasks.filter(t => t.domain === 'scientific');
+  const trials = scientific.flatMap(t => t.science.episodes);
+  assert.equal(scientific.length, 30);
+  assert.equal(trials.length, 316);
+  assert.equal(scientific.flatMap(t=>t.science.chapters).length, 491);
+  const amounts = [e=>e.passed, e=>!e.passed && e.within, e=>e.within===false, e=>e.within==null]
+    .map(predicate=>trials.filter(predicate).length);
+  assert.deepEqual(amounts, [213, 49, 30, 24]);
+  assert.deepEqual(await page.locator('#acceptance dd').evaluateAll(nodes=>nodes.map(n=>+n.textContent)), amounts);
+  assert.equal(tasks.reduce((n, task) => n + task.robots.length, 0), 465);
+  assert.equal(tasks.reduce((n, task) => n + task.replay_robots.length, 0), 255);
   assert.equal(await count('#robot-coverage a'),13);
   assert.equal(await count('#robot-filter option'),14);
-  assert.deepEqual(Object.values(by_dimension), [31, 43, 28, 13, 9]);
+  assert.deepEqual(Object.values(by_dimension), [61, 47, 40, 21, 34]);
   const missing = await page.evaluate(() => window.MILLI_UNIFIED.tasks
     .flatMap(row => row.rules.flatMap(rule => [rule.requirement, rule.window]))
     .filter(text => /[\u4e00-\u9fff]/.test(text) && !window.MILLI_RULES_EN[text]));
@@ -114,13 +129,13 @@ async function check(page, lang) {
   assert.equal(await count('.showcase .segments, .showcase a[href="#library"]'), 0);
   await page.locator('#mosaic').scrollIntoViewIfNeeded();
   assert.equal(await count('#mosaic .mw-hit[data-shot]'), 18);
-  assert.equal(await count('#mosaic .mw-cuts button'), 4);
+  assert.equal(await count('#mosaic .mw-cuts button'), 6);
   // Reduced motion keeps the poster interactive without starting the movie.
   assert(await page.locator('#mosaic video').evaluate(v => v.paused && v.currentTime === 0));
   await page.locator('#mosaic .mw-cuts button').nth(1).click();
   assert.equal(await count('#mosaic .mw-cuts button:nth-child(2)[aria-current=step]'), 1);
   assert(await page.locator('#mosaic video').evaluate(v => v.paused));
-  assert.equal(await count('#matrix tbody tr'), 63);
+  assert.equal(await count('#matrix tbody tr'), 93);
   assert.equal(await count('a[href*="everyday/index.html"]'), 0);
   assert.equal(await count('#splits li'), 4);
   assert.equal(await count('[data-copy^="install"]'), 3);
@@ -165,9 +180,21 @@ async function check(page, lang) {
     all.push(...await page.locator('.library-item').evaluateAll(items => items.map(i => i.dataset.key)));
     if (await page.locator('#page-nav [data-step="1"]').isDisabled()) break;
     await click('#page-nav [data-step="1"]');
-  } while (all.length < 64);
+  } while (all.length < tasks.length + 1);
   assert.deepEqual(all.slice(0, 2), ['rj45', 'lens']);
   assert.deepEqual(all.sort(), tasks.map(t => t.task).sort());
+  await click('#domains [data-domain=scientific]');
+  assert.equal(await page.locator('#matches').textContent(), '30 / 93');
+  await page.fill('#find','N2843A');
+  assert.deepEqual(await page.locator(".library-item").evaluateAll(rows=>rows.map(r=>r.dataset.key)),["s17","s20"]);
+  await click('[data-key=s17]');
+  assert.equal(await active(),'s17');
+  assert.equal(await count('#viewer .instrument-reading dt'), 2);
+  assert.equal(await count('#viewer [data-episode="S17.04"] .rejected'), 1);
+  await page.reload();
+  assert.equal(await active(),'s17');
+  await page.fill('#find','');
+  await click('[data-layout=grid]');
   await click('#domains [data-domain=everyday]');
   await page.selectOption('#axis-filter', 'inspection');
   assert.equal(await count('.library-item'), 2);
@@ -183,7 +210,7 @@ async function check(page, lang) {
   await click('#clear-search');
   assert.equal(await count('.library-item'), 12);
   await page.fill('#find', 'Kinova Gen3');
-  assert.equal(await page.locator('#matches').textContent(), '30 / 63');
+  assert.equal(await page.locator('#matches').textContent(), '30 / 93');
   await page.fill('#find', '');
   // A supported arm may have no published footage. Never label a different recording as that arm.
   const unseen = tasks.find(t => t.task === 'lens').robots.filter(arm => !tasks.some(t => t.replay_robots.includes(arm)));
@@ -205,7 +232,7 @@ async function check(page, lang) {
   await page.goto(root + '#matrix');
   await page.waitForSelector('#matrix .matrix-scroll');
   assert.equal(await count('details#matrix, #matrix summary'), 0);
-  for (const domain of ['industrial', 'everyday', '']) {
+  for (const domain of ['industrial', 'everyday', 'scientific', '']) {
     await click('#matrix-content [data-domain="' + domain + '"]');
     const rows = tasks.filter(r => !domain || r.domain === domain);
     assert.equal(await count('#matrix tbody tr'), rows.length);
@@ -216,9 +243,22 @@ async function check(page, lang) {
       assert.deepEqual(actual.sort(), expected.sort());
     }
   }
+  await click('#matrix .spot[data-task=s17] >> nth=0');
+  assert.equal(await count('.measure-card .instrument-reading dt'), 2);
+  await click('.measure-card a');
+  await page.waitForSelector('#viewer[data-selection="s17/dual_piper"] .instrument-reading');
+  assert.equal(await active(), 's17');
+  await checkTaskLayout(page);
+  await click('#acceptance a[href*=s25]');
+  await page.waitForSelector('.trials[open] tr.highlight[data-episode="S25.04"] .rejected');
+  assert.equal(await active(), 's25');
+  await click('.trials [data-primary]');
+  assert.equal(await count('.theater video[src$="s25.mp4"]'), 1);
+  await click('.theater .dismiss');
+  await page.goto(root+'#matrix');
   await click('#matrix .spot[data-task=lens] >> nth=0');
   await click('.measure-card a');
-  await page.waitForSelector('#viewer .task-film');
+  await page.waitForSelector('#viewer[data-selection="lens/ac"] .task-film');
   assert.equal(await active(), 'lens');
   await checkTaskLayout(page);
   await page.goto(root + '#workcells/5/0/ac/head');

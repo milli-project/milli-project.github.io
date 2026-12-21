@@ -17,11 +17,11 @@ async function run(page) {
   const count = selector => page.locator(selector).count();
   const tasks = await page.evaluate(() => window.MILLI_UNIFIED.tasks);
   const taskHash = (row, arm) => '#workcells/' + (row.station
-    ? [row.station, row.sub, arm, 'head'] : ['everyday', row.task, arm]).join('/');
+    ? [row.station, row.sub, arm, 'head'] : [row.domain, row.task, arm]).join('/');
 
   const groups = await page.evaluate(() => window.MILLI_MOSAIC.groups);
   const cuts = page.locator('#mosaic .mw-cuts button');
-  assert.equal(groups.length, 4);
+  assert.equal(groups.length, 6);
   assert.equal(await cuts.count(), groups.length);
   assert.equal(await count('#mosaic video'), 1);
   await page.locator('#mosaic').scrollIntoViewIfNeeded();
@@ -47,12 +47,14 @@ async function run(page) {
     });
     assert.deepEqual(hits, expected, 'Mosaic group ' + (i+1));
   }
-  assert.equal(shown.size, 63);
+  assert.equal(shown.size, 93);
   assert.deepEqual(shown, new Set(tasks.map(row => row.task)));
 
-  // Both domains open the shared player without leaving the mosaic.
+  // All three domains open the shared player without leaving the mosaic.
   await cuts.first().click();
-  for (const shot of [0,4]) {
+  for (const domain of ['industrial','everyday','scientific']) {
+    const shot = groups[0].findIndex(([key]) => tasks.find(t=>t.task===key).domain === domain);
+    assert(shot >= 0);
     const link = page.locator('#mosaic [data-shot="'+shot+'"]');
     const href = await link.getAttribute('href');
     await link.click();
@@ -63,7 +65,7 @@ async function run(page) {
     assert(await page.locator('#mosaic video').evaluate(v => v.paused));
   }
 
-  for (const [hash, fps] of [['5/0/ac/head',30], ['everyday/lens/ac',25]]) {
+  for (const [hash, fps] of [['5/0/ac/head',30], ['everyday/lens/ac',25], ['scientific/s17/dual_piper',50]]) {
     await page.goto(root + '#workcells/' + hash);
     await ready(video);
     await page.waitForFunction(s => document.querySelector(s).currentTime > 0, video);
@@ -72,19 +74,29 @@ async function run(page) {
     const before = await time();
     await click('#viewer [data-action=next]');
     assert(Math.abs((await time()) - before - 1/fps) < .001);
-    await page.selectOption('#viewer [data-views]', 'main');
-    assert.equal(await page.locator('.deck').getAttribute('data-view'), 'main');
+    if (fps !== 50) {
+      await page.selectOption('#viewer [data-views]', 'main');
+      assert.equal(await page.locator('.deck').getAttribute('data-view'), 'main');
+    }
     await page.selectOption('#viewer [data-speed]', '0.5');
     assert.equal(await page.locator(video).evaluate(v => v.playbackRate), .5);
+    const menu = page.locator('#viewer [data-chapters]');
     const mark = page.locator('#viewer [data-frame]').nth(1);
-    await mark.click();
-    assert(Math.abs((await time())*fps - Number(await mark.getAttribute('data-frame'))) < 1);
+    const target = await menu.count() ? (await menu.selectOption({index:1}))[0]
+      : (await mark.click(), await mark.getAttribute('data-frame'));
+    assert(Math.abs((await time())*fps - Number(target)) < 1);
     await click('.compare-link');
     await ready('.compare-grid video');
     assert.equal(await count('.compare-grid video'), 2);
-    await page.selectOption('#partner','all');
-    await ready('.compare-grid video');
-    assert.equal(await count('.compare-grid video'), fps === 30 ? 4 : 6);
+    if (fps === 50) {
+      await page.selectOption('#partner','s01');
+      await ready('.compare-grid video');
+      assert.equal(await count('.compare-grid video[src$="s01.mp4"]'), 1);
+    } else {
+      await page.selectOption('#partner','all');
+      await ready('.compare-grid video');
+      assert.equal(await count('.compare-grid video'), fps === 30 ? 4 : 6);
+    }
     await click('.comparison .dismiss');
     await page.waitForSelector('dialog',{state:'hidden'});
   }
@@ -117,6 +129,12 @@ async function run(page) {
       assert.equal(await count('.task-score li'),Object.keys(row.criteria).length);
       assert.equal(await count('.metric-list tbody tr'),row.rules.filter(r => r.score_axis).length);
       assert.equal(await count('#viewer > .gates dt'),row.rules.filter(r => !r.score_axis).length);
+      if (row.science) {
+        assert.equal(info.fps, 50);
+        assert.equal(info.frames, row.science.frames);
+        assert.equal(await count('.trials tbody tr'),row.science.episodes.length);
+        assert.equal(await count('#viewer [data-chapters] option, #viewer [data-frame]'),row.science.chapters.length);
+      }
       await page.locator('.deck input').press('End');
       await page.waitForFunction(s=>{
         const v=document.querySelector(s);
@@ -124,8 +142,8 @@ async function run(page) {
       },video);
     }
   }
-  assert.equal(sources.size,225);
-  console.log('Decoded', sources.size, 'distinct task–robot replays. Four mosaic groups, seeking, comparison and old routes passed.');
+  assert.equal(sources.size,255);
+  console.log('Decoded', sources.size, 'distinct task–robot replays. Six mosaic groups, seeking, comparison and old routes passed.');
 }
 
 (async()=>{
